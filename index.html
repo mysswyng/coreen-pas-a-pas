@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coréen pas à pas</title>
-<meta name="theme-color" content="#0047a0">
+<meta name="theme-color" content="#2e6b5e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Coréen">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Gowun+Dodum&family=Nanum+Pen+Script&family=Archivo+Black&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: un cahier d'étude clair et encourageant, pour débutants francophones.
    IDEA: le cahier à onglets d'un élève : intercalaires, fiches, cartes mémoire.
    PICTURE: une grande carte mémoire hangeul qui se retourne, au centre de l'accueil.
-   COLOUR and TYPE: blanc, bleu du taegeuk dominant, rouge du taegeuk en accent ; Black Han Sans pour les titres, IBM Plex Sans KR pour le texte.
+   COLOUR and TYPE: palette dancheong (obangsaek) : vert-bleu 청 dominant, rouge 적 en accent, jaune 황, fond hanji
    LAYOUT: barre d'onglets + recherche en haut, une vue à la fois, listes + fiche détaillée côte à côte au-dessus de 900px. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0d1424);--paper:light-dark(#f4f6fb,#151e33);--ink:light-dark(#121826,#e9edf6);--mut:light-dark(#5a6378,#9aa5bd);
---line:light-dark(#dfe4ee,#2a3550);--blue:light-dark(#0047a0,#7fb0ff);--blue-s:light-dark(#e6eefa,#1b2a4a);--red:light-dark(#cd2e3a,#ff7a83);--red-s:light-dark(#fde9ea,#3a1d24);
---warn:light-dark(#b45309,#fdba74);--warn-s:light-dark(#fff3e2,#33240f);--ok:light-dark(#137a4b,#6fd6a3);--ok-s:light-dark(#e3f5ec,#123226);
+--bg:light-dark(#faf7ef,#121816);--paper:light-dark(#f1ebdd,#1b2421);--ink:light-dark(#1d1d1b,#ece7dc);--mut:light-dark(#5e5a50,#a7a294);
+--line:light-dark(#e2dac8,#2c3a36);--blue:light-dark(#2e6b5e,#7fc7b2);--blue-s:light-dark(#e2eee8,#1c332e);--red:light-dark(#c43d2e,#ff8b78);--red-s:light-dark(#f8e3de,#3b201b);--solid:light-dark(#2e6b5e,#24574c);--solid2:light-dark(#c43d2e,#b3392b);--gold:light-dark(#b8860b,#e9b949);
+--warn:light-dark(#9a6700,#f0c45a);--warn-s:light-dark(#f8ecc4,#3a2f12);--ok:light-dark(#137a4b,#6fd6a3);--ok-s:light-dark(#e3f5ec,#123226);
 --n1:light-dark(#1f7a72,#7fd1c7);--n2:light-dark(#7a3fa8,#c9a2ea);--n3:light-dark(#b0306a,#f29bc0);
 --disp:"Archivo Black","Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -30,7 +30,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);o
 button,input,select{font:inherit;color:inherit}
 a{color:var(--blue)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.top{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;padding:10px max(4vw,14px) 0}
+.top{position:sticky;top:0;z-index:5;background:var(--solid);border-bottom:5px solid;border-image:linear-gradient(90deg,#2e6b5e 0 20%,#c43d2e 20% 40%,#e0a62a 40% 60%,#faf7ef 60% 80%,#1d1d1b 80%) 1;color:#fff;padding:10px max(4vw,14px) 0}
 .row1{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .logo{font-family:var(--disp);font-size:26px;line-height:1;display:flex;gap:10px;align-items:center;text-decoration:none;color:#fff}
 .logo small{font-family:var(--body);font-size:13px;opacity:.85;font-weight:500}
@@ -38,7 +38,7 @@ a{color:var(--blue)}
 .search input{width:100%;height:44px;border-radius:10px;border:0;padding:0 14px 0 40px;font-size:16px;background:#fff;color:#121826}
 .search svg{position:absolute;left:12px;top:12px}
 .vbtn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,.6);background:transparent;color:#fff;font-weight:600;cursor:pointer}
-.vbtn[aria-expanded=true]{background:#fff;color:var(--blue)}
+.vbtn[aria-expanded=true]{background:#fff;color:#2e6b5e}
 .vpanel{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px;margin:10px 0 4px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;align-items:end;box-shadow:0 10px 30px -12px rgba(0,0,0,.4)}
 .vpanel[hidden]{display:none}
 .vpanel label{display:grid;gap:4px;font-weight:600;font-size:14px}
@@ -62,16 +62,16 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
 .stat b{display:block;font-family:var(--disp);font-size:28px;font-weight:400;color:var(--blue);line-height:1.1}
 .stat span{font-size:13px;color:var(--mut)}
 .go{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--solid);background:var(--solid);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
 .btn.alt{background:transparent;color:var(--blue)}
-.btn.red{background:var(--red);border-color:var(--red)}
+.btn.red{background:var(--solid2);border-color:var(--solid2)}
 .btn.ok{background:var(--ok);border-color:var(--ok)}
 .btn:disabled{opacity:.4;cursor:default}
 .flip{perspective:1200px;cursor:pointer;border:0;background:none;padding:0;width:100%;display:block}
 .flip .in{position:relative;height:clamp(260px,34vw,340px);transition:transform .55s;transform-style:preserve-3d}
 .flip.back .in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;box-shadow:0 18px 40px -18px rgba(0,40,100,.45)}
-.face.f{background:var(--blue);color:#fff;background-image:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18),transparent 45%)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;box-shadow:0 18px 40px -18px rgba(20,50,40,.45)}
+.face.f{background:var(--solid);color:#fff;background-image:radial-gradient(circle at 85% 15%,rgba(255,255,255,.18),transparent 45%)}
 .face.b{background:var(--bg);border:2px solid var(--blue);transform:rotateY(180deg)}
 .face .big{font-family:var(--disp);font-size:clamp(40px,7vw,72px);line-height:1.05;overflow-wrap:anywhere}
 .face .mid{font-size:clamp(20px,2.6vw,26px);font-weight:600;max-width:24ch}
@@ -80,7 +80,7 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
 .hint{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:40px}
 .tile{display:block;text-decoration:none;color:inherit;background:var(--paper);border-radius:14px;padding:18px;border-top:5px solid var(--blue)}
-.tile:nth-child(2){border-color:var(--red)}.tile:nth-child(4){border-color:var(--red)}
+.tile:nth-child(2){border-color:var(--red)}.tile:nth-child(3){border-color:var(--gold)}.tile:nth-child(5){border-color:var(--red)}
 .tile b{font-size:18px;display:block;margin-bottom:4px}
 .tile span{color:var(--mut);font-size:14px}
 /* listes */
@@ -90,14 +90,14 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
 .filters input,.filters select{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
 .filters input{flex:1 1 220px}
 .chip{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.on{background:var(--solid);border-color:var(--solid);color:#fff}
 .ph{font-family:var(--disp);font-size:16px;color:var(--red);margin:14px 8px 4px;font-weight:400}
 .gi{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:6px;align-items:baseline;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:8px;cursor:pointer}
 .gi:hover,.gi.on{background:var(--blue-s)}
 .gi .n{color:var(--mut);font-size:13px;text-align:right}
 .gi .t b{display:block;font-weight:600}
 .gi .t span{font-size:13px;color:var(--mut)}
-.st{color:#c58b00;font-size:12px;letter-spacing:1px;white-space:nowrap}
+.st{color:var(--gold);font-size:12px;letter-spacing:1px;white-space:nowrap}
 .lv{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;margin-right:3px;white-space:nowrap}
 .lvN1{color:var(--n1);background:color-mix(in srgb,var(--n1) 14%,transparent)}.lvN2{color:var(--n2);background:color-mix(in srgb,var(--n2) 14%,transparent)}.lvN3{color:var(--n3);background:color-mix(in srgb,var(--n3) 14%,transparent)}
 .nat{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1.5px solid currentColor;margin-right:4px;color:var(--mut)}
@@ -135,11 +135,15 @@ td.k{font-weight:700}
 .fl{text-decoration:underline;cursor:pointer;color:var(--blue)}
 /* lexique */
 .wl{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-.w{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.3fr) auto;gap:4px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.w{display:grid;grid-template-columns:34px minmax(0,15rem) minmax(0,1fr) minmax(0,14rem);gap:4px 16px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line)}
+.wh{padding:14px 14px 8px;background:var(--blue-s);color:var(--blue);font-weight:700;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.wh small{font-weight:500;color:var(--mut)}
+.wcol{display:grid;grid-template-columns:34px minmax(0,15rem) minmax(0,1fr) minmax(0,14rem);gap:4px 16px;padding:8px 14px;font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line)}
 .w:last-child{border-bottom:0}
-.w:nth-child(even){background:var(--paper)}
+.w:nth-of-type(even){background:var(--paper)}
 .w .k{font-weight:700;font-size:18px}
-.w .s{font-size:12px;color:var(--mut);white-space:nowrap}
+.nv{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-s);border-radius:999px;padding:3px 9px;text-decoration:none;white-space:nowrap}.nv:hover{text-decoration:underline}
+.w .s{font-size:12px;color:var(--mut);text-align:right}
 .count{color:var(--mut);font-size:14px;margin-top:12px}
 .more{margin:16px auto 0;display:flex}
 /* révision & quiz */
@@ -149,8 +153,8 @@ td.k{font-weight:700}
 .opts{display:grid;gap:10px;margin-top:16px}
 .opt{min-height:52px;text-align:left;padding:10px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:17px}
 .opt:hover:not(:disabled){border-color:var(--blue)}
-.opt.good{border-color:var(--ok);background:var(--ok-s)}
-.opt.bad{border-color:var(--red);background:var(--red-s)}
+.opt.good{border-color:var(--ok);background:var(--ok-s);border-style:solid}.opt.good::before{content:'✓  ';font-weight:800;color:var(--ok)}
+.opt.bad{border-color:var(--red);background:var(--red-s);border-style:dashed;text-decoration:line-through;text-decoration-thickness:1.5px}.opt.bad::before{content:'✗  ';font-weight:800;color:var(--red)}
 .q{font-family:var(--disp);font-size:clamp(34px,6vw,56px);text-align:center;line-height:1.1;margin-top:10px;overflow-wrap:anywhere}
 .q.fr{font-family:var(--body);font-weight:700;font-size:clamp(22px,3.4vw,30px)}
 .center{text-align:center}
@@ -161,7 +165,7 @@ td.k{font-weight:700}
 .empty{padding:30px;text-align:center;color:var(--mut)}
 .sr h3{font-family:var(--disp);font-weight:400;font-size:22px;margin:24px 0 8px;color:var(--blue)}
 .sr .gi{background:var(--paper);margin-bottom:6px}
-mark.sx{background:none;color:var(--red);font-weight:700;padding:0}.ex .ko b{color:var(--red)}
+mark.sx{background:none;color:var(--red);font-weight:700;padding:0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.ex .ko b{color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 mark{background:color-mix(in srgb,var(--red) 22%,transparent);color:inherit;border-radius:3px}
 footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 
@@ -188,8 +192,57 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 .bigsyl{font-family:var(--disp);font-size:clamp(90px,14vw,150px);line-height:1;text-align:center;color:var(--blue)}
 .bigsyl+p{text-align:center;font-size:18px;font-weight:600}
 @media(max-width:600px){.build{grid-template-columns:minmax(0,1fr)}.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* repères */
+.rp-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.rp-sec{margin-top:38px;scroll-margin-top:140px}
+.rp-sec>h2{margin-bottom:6px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:14px}
+.use{border-radius:14px;padding:16px;background:var(--paper);border-top:5px solid var(--blue)}
+.use.alt{border-top-color:var(--red)}
+.use h3{margin:0 0 4px;font-size:18px}
+.use .ex2{font-size:14px;color:var(--mut)}
+.use table{font-size:14px;margin-top:8px;background:var(--bg);border-radius:8px}
+.use td:first-child{font-weight:600}
+.use td .kk{font-weight:700;white-space:nowrap}
+.rw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:12px}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;background:var(--paper);border-radius:10px;padding:8px 10px;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.rc:hover{outline:2px solid var(--blue)}
+.rc .k{font-weight:700;font-size:18px}
+.rc .n{font-size:12px;color:var(--mut);grid-column:2;grid-row:1;align-self:start}
+.rc .f{font-size:13px;color:var(--mut);grid-column:1/3}
+.rc mark{background:var(--red-s);color:var(--red);font-weight:700;padding:0 2px;text-decoration:underline}
+.conv{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;background:var(--paper);border-radius:16px;padding:20px;margin-top:14px}
+.conv label{display:grid;gap:4px;font-weight:600;font-size:14px;margin-bottom:10px}
+.conv input,.conv select{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:18px}
+.conv .out{display:grid;gap:10px}
+.conv .out div{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.conv .out b{font-family:var(--disp);font-weight:400;font-size:clamp(24px,3.4vw,34px);color:var(--blue)}
+.conv .out small{color:var(--mut);font-size:13px;min-width:8.5em}
+.qlist{display:grid;gap:8px;margin-top:10px}.qrow{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:stretch;border-bottom:1px solid var(--line);padding-bottom:8px}.qh{display:flex;flex-direction:column;justify-content:center;gap:2px;font-size:14px;color:var(--mut)}.qh .k{font-size:20px;color:var(--ink)}
+@media(max-width:700px){.qrow{grid-template-columns:minmax(0,1fr)}.qh{flex-direction:row;align-items:baseline;gap:10px}}
+.rw.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.rw.sm .rc{padding:6px 9px}.rw.sm .rc .k{font-size:15px}.rw.sm .rc .f{font-size:12px}
+.thermo{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin-top:10px}
+.thermo .rc{border-top:6px solid var(--c);text-align:center;display:block}.thermo .rc .f{display:block}
+@media(max-width:700px){.thermo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tl th,.tl td{text-align:center}.tl td{font-weight:700;font-size:17px}.tl td small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+@media(max-width:600px){.conv{grid-template-columns:minmax(0,1fr)}.rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.fopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:6px}
+.fopt{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 10px;cursor:pointer;text-align:left;color:inherit}
+.fopt.on{border-color:var(--solid);background:var(--blue-s)}
+.fopt span{display:block;font-size:26px;line-height:1.2}
+.fopt small{font-size:12px;color:var(--mut);font-family:var(--body)}
+.k,.ex .ko,.syl td button,.rc .k{font-family:var(--kfont,var(--body))}
+.face .big,.q:not(.fr),.jm .g,.bigsyl,.conv .out b{font-family:var(--kfont-d,var(--disp))}
+main{zoom:var(--zoom,1)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:60;max-width:min(94vw,620px);background:var(--bg);color:var(--ink);border:2px solid var(--solid2);border-radius:14px;padding:14px 44px 14px 16px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{position:absolute;top:8px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mut);width:32px;height:32px}
+#loupe{position:fixed;z-index:50;pointer-events:none;background:var(--bg);color:var(--ink);border:2px solid var(--solid);border-radius:16px;padding:10px 18px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);font-family:var(--kfont-l,var(--kfont,var(--body)));font-size:64px;line-height:1.15;max-width:min(92vw,900px);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;white-space:normal}
+#loupe.on{opacity:1;transform:none}
+#loupe mark.sx{text-underline-offset:8px;text-decoration-thickness:3px}#loupe .k,#loupe .ko,#loupe span{font-family:inherit;font-weight:inherit}#loupe.mid{font-size:40px}#loupe.long{font-size:28px}
+@media(prefers-reduced-motion:reduce){#loupe{transition:none}}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:46vh}.hero{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.ex>div{grid-template-columns:minmax(0,1fr)}.w{grid-template-columns:auto minmax(0,1fr) auto}.w .fr{grid-column:2/4}.w .s{grid-column:2/4}.logo small{display:none}table{font-size:14px}}
+@media(max-width:600px){.ex>div{grid-template-columns:minmax(0,1fr)}.w{grid-template-columns:34px minmax(0,1fr)}.w .fr{grid-column:2}.w .s{grid-column:2;text-align:left}.wcol{display:none}.logo small{display:none}table{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.flip .in,.bar i{transition:none}}
 </style>
 </head>
@@ -199,7 +252,14 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
     <a class="logo" href="#accueil">한국어 노트 <small>Coréen pas à pas</small></a>
     <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a6378" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
       <input id="q" type="search" placeholder="Chercher un mot, une règle… (ex. manger, 먹다, 에서, pourquoi)" aria-label="Recherche dans toute l'appli" autocomplete="off"></div>
+    <button class="vbtn" id="abtn" aria-expanded="false" aria-controls="apanel"><b style="font-size:17px">Aa</b> Affichage</button>
     <button class="vbtn" id="vbtn" aria-expanded="false" aria-controls="vpanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 5V4L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg> Voix</button>
+  </div>
+  <div class="vpanel" id="apanel" hidden>
+    <div style="grid-column:1/-1"><b style="font-size:14px">Police des mots coréens</b><div class="fopts" id="fopts"></div></div>
+    <div><b style="font-size:14px">Taille du texte</b><div class="vpre" id="zopts"><button class="chip" data-z="1">Normale</button><button class="chip" data-z="1.15">Grande</button><button class="chip" data-z="1.3">Très grande</button></div></div>
+    <div><b style="font-size:14px">Loupe</b><div class="vpre" id="lopts"><button class="chip" data-l="1">Activée</button><button class="chip" data-l="0">Désactivée</button></div></div>
+    <p>Loupe : sur ordinateur, passe le curseur sur un mot coréen. Sur téléphone, appuie longuement sur le mot.</p>
   </div>
   <div class="vpanel" id="vpanel" hidden>
     <label>Voix coréenne<select id="vsel"></select></label>
@@ -209,7 +269,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
     <p id="vnote"></p>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil" data-v="accueil">Accueil</a><a href="#alphabet" data-v="alphabet">Alphabet</a><a href="#grammaire" data-v="grammaire">Grammaire</a><a href="#lexique" data-v="lexique">Lexique</a><a href="#reviser" data-v="reviser">Cartes mémoire</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#regles" data-v="regles">Conjugaison</a>
+    <a href="#accueil" data-v="accueil">Accueil</a><a href="#alphabet" data-v="alphabet">Alphabet</a><a href="#grammaire" data-v="grammaire">Grammaire</a><a href="#lexique" data-v="lexique">Lexique</a><a href="#reperes" data-v="reperes">Repères</a><a href="#reviser" data-v="reviser">Cartes mémoire</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#regles" data-v="regles">Conjugaison</a>
   </nav>
 </header>
 <main>
@@ -233,6 +293,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
       <a class="tile" href="#alphabet"><b>L'alphabet hangeul</b><span>Voyelles, consonnes, ordre des traits, syllabes et batchim. Le point de départ.</span></a>
       <a class="tile" href="#grammaire"><b>80 fiches de grammaire</b><span>Particules, politesse, liaisons, temps, transformer un verbe en nom… du plus utile au plus rare.</span></a>
       <a class="tile" href="#lexique"><b>Lexique français → coréen</b><span>Verbes, adjectifs, adverbes et vocabulaire par thème.</span></a>
+      <a class="tile" href="#reperes"><b>Repères : nombres, heure, questions</b><span>Coréen ou sino-coréen ? L'heure, les dates, poser des questions, les classificateurs et les positions.</span></a>
       <a class="tile" href="#reviser"><b>Cartes mémoire</b><span>Retourne, dis « je sais » ou « à revoir ». Ta progression est gardée.</span></a>
       <a class="tile" href="#quiz"><b>Quiz de 10 questions</b><span>Choisis un thème et un sens de traduction.</span></a>
     </div>
@@ -259,7 +320,15 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
       <div class="seg" id="ab-gseg"><button class="chip on" data-k="vs">Voyelles simples</button><button class="chip" data-k="vc">Voyelles composées</button></div>
       <div class="syl" id="ab-grid"></div></div>
     <div class="ab-sec"><h2>5 · Le batchim (consonne finale)</h2><p class="lead">En bas d'une syllabe, il n'y a que 7 sons possibles. Plusieurs consonnes se prononcent pareil.</p>
-      <div class="tbl" style="margin-top:12px"><table><tr><th>Batchim écrit</th><th>Se prononce</th><th>Exemples</th></tr><tbody id="ab-bat"></tbody></table></div></div>
+      <div class="tbl" style="margin-top:12px"><table><tr><th>Batchim écrit</th><th>Se prononce</th><th>Exemples</th></tr><tbody id="ab-bat"></tbody></table></div>
+      <div class="card" style="margin-top:16px"><h3 style="font-size:18px;margin:0">Bien prononcer le batchim</h3>
+        <p class="rule">En fin de syllabe, on <b>ferme</b> le son sans le relâcher : pour 밥, les lèvres se ferment sur le ㅂ et restent fermées, sans souffle (pas « ba-pe »). Pareil pour ㄱ (fond de la gorge) et ㄷ (langue contre les dents).</p>
+        <p class="note">Compare : touche une syllabe sans batchim, puis la même avec chacun des 7 sons.</p>
+        <div class="rw sm" id="ab-batpair"></div>
+        <p class="rule" style="margin-top:14px">La liaison : si la syllabe suivante commence par ㅇ (muet), le batchim « glisse » dessus. 한국어 se lit [한구거], 음악 [으막], 맛있어요 [마시써요].</p>
+        <div class="rw sm" id="ab-liai"></div>
+        <p class="note">La liaison et l'explication de la fermeture du son sont des compléments ajoutés aux fiches d'origine.</p></div></div>
+
     <div class="ab-sec"><h2>6 · Je m'entraîne à lire</h2><p class="lead">Une syllabe s'affiche : choisis sa prononciation.</p><div class="panel" id="ab-quiz"></div></div>
   </section>
 
@@ -267,7 +336,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 
   <section class="view" id="v-grammaire">
     <h1>Grammaire</h1>
-    <p class="lead">Les fiches sont numérotées du plus indispensable (★★★) au plus rare. Chaque fiche : la règle, des exemples, les particularités et les pièges fréquents. <b style="color:var(--red)">En rouge</b> dans les exemples : la syntaxe de la fiche. La partie M explique la mécanique : reconnaître une particule, transformer un verbe ou un adjectif (en nom, devant un nom).</p>
+    <p class="lead">Les fiches sont numérotées du plus indispensable (★★★) au plus rare. Chaque fiche : la règle, des exemples, les particularités et les pièges fréquents. <b style="color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px">En rouge souligné</b> dans les exemples : la syntaxe de la fiche. La partie M explique la mécanique : reconnaître une particule, transformer un verbe ou un adjectif (en nom, devant un nom).</p>
     <div class="filters"><input id="gq" type="search" placeholder="Filtrer les fiches (ex. parce que, 는데)" aria-label="Filtrer les fiches">
       <select id="gs" aria-label="Importance"><option value="0">Toutes les fiches</option><option value="3">★★★ indispensables</option><option value="2">★★ et plus</option></select></div>
     <div class="split"><div class="side" id="glist"></div><div id="gcard"></div></div>
@@ -275,22 +344,109 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 
   <section class="view" id="v-lexique">
     <h1>Lexique</h1>
-    <p class="lead">Classé de A à Z en français. Touche ▶ pour entendre la prononciation (si ton navigateur a une voix coréenne).</p>
-    <div class="filters"><input id="lq" type="search" placeholder="Chercher en français ou en coréen" aria-label="Chercher dans le lexique"><select id="lt" aria-label="Thème"></select></div>
+    <p class="lead">Classé de A à Z en français. Touche ▶ pour entendre la voix de synthèse, ou <b>🗣 Naver</b> pour ouvrir le dictionnaire Naver, où la plupart des mots sont prononcés par de vrais Coréens.</p>
+    <div class="filters"><input id="lq" type="search" placeholder="Chercher en français ou en coréen" aria-label="Chercher dans le lexique"><select id="lt" aria-label="Thème"></select><select id="ls" aria-label="Sous-thème" hidden></select></div>
     <div class="filters" id="lcat"></div>
     <p class="count" id="lcount"></p>
     <div class="wl" id="llist"></div>
     <button class="btn alt more" id="lmore">Afficher plus</button>
   </section>
 
+
+  <section class="view" id="v-reperes">
+    <h1>Repères : compter, dater, questionner, situer</h1>
+    <p class="lead">Les deux systèmes de nombres et quand les utiliser, l'heure et les durées, le calendrier, les classificateurs et les positions. Touche un mot pour l'écouter. Règles détaillées : fiches 52 et 53 de la grammaire.</p>
+    <div class="rp-nav" id="rp-nav"></div>
+
+    <div class="rp-sec" id="rp-usage"><h2>Coréen ou sino-coréen : lequel choisir ?</h2>
+      <p class="lead">Le coréen a deux séries de nombres. Le choix dépend de ce que l'on compte.</p>
+      <div class="cols2" id="rp-use"></div>
+      <div class="trap" style="margin-top:16px"><b>🎯 Pièges fréquents</b><ul id="rp-traps"></ul></div></div>
+
+    <div class="rp-sec" id="rp-conv"><h2>Lire un nombre</h2>
+      <div class="conv"><div><label>Tape un nombre<input id="cv-n" type="number" min="0" max="99999999" value="23" inputmode="numeric"></label><p class="note">Le coréen natif s'arrête à 99. Au-delà, on utilise le sino-coréen.</p></div>
+      <div class="out" id="cv-out"></div></div></div>
+
+    <div class="rp-sec" id="rp-natif"><h2>Les nombres coréens (natifs)</h2>
+      <p class="lead">Devant un compteur, 1, 2, 3, 4 et 20 se raccourcissent : <b>하나 → 한</b>, <b>둘 → 두</b>, <b>셋 → 세</b>, <b>넷 → 네</b>, <b>스물 → 스무</b>.</p>
+      <div class="rw" id="rp-nat"></div></div>
+
+    <div class="rp-sec" id="rp-sino"><h2>Les nombres sino-coréens</h2>
+      <p class="lead">On les combine comme des briques : 이십삼 = 2 × 10 + 3 = 23. On dit 십, 백, 천, 만 (pas 일십, 일백). On compte par 만 (10 000) : 16 000 = 만육천.</p>
+      <div class="rw" id="rp-sin"></div></div>
+
+
+    <div class="rp-sec" id="rp-q"><h2>Poser des questions</h2>
+      <div class="card" style="margin-top:12px"><p class="rule">En style poli (해요체), une question a la même forme qu'une phrase : seule l'intonation monte à la fin. 가요. (j'y vais) → 가요? ↗ (tu y vas ?)</p>
+      <p class="note">Le mot interrogatif se place là où serait la réponse : 카페에서 먹어요 → <b>어디</b>에서 먹어요? En style formel : -ㅂ니까 / -습니까? (일합니까?). Voir les fiches 19 et 26.</p></div>
+      <h3 style="margin-top:16px">Les mots interrogatifs, avec une question et une réponse</h3>
+<div class="qlist" id="rp-qt"></div>
+      <h3 style="margin-top:20px">Les questions toutes faites</h3><div class="rw" id="rp-qready"></div></div>
+    <div class="rp-sec" id="rp-heure"><h2>L'heure et la durée</h2>
+      <p class="lead">L'heure en <b>coréen natif</b> + <b>시</b>, les minutes en <b>sino-coréen</b> + <b>분</b>. Une durée en heures : natif + <b>시간</b>.</p>
+      <div class="conv"><div><label>Heure<select id="hr-h"></select></label><label>Minutes<select id="hr-m"></select></label></div>
+      <div class="out" id="hr-out"></div></div>
+      <h3 style="margin-top:20px">Le moment (시) et la durée (시간)</h3>
+      <div class="tbl" style="margin-top:8px"><table><tr><th>Heures</th><th>Il est… (시)</th><th>Pendant… (시간)</th></tr><tbody id="rp-hours"></tbody></table></div>
+      <h3 style="margin-top:20px">La journée</h3><p class="note">하루 = une journée · 하루 종일 = toute la journée · 매일 = tous les jours.</p><div class="rw" id="rp-jr"></div>
+      <h3 style="margin-top:20px">Les moments de la journée</h3><div class="rw" id="rp-day"></div>
+      <h3 style="margin-top:20px">Demander l'heure</h3><div class="rw" id="rp-ask"></div></div>
+
+    <div class="rp-sec" id="rp-jours"><h2>Les jours et les dates</h2>
+      <p class="lead">Les jours du mois sont en <b>sino-coréen + 일</b>. On demande la date avec <b>며칠</b> : 오늘이 며칠이에요? (on est le combien ?). Ordre d'une date : année → mois → jour.</p>
+      <div class="rw" id="rp-31"></div>
+      <h3 style="margin-top:20px">Compter des jours (durée)</h3>
+      <p class="note">Pour une durée courte, on utilise des mots coréens à part. Au-delà de 10 jours, on dit surtout sino-coréen + 일 : 십오 일 (15 jours).</p>
+      <div class="rw" id="rp-dur"></div></div>
+
+    <div class="rp-sec" id="rp-cal"><h2>La semaine, les mois, les saisons</h2>
+      <div class="card" style="margin-top:12px"><p class="rule">일 = jour · 요일 = jour de la semaine (월요일 = lundi) · 주 / 일주일 = semaine · 주말 = week-end · 평일 = jour de semaine (du lundi au vendredi)</p><p class="note">On demande le jour avec 무슨 : 오늘이 무슨 요일이에요? (on est quel jour ?) — 월요일이에요.</p></div>
+      <h3 style="margin-top:14px">Les jours de la semaine</h3><p class="note">Chaque jour porte le nom d'un élément (en caractères chinois) + 요일.</p><div class="rw" id="rp-week"></div>
+      <div class="card" style="margin-top:20px"><p class="rule">월 = mois, pour le nommer (삼월 = mars) · 달 = mois, pour compter une durée en coréen natif (세 달) · 개월 = mois, pour une durée en sino-coréen (삼 개월)</p><p class="note">On demande le mois avec 몇 : 지금 몇 월이에요? (on est en quel mois ?) — 십일월이에요.</p></div>
+      <h3 style="margin-top:14px">Les mois : sino-coréen + 월</h3><p class="note">Deux exceptions : <b>유월</b> (juin, pas 육월) et <b>시월</b> (octobre, pas 십월).</p><div class="rw" id="rp-months"></div>
+      <h3 style="margin-top:20px">Combien de mois ? (durée)</h3><div class="tbl" style="margin-top:8px"><table><tr><th>Durée</th><th>Coréen natif + 달</th><th>Sino-coréen + 개월</th></tr><tbody id="rp-mdur"></tbody></table></div>
+      <h3 style="margin-top:20px">Les saisons</h3><p class="note">계절 = saison · 사계절 = les quatre saisons. Au printemps : 봄에 · en été : 여름에…</p><div class="rw" id="rp-seasons"></div>
+      <h3 style="margin-top:20px">Autour de la semaine et de l'année</h3><div class="rw" id="rp-weekx"></div></div>
+
+    <div class="rp-sec" id="rp-temps"><h2>Les repères dans le temps</h2>
+      <div class="tbl tl" style="margin-top:10px"><table><tr><th></th><th>Avant</th><th>Maintenant</th><th>Après</th></tr><tbody id="rp-tl"></tbody></table></div>
+      <p class="note" style="margin-top:6px">Avec 지난 (dernier), 이번 (ce…-ci) et 다음 (prochain) on forme : 지난주, 이번 달, 다음 주…</p>
+      <h3 style="margin-top:20px">Se repérer</h3><div class="rw" id="rp-rep"></div>
+      <h3 style="margin-top:20px">Quand ? (adverbes)</h3><div class="rw" id="rp-when"></div>
+      <h3 style="margin-top:20px">Combien de fois ? (fréquence)</h3><p class="note">[période]에 + nombre natif + 번 : 일주일에 두 번 = deux fois par semaine.</p><div class="rw" id="rp-freq"></div>
+      <h3 style="margin-top:20px">Les durées</h3><div class="rw" id="rp-durs"></div></div>
+
+    <div class="rp-sec" id="rp-classif"><h2>Les classificateurs (compteurs)</h2>
+      <div class="card" style="margin-top:12px"><p class="rule">Nom + nombre coréen natif (forme courte) + classificateur : 커피 <b>두 잔</b> (deux cafés) · 친구 <b>세 명</b> (trois amis).</p><p class="note">Le classificateur dépend de ce que l'on compte : personnes, animaux, objets, bouteilles… En cas de doute, 개 (objets) est le plus général.</p></div>
+      <div class="rw" id="rp-cl"></div>
+      <h3 style="margin-top:20px">Autres classificateurs courants</h3><p class="note">Il en existe des dizaines. Ceux du haut sont les plus utiles ; ceux-ci servent aussi souvent. Si tu ne sais plus, 개 dépanne pour les objets.</p><div class="rw sm" id="rp-cl2"></div>
+      <h3 style="margin-top:20px">L'argent (sino-coréen + 원)</h3><div class="rw" id="rp-money"></div></div>
+
+
+    <div class="rp-sec" id="rp-meteo"><h2>La météo</h2>
+      <div class="card" style="margin-top:12px"><p class="rule">Demander : 날씨가 어때요? (quel temps fait-il ?) · Répondre : 날씨가 좋아요 (il fait beau) · 비가 와요 (il pleut) · 추워요 (il fait froid).</p><p class="note">Pluie et neige « viennent » : 비가 오다, 눈이 오다. Le vent « souffle » : 바람이 불다. Les températures sont des adjectifs : 덥다 → 더워요.</p></div>
+      <h3 style="margin-top:16px">Du plus froid au plus chaud</h3><div class="thermo" id="rp-thermo"></div>
+      <h3 style="margin-top:20px">Le ciel</h3><div class="rw" id="rp-sky"></div>
+      <h3 style="margin-top:20px">Pluie, neige, vent</h3><div class="rw" id="rp-prec"></div>
+      <h3 style="margin-top:20px">Les mots de la météo</h3><div class="rw" id="rp-mnoun"></div></div>
+    <div class="rp-sec" id="rp-pos"><h2>Les positions et les directions</h2>
+      <div class="card" style="margin-top:12px"><p class="rule">Où ? Nom + position + 에 + 있어요 : 책상 <b>위에</b> 있어요 (c'est sur le bureau) · 카페 <b>앞에</b> 있어요 (c'est devant le café).</p><p class="note">Direction : nom + (으)로 : 왼쪽<b>으로</b> 가세요 (allez à gauche). Voir les fiches 6, 12 et 17.</p></div>
+      <h3 style="margin-top:16px">Les positions (où ?)</h3><div class="rw" id="rp-p"></div>
+      <h3 style="margin-top:20px">Les directions</h3><div class="rw" id="rp-dir"></div>
+      <h3 style="margin-top:20px">Les points cardinaux</h3><div class="rw" id="rp-card"></div>
+      <h3 style="margin-top:20px">Dans la rue</h3><div class="rw" id="rp-street"></div></div>
+  </section>
+
   <section class="view" id="v-reviser">
     <h1>Cartes mémoire</h1>
-    <p class="lead">Regarde le mot, essaie de te souvenir, retourne la carte. « Je sais » la retire du paquet ; « À revoir » la remet plus loin.</p>
+    <p class="lead">Regarde le mot, essaie de te souvenir, retourne la carte. « Je sais » : la carte revient plus tard, de plus en plus espacée (1 jour, 3 jours, 1 semaine, 2 semaines, 1 mois). « À revoir » : elle revient dans quelques cartes.</p>
     <div class="panel">
       <div class="settings">
         <label>Paquet<select id="fd"></select></label>
         <label>Sens<select id="fs"><option value="ko">Coréen → français</option><option value="fr">Français → coréen</option></select></label>
+        <label>Quelles cartes ?<select id="fm"><option value="due">À réviser aujourd'hui (nouvelles + à revoir)</option><option value="all">Tout le paquet</option><option value="known">Seulement les cartes que je sais</option></select></label>
       </div>
+      <div class="stats" id="fstats" style="margin:14px 0 0;justify-content:center"></div>
       <div class="bar"><i id="fbar"></i></div>
       <p class="count center" id="fcount"></p>
       <div id="fzone"></div>
@@ -311,6 +467,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
     </div>
   </section>
 </main>
+<div id="loupe" aria-hidden="true"></div>
 <footer>Fiches réalisées au fil de cours de coréen pour francophones (niveaux 1 et 2). Outil gratuit d'aide à l'apprentissage.</footer>
 
 <script>
@@ -322,15 +479,23 @@ const store={get(k,d){try{const v=localStorage.getItem('kn-'+k);return v?JSON.pa
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const sayIcon='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
 let D=null,voice=null,VS_=store.get('voice',{rate:0.7,uri:''});
-const speak=t=>{try{const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)|\[|\]/g,''));u.lang='ko-KR';if(voice)u.voice=voice;u.rate=VS_.rate;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+let voicesReady=false;
+const toast=(h)=>{let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','alert');document.body.appendChild(t)}t.innerHTML=h+'<button type="button" onclick="this.parentElement.classList.remove(\'on\')" aria-label="Fermer">✕</button>';t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),12000)};
+const speak=t=>{try{
+  if(!voicesReady)try{vInit()}catch(e){}
+  if(!voicesReady||!voice){toast('<b>Pas de voix coréenne sur cet appareil.</b> La prononciation serait fausse (une voix française lirait le coréen). Solutions : ouvre l\'appli dans <b>Microsoft Edge</b> ou <b>Chrome</b>, ou ajoute la voix coréenne dans Windows : Paramètres → Heure et langue → Voix → Ajouter des voix → 한국어. Détails dans le bouton <b>Voix</b>.');return}
+  const u=new SpeechSynthesisUtterance(String(t).replace(/\(.*?\)|\[|\]/g,''));u.lang='ko-KR';if(voice)u.voice=voice;u.rate=VS_.rate;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
 const vLabel=r=>r<=0.55?'très lent':r<=0.75?'lent':r<=0.95?'normal':'rapide';
 function vInit(){
   let all=[];try{all=speechSynthesis.getVoices()}catch(e){}
+  if(all.length)voicesReady=true;
   const ko=all.filter(v=>/^ko/i.test(v.lang));
+  const rank=v=>(/natural/i.test(v.name)?0:/online/i.test(v.name)?1:/google/i.test(v.name)?2:/premium|enhanced|amélioré/i.test(v.name)?3:4);
+  ko.sort((a,b)=>rank(a)-rank(b));
   voice=ko.find(v=>v.voiceURI===VS_.uri)||ko[0]||null;
   $('#vsel').innerHTML=ko.length?ko.map(v=>`<option value="${esc(v.voiceURI)}">${esc(v.name)}${v.localService?'':' (en ligne)'}</option>`).join(''):'<option>Aucune voix coréenne trouvée</option>';
   $('#vsel').disabled=!ko.length; if(voice)$('#vsel').value=voice.voiceURI;
-  $('#vnote').textContent=ko.length?`${ko.length} voix coréenne${ko.length>1?'s':''} sur cet appareil. Les voix dépendent de ton navigateur et de ton système : Chrome et Edge en proposent souvent plusieurs, dont des voix « Online » plus naturelles.`:'Ton navigateur n\'a pas de voix coréenne. Sur ordinateur, ajoute la langue coréenne dans les paramètres du système (Windows : Paramètres → Heure et langue → Voix ; Mac : Réglages → Accessibilité → Contenu énoncé), ou utilise Chrome ou Edge.';
+  $('#vnote').textContent=ko.length?`${ko.length} voix coréenne${ko.length>1?'s':''} sur cet appareil. Les voix sont classées de la plus naturelle à la plus robotique. Les plus naturelles : sur ordinateur, ouvre l\'appli dans Microsoft Edge (voix « SunHi » ou « InJoon » Online Natural) ; sur iPhone, télécharge une voix coréenne « améliorée » (Réglages → Accessibilité → Contenu énoncé → Voix → Coréen).`:'Ton navigateur n\'a pas de voix coréenne. Sur ordinateur, ajoute la langue coréenne dans les paramètres du système (Windows : Paramètres → Heure et langue → Voix ; Mac : Réglages → Accessibilité → Contenu énoncé), ou utilise Chrome ou Edge.';
 }
 function vRate(r){VS_.rate=+r;store.set('voice',VS_);$('#vrate').value=r;$('#vrate-l').textContent=Math.round(r*100)+' % · '+vLabel(r);document.querySelectorAll('.vpre .chip').forEach(c=>c.classList.toggle('on',Math.abs(+c.dataset.r-r)<.01))}
 try{vInit();speechSynthesis.onvoiceschanged=vInit}catch(e){}
@@ -339,14 +504,14 @@ $('#vrate').oninput=e=>vRate(e.target.value);
 document.querySelector('.vpre').onclick=e=>{const c=e.target.closest('.chip');if(c){vRate(c.dataset.r);speak('안녕하세요')}};
 $('#vsel').onchange=e=>{VS_.uri=e.target.value;store.set('voice',VS_);vInit();speak('안녕하세요')};
 $('#vtest').onclick=()=>speak('안녕하세요');
-$('#vbtn').onclick=()=>{const p=$('#vpanel'),o=p.hidden;p.hidden=!o;$('#vbtn').setAttribute('aria-expanded',o)};
+$('#vbtn').onclick=()=>{const p=$('#vpanel'),o=p.hidden;p.hidden=!o;$('#vbtn').setAttribute('aria-expanded',o);if(o){$('#apanel').hidden=true;$('#abtn').setAttribute('aria-expanded',false)}};
 const lvTags=l=>l.map(x=>`<span class="lv lv${esc(x)}">${esc(x)}</span>`).join('');
 const stars=n=>'★'.repeat(n);
 const linkFiches=h=>h.replace(/fiche (\d{1,2})\b/g,(m,n)=>`<a class="fl" href="#fiche-${n}">fiche ${n}</a>`);
 const addSay=root=>root.querySelectorAll('.ex .ko').forEach(el=>{const b=document.createElement('button');b.className='say';b.type='button';b.setAttribute('aria-label','Écouter');b.innerHTML=sayIcon;b.onclick=()=>speak(el.firstChild?el.textContent:'');el.appendChild(b)});
 
 /* ---------- navigation ---------- */
-const views=['accueil','alphabet','grammaire','lexique','reviser','quiz','regles','recherche'];
+const views=['accueil','alphabet','reperes','grammaire','lexique','reviser','quiz','regles','recherche'];
 function route(){
   let h=location.hash.slice(1)||'accueil',fiche=null;
   if(h.startsWith('fiche-')){fiche=+h.slice(6);h='grammaire'}
@@ -367,6 +532,48 @@ function dayCard(rand){
 }
 
 
+
+/* ---------- affichage : police, taille, loupe ---------- */
+const FONTS=[['plex','Standard','"IBM Plex Sans KR"','Lisible, moderne'],['myeongjo','Style livre','"Nanum Myeongjo"','Comme dans les manuels'],['dodum','Arrondie','"Gowun Dodum"','Douce et claire'],['pen','Manuscrite','"Nanum Pen Script"','Écriture à la main'],['hansans','Titres gras','"Black Han Sans"','Épaisse, affiches']];
+let AF=store.get('aff',{f:'plex',z:1,l:1});
+function aApply(){const f=FONTS.find(x=>x[0]===AF.f)||FONTS[0],r=document.documentElement.style;
+  if(f[0]==='plex'){r.removeProperty('--kfont');r.removeProperty('--kfont-d');r.setProperty('--kfont-l','"Black Han Sans","IBM Plex Sans KR",sans-serif')}
+  else{const st=f[2]+',"IBM Plex Sans KR",sans-serif';r.setProperty('--kfont',st);r.setProperty('--kfont-d',st);r.setProperty('--kfont-l',st)}
+  r.setProperty('--zoom',AF.z);
+  $('#fopts').innerHTML=FONTS.map(x=>`<button class="fopt${x[0]===AF.f?' on':''}" data-f="${x[0]}"><span style='font-family:${x[2]},sans-serif'>한국어 노트</span><b style="font-size:14px">${x[1]}</b><br><small>${x[3]}</small></button>`).join('');
+  document.querySelectorAll('#zopts .chip').forEach(c=>c.classList.toggle('on',+c.dataset.z===+AF.z));
+  document.querySelectorAll('#lopts .chip').forEach(c=>c.classList.toggle('on',+c.dataset.l===+AF.l));
+  store.set('aff',AF)}
+$('#fopts').onclick=e=>{const b=e.target.closest('[data-f]');if(b){AF.f=b.dataset.f;aApply()}};
+$('#zopts').onclick=e=>{const b=e.target.closest('[data-z]');if(b){AF.z=+b.dataset.z;aApply()}};
+$('#lopts').onclick=e=>{const b=e.target.closest('[data-l]');if(b){AF.l=+b.dataset.l;aApply()}};
+$('#abtn').onclick=()=>{const p=$('#apanel'),o=p.hidden;p.hidden=!o;$('#abtn').setAttribute('aria-expanded',o);if(o){$('#vpanel').hidden=true;$('#vbtn').setAttribute('aria-expanded',false)}};
+aApply();
+const HG=/[ㄱ-ㆎ가-힣]/;
+const loupe=$('#loupe');
+const KSEL='.k,.ko,.q,.rc,.jm,.syl td button,.syl th,.bigsyl,.face .big,.face .mid,.conv .out b,.opt,.qh,mark,b,td,li,.gi .t b';
+function kText(t){
+  if(!t||!t.closest||t.closest('header,input,select,textarea,#loupe,.vpanel'))return null;
+  const el=t.closest(KSEL);if(!el||el.closest('header'))return null;
+  const c=el.cloneNode(true);c.querySelectorAll('button.say,svg,small,.n,.f,.tag').forEach(x=>x.remove());
+  const tx=c.textContent.replace(/\s+/g,' ').trim();
+  const hg=(tx.match(/[ㄱ-ㆎ가-힣]/g)||[]).length,lat=(tx.match(/[A-Za-zÀ-ÿ]/g)||[]).length;
+  if(!hg||tx.length>70||hg<lat*1.5)return null;
+  c.querySelectorAll('*').forEach(x=>{if(!/^(MARK|B|SPAN)$/.test(x.tagName))x.replaceWith(...x.childNodes)});
+  return {t:tx,h:c.innerHTML}}
+function showLoupe(o,x,y){const tx=o.t;loupe.innerHTML=o.h;loupe.className=tx.length>24?'long':tx.length>10?'mid':'';loupe.classList.add('on');
+  const r=loupe.getBoundingClientRect();let L=Math.min(Math.max(8,x-r.width/2),innerWidth-r.width-8),T=y-r.height-18;if(T<8)T=y+28;loupe.style.left=L+'px';loupe.style.top=T+'px'}
+function hideLoupe(){loupe.classList.remove('on')}
+if(matchMedia('(hover:hover)').matches){
+  let cur=null;
+  document.addEventListener('mouseover',e=>{if(!AF.l)return;const tx=kText(e.target);cur=tx;if(tx)showLoupe(tx,e.clientX,e.clientY);else hideLoupe()});
+  document.addEventListener('mousemove',e=>{if(cur&&loupe.classList.contains('on'))showLoupe(cur,e.clientX,e.clientY)});
+  document.addEventListener('scroll',hideLoupe,{passive:true});
+}
+let lpT=null;
+document.addEventListener('touchstart',e=>{if(!AF.l)return;const t=e.touches[0],tx=kText(e.target);if(!tx)return;lpT=setTimeout(()=>showLoupe(tx,innerWidth/2,Math.max(140,t.clientY)),400)},{passive:true});
+['touchend','touchmove','touchcancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(lpT);setTimeout(hideLoupe,ev==='touchend'?900:0)},{passive:true}));
+
 /* ---------- alphabet ---------- */
 const VS=[['ㅏ','a','① ↓ trait vertical · ② → petit trait à droite'],['ㅑ','ya','① ↓ · ② → · ③ →'],['ㅓ','eo','① → petit trait à gauche · ② ↓'],['ㅕ','yeo','① → · ② → · ③ ↓'],['ㅗ','o','① ↓ petit trait · ② → trait horizontal'],['ㅛ','yo','① ↓ · ② ↓ · ③ →'],['ㅜ','ou','① → · ② ↓ petit trait dessous'],['ㅠ','you','① → · ② ↓ · ③ ↓'],['ㅡ','eu','① →'],['ㅣ','i','① ↓']];
 const VC=[['ㅐ','è','ㅏ+ㅣ · ① ↓ ② → ③ ↓'],['ㅒ','yè','ㅑ+ㅣ · ① ↓ ② → ③ → ④ ↓'],['ㅔ','é','ㅓ+ㅣ · ① → ② ↓ ③ ↓'],['ㅖ','yé','ㅕ+ㅣ · ① → ② → ③ ↓ ④ ↓'],['ㅘ','wa','ㅗ+ㅏ · ① ↓ ② → ③ ↓ ④ →'],['ㅝ','wo','ㅜ+ㅓ · ① → ② ↓ ③ → ④ ↓'],['ㅟ','wi','ㅜ+ㅣ · ① → ② ↓ ③ ↓'],['ㅢ','eui','ㅡ+ㅣ · ① → ② ↓'],['ㅚ','wae','ㅗ+ㅣ · ① ↓ ② → ③ ↓'],['ㅙ','wae','ㅗ+ㅐ · ① ↓ ② → ③ ↓ ④ → ⑤ ↓'],['ㅞ','wae','ㅜ+ㅔ · ① → ② ↓ ③ → ④ ↓ ⑤ ↓']];
@@ -378,7 +585,8 @@ const batSound=f=>{for(const b of BAT)if(b[0].split(' ').includes(f))return b[1]
 const rom={};[...VS,...VC].forEach(v=>rom[v[0]]=v[1]);[...CS,...CD].forEach(c=>rom[c[0]]=c[0]==='ㅇ'?'':c[1].split(',')[0]);
 const syl=(i,v,f)=>String.fromCharCode(0xAC00+(INI.indexOf(i)*21+MED.indexOf(v))*28+FIN.indexOf(f||''));
 const sylRom=(i,v,f)=>rom[i]+rom[v]+(f?(batSound(f)||rom[f]||''):'');
-const jmCard=(j,r,m,o)=>`<button class="jm" data-say="${j}"><span class="g">${j}</span><span class="r">${esc(r)}</span>${m?`<span class="m">${esc(m)}</span>`:''}<span class="o">${esc(o)}</span></button>`;
+const jamoSay=j=>{if(MED.includes(j))return syl('ㅇ',j);if(INI.includes(j))return syl(j,'ㅏ');return j};
+const jmCard=(j,r,m,o)=>`<button class="jm" data-say="${jamoSay(j)}" title="On entend : ${jamoSay(j)}"><span class="g">${j}</span><span class="r">${esc(r)}</span>${m?`<span class="m">${esc(m)}</span>`:''}<span class="o">${esc(o)}<br>🔊 on entend <b>${jamoSay(j)}</b></span></button>`;
 function abVowels(k){$('#ab-v').innerHTML=(k==='vs'?VS:VC).map(v=>jmCard(v[0],v[1],'',v[2])).join('');
   $('#ab-vnote').textContent=k==='vs'?'':'ㅚ, ㅙ et ㅞ se prononcent presque pareil : « wae ». ㅐ et ㅔ aussi sont très proches à l\'oral.'}
 function abCons(k){$('#ab-c').innerHTML=(k==='cs'?CS:CD).map(c=>jmCard(c[0],c[1],c[2],c[3])).join('')}
@@ -399,9 +607,89 @@ function abInit(){abVowels('vs');abCons('cs');abGrid('vs');seg('#ab-vseg',abVowe
   $('#b-v').innerHTML=[...VS,...VC].map(v=>`<option value="${v[0]}">${v[0]} · ${esc(v[1])}</option>`).join('');
   $('#b-f').innerHTML='<option value="">— aucun —</option>'+'ㄱㅋㄲㄴㄷㅌㅅㅆㅈㅊㅎㄹㅁㅂㅍㅇ'.split('').map(f=>`<option value="${f}">${f} → [${batSound(f)}]</option>`).join('');
   $('#b-i').value='ㅎ';$('#b-v').value='ㅏ';$('#b-f').value='ㄴ';['#b-i','#b-v','#b-f'].forEach(id=>$(id).onchange=abBuild);abBuild();
-  $('#ab-bat').innerHTML=BAT.map(b=>`<tr><td style="font-family:var(--disp);font-size:24px;letter-spacing:4px">${b[0]}</td><td style="font-size:18px"><b>${b[1]}</b></td><td>${b[2]}</td></tr>`).join('');abQuiz()}
-abInit();
+  $('#ab-bat').innerHTML=BAT.map(b=>`<tr><td style="font-family:var(--disp);font-size:24px;letter-spacing:4px">${b[0]}</td><td style="font-size:18px"><b>${b[1]}</b></td><td>${b[2].split(' · ').map(x=>{const k=x.split(' [')[0];return `<button class="rc" style="display:inline-grid;margin:2px" data-say="${k}"><span class="k">${esc(x)}</span></button>`}).join(' ')}</td></tr>`).join('');abQuiz();
+  $('#ab-batpair').innerHTML=[['아','sans batchim'],['악','[ㄱ] fermé au fond'],['안','[ㄴ]'],['앋','[ㄷ] langue aux dents'],['알','[ㄹ]'],['암','[ㅁ] lèvres fermées'],['압','[ㅂ] lèvres fermées'],['앙','[ng]']].map(([k,f])=>rc(k,f)).join('');
+  $('#ab-liai').innerHTML=[['한국어','[한구거] la langue coréenne'],['음악','[으막] la musique'],['맛있어요','[마시써요] c\'est bon'],['읽어요','[일거요] je lis'],['옷이','[오시] le vêtement (sujet)']].map(([k,f])=>rc(k,f)).join('');
+}
 
+
+/* ---------- repères ---------- */
+const NU=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉'],NS=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉'],NT=['','열','스물','서른','마흔','쉰','예순','일흔','여든','아흔'],SD=['','일','이','삼','사','오','육','칠','팔','구'];
+const nat=(n,short)=>{if(n<1||n>99)return '';const t=Math.floor(n/10),u=n%10;if(!u)return short&&n===20?'스무':NT[t];return NT[t]+(short?NS[u]:NU[u])};
+const sino4=n=>{let r='';[[1000,'천'],[100,'백'],[10,'십']].forEach(([v,w])=>{const d=Math.floor(n/v)%10;if(d)r+=(d===1?'':SD[d])+w});return r+SD[n%10]};
+const sino=n=>{if(n===0)return '영';let r='';const e=Math.floor(n/1e8),m=Math.floor(n/1e4)%1e4,l=n%1e4;if(e)r+=sino4(e)+'억';if(m)r+=(m===1&&!e?'':sino4(m))+'만';return r+sino4(l)};
+const MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+const monthKo=m=>m===6?'유월':m===10?'시월':sino(m)+'월';
+const rc=(k,f,n,hl)=>`<button class="rc" data-say="${esc(k)}"><span class="k">${hl?hl:esc(k)}</span>${n?`<span class="n">${esc(n)}</span>`:''}<span class="f">${esc(f)}</span></button>`;
+const bySub=pre=>D.words.filter(w=>w.sub&&w.sub.startsWith(pre));
+const wl=pre=>bySub(pre).map(w=>rc(w.ko,w.fr)).join('');
+function rpInit(){
+  const secs=[['rp-usage','Lequel choisir ?'],['rp-conv','Lire un nombre'],['rp-natif','Nombres coréens'],['rp-sino','Nombres sino-coréens'],['rp-q','Poser des questions'],['rp-heure','L\'heure'],['rp-jours','Jours et dates'],['rp-cal','Semaine, mois, saisons'],['rp-temps','Repères dans le temps'],['rp-classif','Classificateurs'],['rp-meteo','Météo'],['rp-pos','Positions']];
+  $('#rp-nav').innerHTML=secs.map(([i,l])=>`<button class="chip" data-go="${i}">${l}</button>`).join('');
+  $('#rp-nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})};
+  const sinoU=[['Dates (année, mois, jour)','2026년 11월 28일','이천이십육 년 십일월 이십팔 일'],['Argent (원, 유로)','15 000원','만오천 원'],['Téléphone (0 se dit 공)','010-1234','공일공 일이삼사'],['Étages (층)','3층','삼 층'],['Mois, le nom (월)','6월 · 10월','유월 · 시월'],['Durée en mois (개월)','3개월','삼 개월'],['Leçons (과)','2과','이 과'],['Pages (페이지, 쪽)','15쪽','십오 쪽'],['Numéros (번 = n°)','1번','일 번 (le n° 1)'],['Minutes, secondes (분, 초)','30분','삼십 분'],['Tout nombre à partir de 100','125','백이십오']];
+  const natU=[['L\'heure (시)','3시','세 시'],['Classificateurs (개, 명, 잔…)','2개 · 3명','두 개 · 세 명'],['Âge (살)','20살','스무 살'],['Nombre de fois (번)','2번','두 번 (deux fois)'],['Durée en mois (달)','2달','두 달'],['Durée en heures (시간)','3시간','세 시간'],['Durée en jours','2일','이틀']];
+  const ut=(t,c,sub,rows)=>`<div class="use${c}"><h3>${t}</h3><p class="ex2">${sub}</p><table>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td><span class="kk">${esc(r[1])}</span> → ${esc(r[2])}</td></tr>`).join('')}</table></div>`;
+  $('#rp-use').innerHTML=ut('Sino-coréen (일, 이, 삼…)','','Pour ce qui se numérote ou se mesure précisément.',sinoU)+ut('Coréen natif (하나, 둘, 셋…)',' alt','Pour compter des choses, des fois, et l\'heure. Seulement jusqu\'à 99.',natU);
+  $('#rp-traps').innerHTML=['<b>번</b> : 일 번 = le numéro 1 (sino) ≠ 한 번 = une fois (natif).','<b>시 / 시간</b> : 세 시 = à 3 h ≠ 세 시간 = pendant 3 heures (natif dans les deux cas).','<b>L\'heure mélange les deux</b> : 세 시 (natif) 삼십 분 (sino) = 3 h 30.','<b>Durée en mois</b> : deux façons, 두 달 (natif + 달) = 이 개월 (sino + 개월).','<b>Mois</b> : 유월 (juin) et 시월 (octobre), pas 육월 ni 십월.','<b>Devant un compteur</b> : 한, 두, 세, 네, 스무 (pas 하나 개, 스물 살).'].map(x=>`<li>${x}</li>`).join('');
+  const cv=()=>{const n=Math.max(0,Math.min(99999999,Math.floor(+$('#cv-n').value||0)));const s=sino(n),a=nat(n),b=nat(n,true);
+    $('#cv-out').innerHTML=`<div><small>Sino-coréen</small><b>${s}</b><button class="say" data-say="${s}" aria-label="Écouter">${sayIcon}</button></div>`+(a?`<div><small>Coréen natif</small><b>${a}</b><button class="say" data-say="${a}" aria-label="Écouter">${sayIcon}</button></div>`+(b!==a?`<div><small>Devant un compteur</small><b>${b}</b><span class="note">ex. ${b} 개, ${b} 명</span></div>`:''):`<div><small>Coréen natif</small><span class="note">${n===0?'pas de zéro en natif':'au-delà de 99, on utilise le sino-coréen'}</span></div>`)};
+  $('#cv-n').oninput=cv;cv();
+  const natL=[];for(let i=1;i<=10;i++)natL.push(rc(NU[i]||'열',String(i),NS[i]&&NS[i]!==NU[i]?'→ '+NS[i]:''));
+  [11,12,15].forEach(i=>natL.push(rc(nat(i),String(i))));[20,30,40,50,60,70,80,90].forEach(i=>natL.push(rc(NT[i/10],String(i),i===20?'→ 스무':'')));natL.push(rc(nat(99),'99'));
+  $('#rp-nat').innerHTML=natL.join('');
+  const sinL=[rc('영','0','(공 au téléphone)')];for(let i=1;i<=10;i++)sinL.push(rc(sino(i),String(i)));[11,15,20,23,100,125,1000,10000,16000,100000].forEach(i=>sinL.push(rc(sino(i),i.toLocaleString('fr-FR'))));
+  $('#rp-sin').innerHTML=sinL.join('');
+  $('#hr-h').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} h</option>`).join('');$('#hr-m').innerHTML=Array.from({length:12},(_,i)=>`<option value="${i*5}">${i*5} min</option>`).join('');
+  $('#hr-h').value=3;$('#hr-m').value=30;
+  const hr=()=>{const h=+$('#hr-h').value,m=+$('#hr-m').value,t=nat(h,true)+' 시'+(m?' '+sino(m)+' 분':''),t2=m===30?nat(h,true)+' 시 반':'';
+    $('#hr-out').innerHTML=`<div><small>Il est…</small><b>${t}</b><button class="say" data-say="${t}이에요" aria-label="Écouter">${sayIcon}</button></div>`+(t2?`<div><small>ou</small><b>${t2}</b><span class="note">반 = et demie</span></div>`:'')+`<div><small>Pendant ${h} h</small><b>${nat(h,true)} 시간</b><button class="say" data-say="${nat(h,true)} 시간" aria-label="Écouter">${sayIcon}</button></div>`};
+  $('#hr-h').onchange=hr;$('#hr-m').onchange=hr;hr();
+  $('#rp-hours').innerHTML=Array.from({length:12},(_,i)=>{const n=nat(i+1,true);return `<tr><td>${i+1}</td><td><b>${n} 시</b> · ${i+1} h</td><td><b>${n} 시간</b> · ${i+1} heure${i?'s':''}</td></tr>`}).join('');
+  $('#rp-day').innerHTML=wl('Le déroulement');$('#rp-ask').innerHTML=wl('Demander et dire');
+  $('#rp-31').innerHTML=Array.from({length:31},(_,i)=>rc(sino(i+1)+' 일',(i+1)+(i?'':'er')+' du mois',(i+1)+'일')).join('');
+  const DJ=[['하루','1 jour'],['이틀','2 jours'],['사흘','3 jours'],['나흘','4 jours'],['닷새','5 jours'],['엿새','6 jours'],['이레','7 jours'],['여드레','8 jours'],['아흐레','9 jours'],['열흘','10 jours']];
+  $('#rp-dur').innerHTML=DJ.map(([k,f])=>rc(k,f)).join('');
+  const WK=[['월요일','lundi','월 = lune'],['화요일','mardi','화 = feu'],['수요일','mercredi','수 = eau'],['목요일','jeudi','목 = bois'],['금요일','vendredi','금 = métal, or'],['토요일','samedi','토 = terre'],['일요일','dimanche','일 = soleil']];
+  $('#rp-week').innerHTML=WK.map(([k,f,n])=>rc(k,f,n)).join('');
+  $('#rp-months').innerHTML=MOIS.map((f,i)=>{const k=monthKo(i+1);return rc(k,f,(i+1)+'월',(i===5||i===9)?`<mark>${k}</mark>`:'')}).join('');
+  $('#rp-mdur').innerHTML=[1,2,3,6,12].map(n=>`<tr><td>${n} mois</td><td><b>${nat(n,true)} 달</b></td><td><b>${sino(n)} 개월</b></td></tr>`).join('');
+  $('#rp-seasons').innerHTML=[['봄','printemps'],['여름','été'],['가을','automne'],['겨울','hiver']].map(([k,f])=>rc(k,f)).join('');
+  $('#rp-weekx').innerHTML=bySub('La semaine').filter(w=>!/요일$/.test(w.ko)).concat(bySub('Les mois et').filter(w=>!/^(유월|시월|월)$/.test(w.ko))).concat(bySub('Vacances')).map(w=>rc(w.ko,w.fr)).join('');
+  $('#rp-tl').innerHTML=[['Jour',['어제','hier'],['오늘','aujourd\'hui'],['내일 · 모레','demain · après-demain']],['Semaine',['지난주','la semaine dernière'],['이번 주','cette semaine'],['다음 주','la semaine prochaine']],['Mois',['지난달','le mois dernier'],['이번 달','ce mois-ci'],['다음 달','le mois prochain']],['Année',['작년','l\'année dernière'],['올해','cette année'],['내년','l\'année prochaine']]].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(c=>`<td><button class="rc" style="display:block;width:100%;text-align:center" data-say="${c[0]}"><span class="k">${c[0]}</span><small style="display:block;font-size:12px;color:var(--mut)">${esc(c[1])}</small></button></td>`).join('')}</tr>`).join('');
+  $('#rp-rep').innerHTML=wl('Se repérer');$('#rp-when').innerHTML=wl('Quand ?');$('#rp-freq').innerHTML=wl('Combien de fois')+wl('X fois par');$('#rp-durs').innerHTML=wl('Les durées');
+  $('#rp-cl').innerHTML=wl('Les classificateurs');$('#rp-money').innerHTML=wl("L'argent");
+
+  const QT=[['뭐 (무엇)','quoi','지금 <mark>뭐</mark> 해요?','Tu fais quoi ?','한국어를 공부해요.','J\'étudie le coréen.'],
+   ['누구','qui','<mark>누구</mark>하고 가요?','Tu y vas avec qui ?','친구하고 가요.','J\'y vais avec un ami.'],
+   ['누가','qui (sujet)','<mark>누가</mark> 했어요?','Qui l\'a fait ?','지수 씨가 했어요.','C\'est Jisu.'],
+   ['언제','quand','<mark>언제</mark> 한국에 가요?','Quand vas-tu en Corée ?','내년에 갈 거예요.','J\'irai l\'année prochaine.'],
+   ['어디','où','<mark>어디</mark>에서 먹어요?','Où manges-tu ?','식당에서 먹어요.','Au restaurant.'],
+   ['왜','pourquoi','<mark>왜</mark> 한국어를 공부해요?','Pourquoi étudies-tu le coréen ?','한국에 가고 싶기 때문이에요.','Parce que je veux aller en Corée.'],
+   ['어떻게','comment','학교에 <mark>어떻게</mark> 가요?','Comment vas-tu à l\'école ?','지하철로 가요.','En métro.'],
+   ['어때요','comment est… ?','한국어 수업이 <mark>어때요</mark>?','Comment est le cours de coréen ?','재미있어요.','C\'est intéressant.'],
+   ['얼마','combien (prix)','이거 <mark>얼마</mark>예요?','C\'est combien ?','만 원이에요.','10 000 wons.'],
+   ['얼마나','combien de temps','<mark>얼마나</mark> 걸려요?','Ça prend combien de temps ?','십 분밖에 안 걸려요.','Seulement 10 minutes.'],
+   ['몇 + compteur','combien (on compte)','<mark>몇</mark> 시예요? · <mark>몇</mark> 살이에요?','Quelle heure est-il ? · Quel âge as-tu ?','세 시예요. · 스무 살이에요.','Il est 3 h. · J\'ai 20 ans.'],
+   ['며칠','le combien (date)','오늘이 <mark>며칠</mark>이에요?','On est le combien ?','이십팔 일이에요.','Le 28.'],
+   ['무슨 + nom','quel (genre de)','<mark>무슨</mark> 음식을 좋아해요?','Quel genre de plat aimes-tu ?','한국 음식을 좋아해요.','La cuisine coréenne.'],
+   ['어떤 + nom','quel (type, description)','<mark>어떤</mark> 영화를 좋아해요?','Quel type de film aimes-tu ?','재미있는 영화를 좋아해요.','Les films amusants.'],
+   ['어느 + nom','lequel (parmi un choix)','<mark>어느</mark> 나라 사람이에요?','De quel pays es-tu ?','프랑스 사람이에요.','Je suis française.']];
+  $('#rp-qt').innerHTML=QT.map(r=>`<div class="qrow"><div class="qh"><span class="k">${r[0]}</span><span>${esc(r[1])}</span></div><button class="rc" data-say="${r[2].replace(/<[^>]+>/g,'')}"><span class="k">${r[2]}</span><span class="f">Question · ${esc(r[3])}</span></button><button class="rc" data-say="${esc(r[4])}"><span class="k">${esc(r[4])}</span><span class="f">Réponse · ${esc(r[5])}</span></button></div>`).join('');
+  $('#rp-qready').innerHTML=wl('Les questions toutes');
+
+  const W=k=>D.words.find(w=>w.ko===k);
+  $('#rp-jr').innerHTML=[['하루','une journée, un jour'],['하루 종일','toute la journée'],['매일','tous les jours, chaque jour'],['하룻밤','une nuit'],['오늘','aujourd\'hui']].map(([k,f])=>rc(k,f)).join('');
+  $('#rp-cl2').innerHTML=[['장','feuilles, tickets, coupons, photos','종이 두 장'],['자루','stylos, crayons','연필 세 자루'],['켤레','paires (chaussures, chaussettes, gants)','양말 두 켤레'],['쌍','paire, couple','한 쌍'],['그릇','bols (riz, soupe, nouilles)','밥 한 그릇'],['접시','assiettes (plats)','만두 한 접시'],['조각','morceaux, parts','피자 두 조각'],['송이','fleurs','장미 한 송이'],['채','maisons, bâtiments','집 한 채'],['갑','paquets, boîtes','한 갑'],['팩','barquettes, packs','딸기 한 팩'],['층','étages (sino-coréen !)','삼 층']].map(([k,f,e])=>rc(k,f,e)).join('');
+  const TH=[['아주 추워요','glacial, très froid','#3b6fb6'],['춥다','froid','#5b8fd0'],['쌀쌀하다','frisquet','#7fb0d8'],['시원하다','frais, agréable','#8cc7b8'],['따뜻하다','doux, il fait bon','#e0b44a'],['덥다','chaud','#e08a3a'],['무덥다','chaud et lourd (humide)','#d0602e'],['아주 더워요','très chaud','#b8322a']];
+  $('#rp-thermo').innerHTML=TH.map(([k,f,c])=>`<button class="rc" style="--c:${c}" data-say="${k}"><span class="k">${k}</span><span class="f">${f}</span></button>`).join('');
+  $('#rp-sky').innerHTML=[['맑다','être clair, dégagé (beau temps)'],['날씨가 맑아요','le temps est clair, ensoleillé'],['해가 나다','il y a du soleil'],['화창하다','être radieux, ensoleillé'],['흐리다','être nuageux, couvert'],['날씨가 흐려요','le temps est couvert'],['날씨가 좋아요','il fait beau']].map(([k,f])=>rc(k,f)).join('');
+  $('#rp-prec').innerHTML=[['비가 와요','il pleut'],['눈이 와요','il neige'],['바람이 불어요','il y a du vent'],['안개가 끼다','il y a du brouillard'],['소나기','averse'],['장마','saison des pluies (été)'],['습하다','être humide']].map(([k,f])=>rc(k,f)).join('');
+  $('#rp-mnoun').innerHTML=wl('Le temps qu\'il fait');
+  $('#rp-p').innerHTML=wl('Les positions');$('#rp-dir').innerHTML=wl('Les directions');$('#rp-card').innerHTML=wl('Les points cardinaux');$('#rp-street').innerHTML=wl('Dans la rue');
+}
+
+abInit();
 /* ---------- grammaire ---------- */
 let curCard=null;
 function gList(){
@@ -430,49 +718,78 @@ function showCard(n,scroll){
 /* ---------- lexique ---------- */
 let lCat='Tout',lLimit=80;
 function lFilter(){
-  const q=norm($('#lq').value.trim()),t=$('#lt').value;
-  return D.words.filter(w=>(lCat==='Tout'||w.cat===lCat)&&(t==='*'||w.th===t)&&(!q||norm(w.fr).includes(q)||w.ko.includes(q)));
+  const q=norm($('#lq').value.trim()),t=$('#lt').value,su=$('#ls').hidden?'*':$('#ls').value;
+  return D.words.filter(w=>(lCat==='Tout'||w.cat===lCat)&&(t==='*'||w.th===t)&&(su==='*'||w.sub===su)&&(!q||norm(w.fr).includes(q)||w.ko.includes(q)));
 }
-const wRow=w=>`<div class="w"><button class="say" aria-label="Écouter ${esc(w.ko)}" data-say="${esc(w.ko)}">${sayIcon}</button><span class="k">${esc(w.ko)}</span><span class="fr">${esc(w.fr)}</span><span class="s">${esc(w.sub||w.th)} ${lvTags(w.lv)}</span></div>`;
+const naverQ=k=>String(k).replace(/\(.*?\)|\[.*?\]/g,'').split(/[\/·=,]/)[0].trim();
+const naver=k=>`<a class="nv" href="https://dict.naver.com/frkodict/#/search?query=${encodeURIComponent(naverQ(k))}" target="_blank" rel="noopener" title="Écouter un Coréen sur le dictionnaire Naver" aria-label="Écouter ${esc(naverQ(k))} sur Naver">🗣 Naver</a>`;
+const wRow=w=>`<div class="w"><button class="say" aria-label="Écouter ${esc(w.ko)}" data-say="${esc(w.ko)}">${sayIcon}</button><span class="k">${esc(w.ko)}</span><span class="fr">${esc(w.fr)}</span><span class="s">${esc(w.sub||w.th)} ${lvTags(w.lv)} ${naver(w.ko)}</span></div>`;
+const frLetter=f=>{let x=norm(f).replace(/^(etre|se|le|la|les|un|une) /,'').replace(/^(s'|l')/,'').replace(/^[^a-z0-9]+/,'');return (x[0]||'#').toUpperCase()};
+const gKey=w=>w.cat==='Verbe'?'Verbes · '+frLetter(w.fr):w.cat==='Adjectif'?'Adjectifs · '+frLetter(w.fr):w.th+(w.sub?' · '+w.sub:'');
+function lSubs(){const t=$('#lt').value;if(t==='*'){$('#ls').hidden=true;return}
+  const subs=[...new Set(D.words.filter(w=>w.th===t).map(w=>w.sub).filter(Boolean))];
+  $('#ls').innerHTML='<option value="*">Tous les sous-thèmes ('+subs.length+')</option>'+subs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');$('#ls').hidden=subs.length<2}
 function lRender(){
   const r=lFilter();
   $('#lcount').textContent=r.length+' mot'+(r.length>1?'s':'');
-  $('#llist').innerHTML=r.slice(0,lLimit).map(wRow).join('')||'<p class="empty">Aucun mot trouvé. Essaie sans accent ou avec un autre mot.</p>';
+  const groups={};r.forEach(w=>{const k=gKey(w);groups[k]=(groups[k]||0)+1});
+  let last='',html='';
+  r.slice(0,lLimit).forEach(w=>{const k=gKey(w);if(k!==last){html+=`<div class="wh"><span>${esc(k)}</span><small>${groups[k]}</small></div>`;last=k}html+=wRow(w)});
+  $('#llist').innerHTML=html?'<div class="wcol"><span></span><span>Coréen</span><span>Français</span><span style="text-align:right">Sous-thème · niveau</span></div>'+html:'<p class="empty">Aucun mot trouvé. Essaie sans accent ou avec un autre mot.</p>';
   $('#lmore').style.display=r.length>lLimit?'flex':'none';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});
 
-/* ---------- cartes mémoire ---------- */
-let deck=[],known=store.get('known',{}),total=0;
+/* ---------- cartes mémoire (répétition espacée) ---------- */
+const DAY=864e5,STEPS=[1,3,7,14,30];
+let deck=[],total=0,hist=[],srs=store.get('srs',null);
 const wid=w=>w.ko+'|'+w.fr;
+if(!srs){srs={};const old=store.get('known',{});Object.keys(old).forEach(k=>srs[k]={lv:1,due:Date.now()+DAY});store.set('srs',srs)}
+const isKnown=w=>(srs[wid(w)]||{}).lv>0, isDue=w=>{const r=srs[wid(w)];return !r||r.lv===0||r.due<=Date.now()};
+const stepTxt=lv=>{const d=STEPS[Math.min(lv,STEPS.length)-1];return d===1?'demain':d<7?`dans ${d} jours`:d===7?'dans 1 semaine':d===14?'dans 2 semaines':'dans 1 mois'};
 function decks(){
   const th=[...new Set(D.words.map(w=>w.th))].filter(t=>!['Verbe','Adjectif','Adverbes'].includes(t));
   return [['cat:Verbe','Verbes d\'action'],['cat:Adjectif','Adjectifs'],['cat:Adverbe','Adverbes'],...th.map(t=>['th:'+t,t]),['all','Tout le lexique (mélangé)']];
 }
+const deckSrc=()=>{const v=$('#fd').value;return v==='all'?D.words:v.startsWith('cat:')?D.words.filter(w=>w.cat===v.slice(4)):D.words.filter(w=>w.th===v.slice(3))};
 function fStart(){
-  const v=$('#fd').value;store.set('deck',v);
-  const src=v==='all'?D.words:v.startsWith('cat:')?D.words.filter(w=>w.cat===v.slice(4)):D.words.filter(w=>w.th===v.slice(3));
-  total=src.length;deck=shuffle(src.filter(w=>!known[wid(w)]));fShow();
+  store.set('deck',$('#fd').value);const src=deckSrc(),m=$('#fm').value;total=src.length;hist=[];
+  deck=shuffle(src.filter(w=>m==='all'?true:m==='known'?isKnown(w):isDue(w)));fShow();
 }
+function fStats(){const src=deckSrc(),k=src.filter(isKnown).length,due=src.filter(w=>isKnown(w)&&isDue(w)).length,nw=src.filter(w=>!srs[wid(w)]).length;
+  $('#fstats').innerHTML=[[k,'cartes sues'],[due,'à revoir aujourd\'hui'],[nw,'nouvelles']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
+  $('#fbar').style.width=(total?k/total*100:0)+'%'}
 function fShow(){
-  const done=total-deck.length;
-  $('#fbar').style.width=(total?done/total*100:0)+'%';
-  $('#fcount').textContent=`${done} / ${total} mots sus dans ce paquet`;
-  if(!deck.length){$('#fzone').innerHTML=`<div class="empty"><h2>Bravo, paquet terminé ! 🎉</h2><p>Tu peux le recommencer à zéro ou choisir un autre paquet.</p><button class="btn" id="freset">Recommencer ce paquet</button></div>`;
-    $('#freset').onclick=()=>{const v=$('#fd').value;D.words.forEach(w=>{if(v==='all'||(v.startsWith('cat:')&&w.cat===v.slice(4))||(v.startsWith('th:')&&w.th===v.slice(3)))delete known[wid(w)]});store.set('known',known);fStart()};return}
-  const w=deck[0],ko=$('#fs').value==='ko';
+  fStats();
+  const undo=hist.length?`<button class="btn alt" id="fundo">↶ Carte précédente</button>`:'';
+  $('#fcount').textContent=deck.length?`${deck.length} carte${deck.length>1?'s':''} dans cette série`:'';
+  if(!deck.length){const m=$('#fm').value,nx=deckSrc().map(w=>srs[wid(w)]).filter(r=>r&&r.lv>0).map(r=>r.due).sort((a,b)=>a-b)[0];
+    $('#fzone').innerHTML=`<div class="empty"><h2>${m==='due'?'Rien d\'autre à réviser aujourd\'hui 🎉':'Série terminée 🎉'}</h2><p>${nx&&m==='due'?'Prochaine révision : '+new Date(nx).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+'.':''} Tu peux revoir les cartes quand tu veux :</p>
+    <div class="go" style="justify-content:center">${undo}<button class="btn" id="fknown">Revoir les cartes que je sais</button><button class="btn alt" id="fall">Revoir tout le paquet</button></div>
+    <p style="margin-top:18px"><button class="fl" id="freset" style="border:0;background:none;font:inherit">Remettre ce paquet à zéro</button></p></div>`;
+    $('#fknown').onclick=()=>{$('#fm').value='known';fStart()};$('#fall').onclick=()=>{$('#fm').value='all';fStart()};
+    $('#freset').onclick=()=>{if(!$('#freset').dataset.c){$('#freset').dataset.c=1;$('#freset').textContent='Confirmer : tout ce paquet redevient « nouveau »';return}deckSrc().forEach(w=>delete srs[wid(w)]);store.set('srs',srs);$('#fm').value='due';fStart()};
+    if($('#fundo'))$('#fundo').onclick=fUndo;return}
+  const w=deck[0],ko=$('#fs').value==='ko',r=srs[wid(w)];
+  const badge=!r?'Nouvelle':r.lv>0?'Sue ('+r.lv+'/5)':'À revoir';
   $('#fzone').innerHTML=`<button class="flip" id="fc" aria-label="Retourner la carte"><div class="in">
-   <div class="face f"><span class="tag">${esc(w.sub||w.th)}</span><span class="${ko?'big':'mid'}">${esc(ko?w.ko:w.fr)}</span></div>
+   <div class="face f"><span class="tag">${esc(w.sub||w.th)} · ${badge}</span><span class="${ko?'big':'mid'}">${esc(ko?w.ko:w.fr)}</span></div>
    <div class="face b"><span class="tag">${esc(ko?w.ko:w.fr)}</span><span class="${ko?'mid':'big'}" style="${ko?'':'color:var(--blue)'}">${esc(ko?w.fr:w.ko)}</span><span class="tag">${esc(w.cat)}</span></div></div></button>
-   <p class="hint">Touche la carte (ou Espace) pour la retourner</p>
-   <div class="go" style="justify-content:center;margin-top:14px"><button class="btn red" id="fno">À revoir</button><button class="btn alt" id="fsay">${sayIcon} Écouter</button><button class="btn ok" id="fyes">Je sais</button></div>`;
+   <p class="hint">Touche la carte (ou Espace) pour la retourner · ← À revoir · → Je sais · Retour arrière = carte précédente</p>
+   <div class="go" style="justify-content:center;margin-top:14px">${undo}<button class="btn red" id="fno">À revoir</button><button class="btn alt" id="fsay">${sayIcon} Écouter</button><a class="btn alt" href="https://dict.naver.com/frkodict/#/search?query=${encodeURIComponent(naverQ(w.ko))}" target="_blank" rel="noopener">🗣 Voix humaine (Naver)</a><button class="btn ok" id="fyes">Je sais</button></div>
+   <p class="hint" id="fnext"></p>`;
   $('#fc').onclick=()=>$('#fc').classList.toggle('back');
   $('#fsay').onclick=()=>speak(w.ko);
-  $('#fyes').onclick=()=>{known[wid(w)]=1;store.set('known',known);deck.shift();fShow()};
-  $('#fno').onclick=()=>{deck.shift();deck.splice(Math.min(deck.length,4+Math.floor(Math.random()*4)),0,w);fShow()};
+  if($('#fundo'))$('#fundo').onclick=fUndo;
+  $('#fyes').onclick=()=>{const id=wid(w),prev=srs[id]?{...srs[id]}:null,lv=Math.min(((srs[id]||{}).lv||0)+1,STEPS.length);
+    hist.push({w,prev,deck:deck.slice()});srs[id]={lv,due:Date.now()+STEPS[lv-1]*DAY};store.set('srs',srs);deck.shift();fShow();
+    const n=$('#fnext');if(n)n.textContent=`« ${w.ko} » reviendra ${stepTxt(lv)}.`};
+  $('#fno').onclick=()=>{const id=wid(w),prev=srs[id]?{...srs[id]}:null;hist.push({w,prev,deck:deck.slice()});
+    srs[id]={lv:0,due:Date.now()};store.set('srs',srs);deck.shift();deck.splice(Math.min(deck.length,4+Math.floor(Math.random()*4)),0,w);fShow()};
 }
+function fUndo(){const h=hist.pop();if(!h)return;const id=wid(h.w);if(h.prev)srs[id]=h.prev;else delete srs[id];store.set('srs',srs);deck=h.deck;fShow()}
 document.addEventListener('keydown',e=>{if(!$('#v-reviser').classList.contains('on')||e.target.matches('input,select'))return;
-  if(e.key===' '&&$('#fc')){e.preventDefault();$('#fc').click()} if(e.key==='ArrowRight'&&$('#fyes'))$('#fyes').click(); if(e.key==='ArrowLeft'&&$('#fno'))$('#fno').click()});
+  if(e.key===' '&&$('#fc')){e.preventDefault();$('#fc').click()} if(e.key==='ArrowRight'&&$('#fyes'))$('#fyes').click(); if(e.key==='ArrowLeft'&&$('#fno'))$('#fno').click(); if(e.key==='Backspace'&&$('#fundo')){e.preventDefault();$('#fundo').click()}});
 
 /* ---------- quiz ---------- */
 let Q=null;
@@ -535,11 +852,12 @@ let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>
   $('#lt').innerHTML='<option value="*">Tous les thèmes</option>'+ths.map(t=>`<option>${esc(t)}</option>`).join('');
   $('#lcat').innerHTML=['Tout','Verbe','Adjectif','Adverbe','Vocabulaire'].map(x=>`<button class="chip${x==='Tout'?' on':''}" data-c="${x}">${x==='Tout'?'Tout':x==='Vocabulaire'?x:x+'s'}</button>`).join('');
   $('#lcat').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;lCat=b.dataset.c;lLimit=80;document.querySelectorAll('#lcat .chip').forEach(x=>x.classList.toggle('on',x===b));lRender()};
-  $('#lq').oninput=()=>{lLimit=80;lRender()};$('#lt').onchange=()=>{lLimit=80;lRender()};$('#lmore').onclick=()=>{lLimit+=120;lRender()};
+  $('#lq').oninput=()=>{lLimit=80;lRender()};$('#lt').onchange=()=>{lLimit=80;lSubs();lRender()};$('#ls').onchange=()=>{lLimit=80;lRender()};$('#lmore').onclick=()=>{lLimit+=120;lRender()};
   lRender();
   $('#fd').innerHTML=decks().map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('');$('#fd').value=store.get('deck','cat:Verbe');if(!$('#fd').value)$('#fd').value='cat:Verbe';
-  $('#fd').onchange=fStart;$('#fs').onchange=fShow;fStart();
+  $('#fd').onchange=fStart;$('#fs').onchange=fShow;$('#fm').onchange=fStart;fStart();
   qSetup();
+  rpInit();
   $('#r-conj').innerHTML=D.conj;
   route();
 }).catch(()=>{$('main').innerHTML='<p class="empty">Les fiches n\'ont pas pu être chargées. Recharge la page.</p>'});
