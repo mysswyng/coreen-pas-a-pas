@@ -284,6 +284,13 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 .dblk .dr{font-size:12px;font-weight:700;color:var(--rc)}
 .dfr{margin:6px 0 0;font-size:15px;color:var(--mut,#5a6378)}
 @media (prefers-color-scheme:dark){.dblk .dr,.dblk .dk b{filter:brightness(1.6)}}
+.spl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;margin-top:12px}
+.blks{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px 0}
+.blk{display:inline-flex;flex-direction:column;align-items:center;border:2px solid var(--solid);border-radius:10px;background:var(--bg);padding:4px 10px}
+.blk .bk{font-family:var(--kfont);font-size:calc(21px*var(--zoom,1));word-break:keep-all;white-space:nowrap}.blk .bk b{color:var(--red)}
+.blk .bl{font-size:11px;font-weight:600;color:var(--mut)}
+.gap{display:inline-flex;align-items:center;justify-content:center;min-width:26px;margin:0 3px;color:var(--gold);font-weight:800;font-size:18px;background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:6px}
+td,th,.rc .k,.vp .k,.ex .ko{word-break:keep-all}
 .tl th,.tl td{text-align:center}.tl td{font-weight:700;font-size:17px}.tl td small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.conv{grid-template-columns:minmax(0,1fr)}.rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -414,6 +421,37 @@ main{zoom:var(--zoom,1)}
         <p class="note">La liaison et l'explication de la fermeture du son sont des compléments ajoutés aux fiches d'origine.</p></div></div>
 
     <div class="ab-sec"><h2>6 · Je m'entraîne à lire</h2><p class="lead">Une syllabe s'affiche : choisis sa prononciation.</p><div class="panel" id="ab-quiz"></div></div>
+    <div class="ab-sec" id="ab-espaces"><h2>7 · Les espaces dans une phrase (띄어쓰기)</h2>
+      <p class="lead">En coréen, on met un espace entre chaque « bloc » de la phrase. Un bloc = un mot + tout ce qui s'y colle.</p>
+      <div class="card" style="margin-top:12px"><p class="rule">Ce qui se <b>colle</b> (pas d'espace) : la particule au nom (저<b>는</b>, 식당<b>에서</b>), la terminaison au verbe (먹<b>었어요</b>), 이에요 / 예요 au nom (학생<b>이에요</b>).</p>
+      <div class="tbl"><table><tr><th>Règle</th><th>Exemple</th></tr>
+      <tr><td>Particule collée au nom</td><td>친구<b>하고</b> · 커피<b>를</b> · 한국<b>에</b></td></tr>
+      <tr><td>Terminaison collée au verbe</td><td>먹<b>어요</b> · 갔<b>어요</b> · 좋<b>아요</b></td></tr>
+      <tr><td>이에요 / 예요 collé au nom</td><td>학생<b>이에요</b> · 의사<b>예요</b></td></tr>
+      <tr><td>Nombre en lettres + compteur : espace</td><td>두 명 · 세 시 · 한 잔 <i>(en chiffres, on colle : 2명, 3시)</i></td></tr>
+      <tr><td>Petits mots « outils » : espace</td><td>보는 <b>것</b> · 갈 <b>수</b> 있어요 · 먹은 <b>적</b>이 있어요</td></tr>
+      <tr><td>씨 après un prénom : espace</td><td>대영 씨 · 지수 씨</td></tr>
+      <tr><td>Nom + 하다 : collé (un seul verbe)</td><td>공부해요 · <i>mais</i> 공부를 해요 (deux blocs)</td></tr></table></div>
+      <p class="note">Astuce : les espaces tombent aux mêmes endroits que les cases de l'ordre de la phrase (fiche 1). Ici, chaque ▫ = un espace :<br><b>저는 ▫ 어제 ▫ 친구하고 ▫ 식당에서 ▫ 불고기를 ▫ 먹었어요.</b></p></div>
+      <div class="trap" style="margin-top:14px"><b>🎯 Pourquoi c'est important : un espace change le sens</b>
+      <p class="note" style="margin-top:6px">Chaque case = un bloc collé. Chaque <span class="gap">␣</span> = un espace.</p>
+      <div class="spl"><button class="say" type="button" data-say="아버지가 방에 들어가세요" aria-label="Écouter">▶</button><div><div class="blks"><span class="blk"><span class="bk">아버지<b>가</b></span><span class="bl">Sujet : papa + 가</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">방<b>에</b></span><span class="bl">Lieu : chambre + 에</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">들어가세요</span><span class="bl">Verbe</span></span></div><p class="dfr">Papa entre dans <b>la chambre</b>. (방 = chambre)</p></div></div><div class="spl"><button class="say" type="button" data-say="아버지 가방에 들어가세요" aria-label="Écouter">▶</button><div><div class="blks"><span class="blk"><span class="bk">아버지</span><span class="bl">papa (sans particule)</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">가방<b>에</b></span><span class="bl">Lieu : sac + 에</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">들어가세요</span><span class="bl">Verbe</span></span></div><p class="dfr">Papa entre dans <b>le sac</b> ! (가방 = sac) 😄</p></div></div>
+      <p class="note" style="margin-top:6px">Même lettres, mêmes sons : seul l'espace a bougé (가 passe d'un bloc à l'autre). C'est l'exemple classique que les Coréens utilisent eux-mêmes.</p></div>
+      <div class="card" style="margin-top:14px"><h3 style="font-size:17px;margin:0">Sur des phrases plus longues</h3><div class="spl"><button class="say" type="button" data-say="저는 주말에 친구하고 카페에서 커피를 마셨어요" aria-label="Écouter">▶</button><div><div class="blks"><span class="blk"><span class="bk">저<b>는</b></span><span class="bl">Sujet</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">주말<b>에</b></span><span class="bl">Temps</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">친구<b>하고</b></span><span class="bl">Avec qui</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">카페<b>에서</b></span><span class="bl">Lieu</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">커피<b>를</b></span><span class="bl">COD</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">마셨어요</span><span class="bl">Verbe</span></span></div><p class="dfr">Le week-end, j'ai bu un café au café avec un ami.</p></div></div><div class="spl"><button class="say" type="button" data-say="저는 드라마를 보는 것을 좋아해요" aria-label="Écouter">▶</button><div><div class="blks"><span class="blk"><span class="bk">저<b>는</b></span><span class="bl">Sujet</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">드라마<b>를</b></span><span class="bl">COD</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">보는</span><span class="bl">regarder</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">것<b>을</b></span><span class="bl">« le fait de »</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">좋아해요</span><span class="bl">Verbe</span></span></div><p class="dfr">J'aime regarder des dramas. (것 est un mot à part : espace avant)</p></div></div></div></div>
+
+    <div class="ab-sec" id="ab-intonation"><h2>8 · L'intonation : elle donne le sens</h2>
+      <p class="lead">En style poli (-요), une affirmation et une question s'écrivent pareil. À l'oral, <b>seule la mélodie de la fin</b> fait la différence. Touche pour écouter.</p>
+      <div class="card" style="margin-top:12px"><p class="rule">↘ La voix descend à la fin = j'affirme, ou je propose. ↗ La voix monte à la fin = je pose une question.</p>
+      <div class="tbl"><table><tr><th>La phrase</th><th>↘ voix qui descend</th><th>↗ voix qui monte</th></tr>
+      <tr><td><b>가요</b></td><td>J'y vais. · Allons-y.</td><td>Tu y vas ?</td></tr>
+      <tr><td><b>밥 먹었어요</b></td><td>J'ai mangé.</td><td>Tu as mangé ?</td></tr>
+      <tr><td><b>같이 가요</b></td><td>Allons-y ensemble. (proposition)</td><td>On y va ensemble ?</td></tr>
+      <tr><td><b>어디 가요</b></td><td>Où vas-tu ? (je demande le lieu)</td><td>Tu vas quelque part ? (oui / non)</td></tr>
+      <tr><td><b>뭐 먹어요</b></td><td>Qu'est-ce que tu manges ?</td><td>Tu manges quelque chose ? (oui / non)</td></tr></table></div>
+      <p class="note">Avec 어디, 뭐, 누구 : voix qui descend = « où, quoi, qui ? ». Voix qui monte = « quelque part, quelque chose, quelqu'un ? ». La réponse attendue n'est pas la même !</p></div>
+      <div class="rw" style="margin-top:12px"><button class="rc" data-say="가요."><span class="k">가요.</span><span class="f">↘ J'y vais.</span></button><button class="rc" data-say="가요?"><span class="k">가요?</span><span class="f">↗ Tu y vas ?</span></button><button class="rc" data-say="밥 먹었어요."><span class="k">밥 먹었어요.</span><span class="f">↘ J'ai mangé.</span></button><button class="rc" data-say="밥 먹었어요?"><span class="k">밥 먹었어요?</span><span class="f">↗ Tu as mangé ?</span></button></div>
+      <p class="note" style="margin-top:8px">Contrairement au chinois, les syllabes coréennes n'ont pas de « ton » propre : on les prononce assez à plat, et c'est la fin de phrase qui porte la mélodie. La voix de synthèse ne rend pas toujours bien la montée : écoute surtout ton professeur et les dramas.</p>
+      <p class="note">Les sections 7 et 8 sont des compléments ajoutés aux fiches d'origine.</p></div>
   </section>
 
   <section class="view" id="v-recherche"><h2 id="sr-title">Résultats</h2><div class="sr" id="sr"></div></section>
@@ -1029,15 +1067,15 @@ route();
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 /* ---------- phrases décortiquées (fiche 1) ---------- */
-const ROLES={S:['Sujet','#2e6b5e'],T:['Temps','#b07d12'],A:['Avec qui','#7a4fa0'],L:['Lieu','#2f6fae'],C:['COD','#c43d2e'],V:['Verbe','#1d1d1d']};
+const ROLES={S:['Sujet','#2e6b5e'],T:['Temps (quand ?)','#b07d12'],A:['Avec qui','#7a4fa0'],L:['Lieu','#2f6fae'],C:['COD','#c43d2e'],V:['Verbe','#1d1d1d']};
 const DECO={1:[
  {fr:"Hier, j'ai mangé du bulgogi au restaurant avec un ami.",p:[['S','저','는'],['T','어제',''],['A','친구','하고'],['L','식당','에서'],['C','불고기','를'],['V','먹었어요','']]},
  {fr:"Aujourd'hui, j'ai bu un café avec un ami au café.",p:[['S','저','는'],['T','오늘',''],['A','친구','하고'],['L','카페','에서'],['C','커피','를'],['V','마셨어요','']]},
- {fr:"Daeyoung regarde des dramas à la maison le week-end.",p:[['S','대영 씨','는'],['T','주말','에'],['L','집','에서'],['C','드라마','를'],['V','봐요','']],note:"Pas de « avec qui » ici : on saute la case, l'ordre des autres ne change pas."}
+ {fr:"Daeyoung regarde des dramas à la maison le week-end.",p:[['S','대영 씨','는'],['T','주말','에'],['L','집','에서'],['C','드라마','를'],['V','봐요','']],note:"Ici, personne n'accompagne Daeyoung : il n'y a pas de case « avec qui ». On passe simplement à la case suivante."}
 ]};
 function decoHtml(n){const L=DECO[n];if(!L)return '';
  return `<div class="deco"><h3>🔍 La phrase décortiquée</h3><p class="note">Chaque bloc = une case de l'ordre. En gras : la particule qui dit le rôle du mot. Touche un bloc pour l'écouter.</p>${L.map(x=>`<div class="dline"><div class="dblocks">${x.p.map(([r,m,pa])=>`<button class="dblk" type="button" data-say="${esc(m+pa)}" style="--rc:${ROLES[r][1]}"><span class="dk">${esc(m)}<b>${esc(pa)}</b></span><span class="dr">${ROLES[r][0]}${pa?` · ${esc(pa)}`:''}</span></button>`).join('')}</div><p class="dfr">${esc(x.fr)}</p>${x.note?`<p class="note">${esc(x.note)}</p>`:''}</div>`).join('')}
- <p class="note"><b>Pourquoi le temps en 2ᵉ ?</b> C'est l'ordre le plus courant, celui de la fiche du cours. En coréen, le temps se met souvent au tout début ou juste après le sujet (어제 저는… ou 저는 어제…). Ce qui ne bouge jamais : <b>le verbe à la fin</b>. Les particules (는, 하고, 에서, 를) disent qui fait quoi, donc l'ordre du milieu peut un peu bouger.</p></div>`}
+ <div class="rule" style="margin-top:14px">À retenir : le verbe est toujours <b>la dernière case</b> de la phrase. Sa terminaison change selon le temps (먹어요 = je mange, 먹었어요 = j'ai mangé), mais il reste à la fin.</div><p class="note" style="margin-top:8px">Le <b>complément de temps</b> (il répond à la question « quand ? ») peut aussi se mettre en tout premier : <b>어제</b> 저는 불고기를 먹었어요 = 저는 <b>어제</b> 불고기를 먹었어요. Les deux sont justes.</p><p class="note" style="margin-top:4px">Les espaces se placent entre ces cases : voir <a class="fl" href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-espaces').scrollIntoView(),300)">les espaces dans une phrase</a>.</p><p class="note" style="margin-top:4px">Il prend deux formes : un <b>adverbe de temps</b> seul (어제, 오늘, 내일, 지금 : jamais de 에) ou un <b>nom de temps + 에</b> (주말에, 월요일에, 세 시에).</p></div>`}
 /* ---------- impression d'une fiche ---------- */
 function printEl(el){if(!el)return;document.querySelectorAll('.print-me').forEach(x=>x.classList.remove('print-me'));
   el.classList.add('print-me');document.body.classList.add('printing');

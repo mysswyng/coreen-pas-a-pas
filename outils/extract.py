@@ -63,6 +63,10 @@ xf=ls.find('section',class_='xform')
 for n in xf.find_all('span',class_='lv'): n.decompose()
 xform=xf.decode_contents()
 xform=re.sub(r'<p class="note">Sources :.*?</p>','',xform,flags=re.S).replace(' · détails dans ta grammaire','').replace('viennent de tes fiches de grammaire','viennent des fiches de grammaire')
+FIX={5: [("Consonne → 을 · voyelle → 를. Ce que l'on mange, voit, achète…", "Consonne → 을 · voyelle → 를. Elle marque ce que l'on lit, boit, étudie, regarde… (le « quoi ? » de l'action)."), ('<p class="warn"><b>⚠ Particularité</b> Jamais avec 있다 / 없다 / 이다 : 시간을 없어요 ✗. À l\'oral, on l\'omet souvent : 밥 먹었어요? (tu as mangé ?)</p>', '<p class="note">Dernier exemple : 보는 것 (« le fait de regarder ») est un verbe transformé en nom. Il se comporte comme un nom, donc il prend aussi 을 : 보는 것을 좋아해요. Voir fiche 68.</p>\n<p class="warn"><b>⚠ Particularité</b> Jamais 을 / 를 avec 있다 / 없다 / 이다 : 시간을 없어요 ✗ → 시간이 없어요 ou 시간은 없어요 ✓. À l\'oral, on omet souvent la particule : 밥 먹었어요? (tu as mangé ?). Version complète, à l\'écrit : 밥을 먹었어요?</p>')]}
+for c in cards:
+    for a,b in FIX.get(c['n'],[]):
+        c['html']=c['html'].replace(a,b)
 out={'parts':parts,'cards':cards,'conj':conj_html,'nature':nature,'xform':xform,'words':words}
 json.dump(out,open(sys.argv[3],'w'),ensure_ascii=False)
 from collections import Counter
