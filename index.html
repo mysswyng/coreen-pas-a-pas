@@ -236,6 +236,54 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 .rec-on{animation:pulse 1s infinite}@keyframes pulse{50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){.rec-on{animation:none}}
 .phelp{margin:4px 0 10px;font-size:14px}.phelp summary{cursor:pointer;font-weight:600;color:var(--solid)}.phelp ul{margin:6px 0 0;padding-left:20px}.phelp li{margin:3px 0}
+/* voyage */
+.vy-sc{margin-top:34px;scroll-margin-top:140px}
+.vy-sc>h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.vy-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.vp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.vp .k{font-family:var(--kfont);font-size:calc(22px*var(--zoom,1));font-weight:600;line-height:1.3}
+.vp .f{display:block;font-size:15px;color:var(--mute,#5a6378)}
+.vp .say{width:42px;height:42px}
+.vp .show{min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;white-space:nowrap}
+.vp .slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.vp .slots .chip{min-height:30px;font-size:13px;padding:0 10px}
+.vp mark.slot{background:var(--gold,#e8b53a);color:#1d1d1d;border-radius:6px;padding:0 4px}
+.vy-hear{margin-top:10px;font-size:15px}.vy-hear summary{cursor:pointer;font-weight:600;color:var(--solid)}
+.vy-hear .vp{background:transparent;border-style:dashed}
+.vy-tip{background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--solid);border-radius:12px;padding:12px 14px;margin-top:10px}
+.vy-tip b{display:block;margin-bottom:4px}
+#vshow{position:fixed;inset:0;z-index:100;background:#faf7ef;color:#1d1d1d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+#vshow[hidden]{display:none}
+#vshow .big{font-family:var(--kfont);font-size:clamp(40px,11vw,96px);font-weight:700;line-height:1.25;word-break:keep-all}
+#vshow .sm{font-size:18px;color:#5a6378}
+#vshow .row{display:flex;gap:10px}
+.prt{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:13px;font-family:inherit;font-weight:600;vertical-align:middle}
+.rp-sec>h2 .prt,.vy-sc>h2 .prt{margin-left:auto}
+@media(max-width:600px){.vp{gap:8px;padding:8px 10px}.vp .show{padding:0 10px}.vp .show .lbl{display:none}.vp .k{font-size:calc(20px*var(--zoom,1))}}
+/* impression d'une fiche */
+@media print{
+ @page{size:A4;margin:12mm}
+ body.printing{background:#fff!important;color:#000!important}
+ body.printing header,body.printing footer,body.printing #loupe,body.printing #toast,body.printing #vshow{display:none!important}
+ body.printing main{zoom:1;max-width:none;padding:0}
+ body.printing main *:not(.print-me):not(:has(.print-me)):not(.print-me *){display:none!important}
+ body.printing .print-me{margin:0!important;break-inside:auto}
+ body.printing .print-me button.say,body.printing .print-me .prt,body.printing .print-me .show,body.printing .print-me .nv,body.printing .print-me .nav2,body.printing .print-me .slots,body.printing .print-me .vy-hear summary{display:none!important}
+ body.printing .print-me .vy-hear{display:block}
+ body.printing .print-me *{color:#000!important;background:transparent!important;box-shadow:none!important}
+ body.printing .print-me mark,body.printing .print-me mark.slot{background:#ffe9a8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.printing .print-me .vp,body.printing .print-me .rc,body.printing .print-me tr{break-inside:avoid}
+ body.printing .print-me h1,body.printing .print-me h2{font-size:26px}
+ body.printing .print-me .vp .k{font-size:22px}
+}
+.deco{border:1.5px dashed var(--line);border-radius:14px;padding:14px;margin-top:6px}
+.deco h3{margin:0 0 4px}.dline{margin-top:14px}
+.dblocks{display:flex;flex-wrap:wrap;gap:6px}
+.dblk{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--rc);border-top-width:6px;border-radius:10px;background:var(--bg);padding:6px 10px;cursor:pointer;font-family:inherit;color:var(--ink)}
+.dblk .dk{font-family:var(--kfont);font-size:calc(21px*var(--zoom,1))}.dblk .dk b{color:var(--rc);filter:brightness(.9)}
+.dblk .dr{font-size:12px;font-weight:700;color:var(--rc)}
+.dfr{margin:6px 0 0;font-size:15px;color:var(--mut,#5a6378)}
+@media (prefers-color-scheme:dark){.dblk .dr,.dblk .dk b{filter:brightness(1.6)}}
 .tl th,.tl td{text-align:center}.tl td{font-weight:700;font-size:17px}.tl td small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.conv{grid-template-columns:minmax(0,1fr)}.rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -304,7 +352,7 @@ main{zoom:var(--zoom,1)}
     <p id="vnote"></p>
   </div>
   <nav class="tabs" aria-label="Sections">
-    <a href="#accueil" data-v="accueil">Accueil</a><a href="#alphabet" data-v="alphabet">Alphabet</a><a href="#grammaire" data-v="grammaire">Grammaire</a><a href="#lexique" data-v="lexique">Lexique</a><a href="#reperes" data-v="reperes">Repères</a><a href="#reviser" data-v="reviser">Cartes mémoire</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#regles" data-v="regles">Conjugaison</a>
+    <a href="#accueil" data-v="accueil">Accueil</a><a href="#alphabet" data-v="alphabet">Alphabet</a><a href="#grammaire" data-v="grammaire">Grammaire</a><a href="#lexique" data-v="lexique">Lexique</a><a href="#reperes" data-v="reperes">Repères</a><a href="#voyage" data-v="voyage">Voyage</a><a href="#reviser" data-v="reviser">Cartes mémoire</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#regles" data-v="regles">Conjugaison</a>
   </nav>
 </header>
 <main>
@@ -328,6 +376,7 @@ main{zoom:var(--zoom,1)}
       <a class="tile" href="#alphabet"><b>L'alphabet hangeul</b><span>Voyelles, consonnes, ordre des traits, syllabes et batchim. Le point de départ.</span></a>
       <a class="tile" href="#grammaire"><b>80 fiches de grammaire</b><span>Particules, politesse, liaisons, temps, transformer un verbe en nom… du plus utile au plus rare.</span></a>
       <a class="tile" href="#lexique"><b>Lexique français → coréen</b><span>Verbes, adjectifs, adverbes et vocabulaire par thème.</span></a>
+      <a class="tile" href="#voyage"><b>Ton voyage en Corée</b><span>Des phrases simples pour te débrouiller : restaurant, taxi, bus, toilettes, perdu(e). Avec des astuces.</span></a>
       <a class="tile" href="#reperes"><b>Repères : nombres, heure, questions</b><span>Coréen ou sino-coréen ? L'heure, les dates, poser des questions, les classificateurs et les positions.</span></a>
       <a class="tile" href="#reviser"><b>Cartes mémoire</b><span>Retourne, dis « je sais » ou « à revoir ». Ta progression est gardée.</span></a>
       <a class="tile" href="#quiz"><b>Quiz de 10 questions</b><span>Choisis un thème et un sens de traduction.</span></a>
@@ -388,6 +437,15 @@ main{zoom:var(--zoom,1)}
   </section>
 
 
+  <section class="view" id="v-voyage">
+    <h1>Ton voyage en Corée</h1>
+    <p class="lead">Des phrases courtes pour te débrouiller. Pas besoin de connaître le nom des plats ou des lieux : montre du doigt ou montre ton téléphone, et dis la phrase. Touche ▶ pour écouter, 📱 pour afficher la phrase en grand et la montrer.</p>
+    <div class="rp-nav" id="vy-nav"></div>
+    <div id="vy-scenes"></div>
+    <div class="rp-sec" id="vy-quiz"><h2>Entraîne-toi : que dis-tu ?</h2><div class="panel" id="vy-q"></div></div>
+    <div class="rp-sec" id="vy-tips"><h2>Astuces pratiques</h2><div id="vy-tl"></div></div>
+    <p class="note" style="margin-top:28px">Phrases préparées avec l'aide de Claude (IA), en cours de relecture par un professeur. Astuces vérifiées sur le web en novembre 2026 : les applis évoluent, revérifie avant de partir.</p>
+  </section>
   <section class="view" id="v-reperes">
     <h1>Repères : compter, dater, questionner, situer</h1>
     <p class="lead">Les deux systèmes de nombres et quand les utiliser, l'heure et les durées, le calendrier, les classificateurs et les positions. Touche un mot pour l'écouter. Règles détaillées : fiches 52 et 53 de la grammaire.</p>
@@ -512,6 +570,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,"'");
 const store={get(k,d){try{const v=localStorage.getItem('kn-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('kn-'+k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const prtBtn='<button class="prt" type="button" data-print="1">🖨️ Imprimer la fiche</button>';
 const sayIcon='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>';
 let D=null,voice=null,VS_=store.get('voice',{rate:0.7,uri:''});
 let voicesReady=false;
@@ -546,7 +605,7 @@ const linkFiches=h=>h.replace(/fiche (\d{1,2})\b/g,(m,n)=>`<a class="fl" href="#
 const addSay=root=>root.querySelectorAll('.ex .ko').forEach(el=>{const b=document.createElement('button');b.className='say';b.type='button';b.setAttribute('aria-label','Écouter');b.innerHTML=sayIcon;b.onclick=()=>speak(el.firstChild?el.textContent:'');el.appendChild(b)});
 
 /* ---------- navigation ---------- */
-const views=['accueil','alphabet','reperes','grammaire','lexique','reviser','quiz','regles','recherche'];
+const views=['accueil','alphabet','reperes','voyage','grammaire','lexique','reviser','quiz','regles','recherche'];
 function route(){
   let h=location.hash.slice(1)||'accueil',fiche=null;
   if(h.startsWith('fiche-')){fiche=+h.slice(6);h='grammaire'}
@@ -750,8 +809,8 @@ function showCard(n,scroll){
   const prev=D.cards.find(x=>x.n===c.n-1),next=D.cards.find(x=>x.n===c.n+1);
   const part=D.parts.find(p=>p.letter===c.part);
   $('#gcard').innerHTML=`<article class="card"><div class="chead"><span class="num">Fiche ${c.n} · ${esc(part.name)}</span><h2>${esc(c.ko)}</h2><span class="fr">${esc(c.fr)}</span>
-  <div style="margin-top:8px">${c.nat.map(x=>`<span class="nat">${esc(x)}</span>`).join('')}${lvTags(c.lv)} <span class="st">${stars(c.st)}</span></div></div>
-  ${linkFiches(c.html)}
+  <div style="margin-top:8px">${prtBtn}${c.nat.map(x=>`<span class="nat">${esc(x)}</span>`).join('')}${lvTags(c.lv)} <span class="st">${stars(c.st)}</span></div></div>
+  ${linkFiches(c.html)}${decoHtml(c.n)}
   <div class="nav2">${prev?`<a class="btn alt" href="#fiche-${prev.n}">← ${prev.n}</a>`:'<span></span>'}${next?`<a class="btn alt" href="#fiche-${next.n}">${next.n} →</a>`:''}</div></article>`;
   addSay($('#gcard'));
   document.querySelectorAll('#glist .gi').forEach(b=>b.classList.toggle('on',+b.dataset.n===c.n));
@@ -922,10 +981,10 @@ function qShow(){
   $('#qzone').innerHTML=`<div class="bar"><i style="width:${Q.i/Q.items.length*100}%"></i></div><p class="count center">Question ${Q.i+1} / ${Q.items.length} · score ${Q.score}</p>
   <p class="q${ko?'':' fr'}">${esc(ko?w.ko:w.fr)}</p>${ko?`<p class="center"><button class="say" data-say="${esc(w.ko)}" aria-label="Écouter">${sayIcon}</button></p>`:''}
   <div class="opts">${it.opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(ko?o.fr:o.ko)}</button>`).join('')}</div><div id="qnext"></div>`;
-  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#qzone .opt').forEach(b=>b.onclick=()=>{
     const o=it.opts[+b.dataset.j],good=o===w;
     if(good)Q.score++;else Q.wrong.push(w);
-    document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(it.opts[+x.dataset.j]===w)x.classList.add('good')});
+    document.querySelectorAll('#qzone .opt').forEach(x=>{x.disabled=true;if(it.opts[+x.dataset.j]===w)x.classList.add('good')});
     if(!good)b.classList.add('bad');
     $('#qnext').innerHTML=`<div class="go" style="justify-content:center;margin-top:16px"><button class="btn" id="qn">${Q.i+1<Q.items.length?'Question suivante →':'Voir mon score'}</button></div>`;
     $('#qn').onclick=()=>{Q.i++;qShow()};$('#qn').focus();
@@ -968,6 +1027,110 @@ let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>
 }).catch(()=>{$('main').innerHTML='<p class="empty">Les fiches n\'ont pas pu être chargées. Recharge la page.</p>'});
 route();
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+
+/* ---------- phrases décortiquées (fiche 1) ---------- */
+const ROLES={S:['Sujet','#2e6b5e'],T:['Temps','#b07d12'],A:['Avec qui','#7a4fa0'],L:['Lieu','#2f6fae'],C:['COD','#c43d2e'],V:['Verbe','#1d1d1d']};
+const DECO={1:[
+ {fr:"Hier, j'ai mangé du bulgogi au restaurant avec un ami.",p:[['S','저','는'],['T','어제',''],['A','친구','하고'],['L','식당','에서'],['C','불고기','를'],['V','먹었어요','']]},
+ {fr:"Aujourd'hui, j'ai bu un café avec un ami au café.",p:[['S','저','는'],['T','오늘',''],['A','친구','하고'],['L','카페','에서'],['C','커피','를'],['V','마셨어요','']]},
+ {fr:"Daeyoung regarde des dramas à la maison le week-end.",p:[['S','대영 씨','는'],['T','주말','에'],['L','집','에서'],['C','드라마','를'],['V','봐요','']],note:"Pas de « avec qui » ici : on saute la case, l'ordre des autres ne change pas."}
+]};
+function decoHtml(n){const L=DECO[n];if(!L)return '';
+ return `<div class="deco"><h3>🔍 La phrase décortiquée</h3><p class="note">Chaque bloc = une case de l'ordre. En gras : la particule qui dit le rôle du mot. Touche un bloc pour l'écouter.</p>${L.map(x=>`<div class="dline"><div class="dblocks">${x.p.map(([r,m,pa])=>`<button class="dblk" type="button" data-say="${esc(m+pa)}" style="--rc:${ROLES[r][1]}"><span class="dk">${esc(m)}<b>${esc(pa)}</b></span><span class="dr">${ROLES[r][0]}${pa?` · ${esc(pa)}`:''}</span></button>`).join('')}</div><p class="dfr">${esc(x.fr)}</p>${x.note?`<p class="note">${esc(x.note)}</p>`:''}</div>`).join('')}
+ <p class="note"><b>Pourquoi le temps en 2ᵉ ?</b> C'est l'ordre le plus courant, celui de la fiche du cours. En coréen, le temps se met souvent au tout début ou juste après le sujet (어제 저는… ou 저는 어제…). Ce qui ne bouge jamais : <b>le verbe à la fin</b>. Les particules (는, 하고, 에서, 를) disent qui fait quoi, donc l'ordre du milieu peut un peu bouger.</p></div>`}
+/* ---------- impression d'une fiche ---------- */
+function printEl(el){if(!el)return;document.querySelectorAll('.print-me').forEach(x=>x.classList.remove('print-me'));
+  el.classList.add('print-me');document.body.classList.add('printing');
+  document.querySelectorAll('details').forEach(d=>{if(el.contains(d)){d.dataset.wasOpen=d.open?'1':'';d.open=true}});
+  setTimeout(()=>window.print(),50)}
+addEventListener('afterprint',()=>{document.body.classList.remove('printing');document.querySelectorAll('.print-me').forEach(x=>x.classList.remove('print-me'));
+  document.querySelectorAll('details[data-was-open]').forEach(d=>{d.open=!!d.dataset.wasOpen;delete d.dataset.wasOpen})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-print]');if(!b)return;e.preventDefault();
+  printEl(b.closest('.rp-sec,.vy-sc,article.card,#v-voyage'+(b.dataset.print==='all'?'':'-none')))});
+document.querySelectorAll('#v-reperes .rp-sec>h2').forEach(h=>h.insertAdjacentHTML('beforeend',' '+prtBtn));
+
+/* ---------- ton voyage en Corée ---------- */
+const VDEST=[['부산','Busan'],['대구','Daegu'],['전주','Jeonju'],['경주','Gyeongju'],['여기','ici (en montrant)']];
+const VOY=[
+ {id:'secours',ic:'🆘',t:'Phrases de secours',d:'Valables partout : restaurant, gare, rue. À apprendre en premier.',me:[
+  ['안녕하세요.','Bonjour.'],['잘 모르겠어요.','Je ne sais pas (comment faire).'],['도와주세요.','Aidez-moi, s\'il vous plaît.'],
+  ['좀 도와주시겠어요?','Vous pourriez m\'aider ? (plus poli)'],['다시 말해 주세요.','Vous pouvez répéter ?'],['천천히 말해 주세요.','Plus lentement, s\'il vous plaît.'],
+  ['한국어 잘 못해요.','Je ne parle pas bien coréen.'],['한국어 배우고 있어요.','J\'apprends le coréen.'],['한국어로 말해 주세요.','Parlez-moi en coréen, s\'il vous plaît.'],['영어 할 수 있어요?','Vous parlez anglais ?'],['감사합니다.','Merci.'],['괜찮아요.','Ça va · Non merci · Pas de souci.']]},
+ {id:'resto',ic:'🍜',t:'Au restaurant',d:'Tu ne connais pas les plats ? Montre du doigt et demande.',me:[
+  ['저기요!','S\'il vous plaît ! (pour appeler)'],['이거 주세요.','Ça, s\'il vous plaît. (en montrant)'],['이거 뭐예요?','C\'est quoi, ça ?'],
+  ['안에 뭐가 들어가요?','Qu\'est-ce qu\'il y a dedans ?'],['매워요?','C\'est épicé ?'],['안 맵게 해 주세요.','Pas épicé, s\'il vous plaît.'],
+  ['추천해 주세요.','Qu\'est-ce que vous me conseillez ?'],['물 주세요.','De l\'eau, s\'il vous plaît.'],['포장해 주세요.','À emporter, s\'il vous plaît.'],['계산해 주세요.','L\'addition, s\'il vous plaît.']],
+  hear:[['어서 오세요.','Bienvenue !'],['몇 분이세요?','Vous êtes combien ? → 한 명이요 (1) · 두 명이요 (2)'],['뭐 드릴까요?','Qu\'est-ce que je vous sers ?'],['드시고 가세요?','Vous mangez sur place ?']]},
+ {id:'taxi',ic:'🚕',t:'En taxi',d:'Montre l\'adresse écrite en coréen sur ton téléphone.',me:[
+  ['여기 가 주세요.','Ici, s\'il vous plaît. (en montrant l\'adresse)'],['얼마나 걸려요?','Ça prend combien de temps ?'],['여기서 세워 주세요.','Arrêtez-vous ici, s\'il vous plaît.'],
+  ['카드 돼요?','Je peux payer par carte ?'],['영수증 주세요.','Le reçu, s\'il vous plaît.']],
+  hear:[['어디로 가세요?','Vous allez où ?'],['도착했습니다.','Nous sommes arrivés.']]},
+ {id:'bus',ic:'🚌',t:'Bus et gare routière',d:'Au guichet, ou devant le bus quand tu n\'es pas sûr(e). Touche une ville pour compléter la phrase.',me:[
+  ['{} 가는 표 한 장 주세요.','Un billet pour {}, s\'il vous plaît.',1],['몇 시에 출발해요?','Il part à quelle heure ?'],['다음 버스 몇 시예요?','Le prochain bus est à quelle heure ?'],
+  ['이 버스 {} 가요?','Ce bus va à {} ?',1],['몇 번 타는 곳이에요?','C\'est à quel quai ?'],['어디서 내려요?','Où est-ce que je descends ?'],['여기서 내려요?','Je descends ici ?'],
+  ['잘 모르겠어요. 도와주세요.','Je ne sais pas comment faire. Aidez-moi.']],
+  hear:[['몇 장이요?','Combien de billets ?'],['매진됐어요.','C\'est complet.']]},
+ {id:'wc',ic:'🚻',t:'Les toilettes',d:'',me:[['화장실 어디예요?','Où sont les toilettes ?'],['화장실 있어요?','Il y a des toilettes ?'],['써도 돼요?','Je peux les utiliser ?']],
+  hear:[['저쪽이에요.','C\'est par là.'],['오른쪽이에요. · 왼쪽이에요.','À droite. · À gauche.'],['2층에 있어요.','C\'est au 2층, c\'est-à-dire au 1er étage (en Corée, le rez-de-chaussée = 1층).']]},
+ {id:'perdu',ic:'🧭',t:'Je suis perdu(e)',d:'Montre l\'adresse ou la photo du lieu sur ton téléphone.',me:[
+  ['길을 잃었어요.','Je suis perdu(e).'],['여기가 어디예요?','On est où, ici ?'],['여기 어떻게 가요?','Comment je vais ici ? (en montrant l\'adresse)'],
+  ['지하철역 어디예요?','Où est la station de métro ?'],['멀어요?','C\'est loin ?'],['도와주세요.','Aidez-moi, s\'il vous plaît.']],
+  hear:[['쭉 가세요.','Allez tout droit.'],['저기예요.','C\'est là-bas.'],['가까워요.','C\'est près.']]}
+];
+const VTIPS=[
+ ['💬 Si on te répond en anglais','C\'est fréquent : quand on parle lentement ou avec un accent, beaucoup de Coréens passent à l\'anglais pour t\'aider. Ce n\'est pas un échec ! Quelques mots d\'anglais aident, mais continue : les Coréens apprécient qu\'on fasse l\'effort d\'apprendre leur langue. Tu peux dire <b>한국어 배우고 있어요</b> (j\'apprends le coréen) ou <b>한국어로 말해 주세요</b> (parlez-moi en coréen). Chaque essai te fait progresser.'],
+ ['🗺️ Les cartes','En Corée, Google Maps donne mal les trajets à pied. Installe <b>Naver Map</b> ou <b>KakaoMap</b> : les deux existent en anglais et donnent la marche, le bus et le métro.'],
+ ['🚕 Le taxi par appli','<b>Uber</b> marche à Séoul avec ton compte habituel (taxis officiels). <b>K.Ride</b>, l\'appli de Kakao pour les étrangers, accepte les cartes étrangères sans numéro coréen. <b>Kakao T</b> est la plus utilisée par les Coréens mais plus difficile à configurer : installe-la avant de partir.'],
+ ['💳 La carte T-money','Elle sert dans le métro, les bus, beaucoup de taxis et les supérettes (CU, GS25, 7-Eleven). Elle s\'achète et se recharge en supérette ou dans les stations. Dans le bus, badge en montant <b>et</b> en descendant : tu as une réduction sur la correspondance.'],
+ ['⌚ T-money sur le téléphone ou la montre','Depuis 2026, sur iPhone et Apple Watch, l\'appli <b>MobileTmoney</b> se recharge avec une carte Mastercard étrangère. Sur Android, l\'appli <b>KOREA TOUR CARD</b> fait pareil. Renseigne-toi avant de partir : les conditions (cartes acceptées, modèles de téléphone) changent souvent. La carte en plastique reste la solution la plus sûre.'],
+ ['📱 Montrer plutôt que dire','Copie l\'adresse en coréen depuis Naver Map ou KakaoMap et montre-la au chauffeur avec « 여기 가 주세요 ». Le bouton 📱 de l\'appli affiche aussi la phrase en grand.'],
+ ['🔤 Traduire','<b>Papago</b> (de Naver) traduit le coréen, y compris une photo de menu ou de panneau.']
+];
+const vyFill=(ko,dest)=>ko.replace('{}',dest);
+function vyRow(x,si,pi,hear){
+  const slot=x[2];const d=VDEST[0];
+  const koH=slot?esc(x[0]).replace('{}',`<mark class="slot">${d[0]}</mark>`):esc(x[0]),frH=slot?esc(x[1]).replace('{}',d[1]):esc(x[1]);
+  const ko=slot?vyFill(x[0],d[0]):x[0];
+  return `<div class="vp" data-ko="${esc(ko)}" data-fr="${esc(slot?vyFill(x[1],d[1]):x[1])}"${slot?` data-tpl="${esc(x[0])}" data-ftpl="${esc(x[1])}"`:''}><button class="say" type="button" aria-label="Écouter">${sayIcon}</button>
+   <div><span class="k">${koH}</span><span class="f">${frH}</span>${slot?`<div class="slots">${VDEST.map((v,i)=>`<button class="chip${i?'':' on'}" type="button" data-slot="${i}">${esc(v[0])} · ${esc(v[1])}</button>`).join('')}</div>`:''}</div>
+   ${hear?'':'<button class="show" type="button" aria-label="Montrer en grand">📱<span class="lbl"> Montrer</span></button>'}</div>`}
+function vyShow(ko,fr){let o=$('#vshow');if(!o){o=document.createElement('div');o.id='vshow';o.setAttribute('role','dialog');document.body.appendChild(o)}
+  o.innerHTML=`<div class="big">${esc(ko)}</div><div class="sm">${esc(fr)}</div><div class="row"><button class="btn" id="vs-say">${sayIcon} Écouter</button><button class="btn alt" id="vs-x">✕ Fermer</button></div>`;
+  o.hidden=false;$('#vs-say').onclick=e=>{e.stopPropagation();speak(ko)};o.onclick=e=>{if(!e.target.closest('#vs-say'))o.hidden=true}}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#vshow'))$('#vshow').hidden=true});
+let VQ=null;
+function vyQuiz(){
+  const pool=VOY.flatMap(s=>s.me.filter(x=>!x[2]).map(x=>({ko:x[0],fr:x[1],sc:s.t})));
+  const uniq=[...new Map(pool.map(x=>[x.ko,x])).values()];
+  const a=uniq[Math.floor(Math.random()*uniq.length)];
+  const wrong=uniq.filter(x=>x.ko!==a.ko).sort(()=>Math.random()-.5).slice(0,2);
+  const opts=[a,...wrong].sort(()=>Math.random()-.5);
+  VQ=a;
+  $('#vy-q').innerHTML=`<p class="note">${esc(a.sc)}</p><p style="font-size:19px;margin:4px 0 12px"><b>Tu veux dire :</b> « ${esc(a.fr.replace(/\s*\(.*?\)\s*/g,' ').trim())} »</p>
+   <div class="vy-list">${opts.map(o=>`<button class="opt" type="button" data-ko="${esc(o.ko)}">${esc(o.ko)}</button>`).join('')}</div><div id="vy-res" style="margin-top:10px"></div>`}
+function voyInit(){
+  $('#vy-nav').innerHTML=VOY.map(s=>`<button class="chip" data-go="vy-${s.id}">${s.ic} ${esc(s.t)}</button>`).join('')+'<button class="chip" data-go="vy-quiz">🎯 Entraîne-toi</button><button class="chip" data-go="vy-tips">💡 Astuces</button>';
+  $('#vy-nav').onclick=e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})};
+  $('#vy-scenes').innerHTML=VOY.map((s,si)=>`<div class="vy-sc" id="vy-${s.id}"><h2>${s.ic} ${esc(s.t)} ${prtBtn}</h2>${s.d?`<p class="lead">${esc(s.d)}</p>`:''}
+    <div class="vy-list">${s.me.map((x,pi)=>vyRow(x,si,pi)).join('')}</div>
+    ${s.hear?`<details class="vy-hear"><summary>👂 Ce que tu peux entendre</summary><div class="vy-list">${s.hear.map((x,pi)=>vyRow(x,si,pi,1)).join('')}</div></details>`:''}</div>`).join('');
+  $('#vy-tl').innerHTML=VTIPS.map(t=>`<div class="vy-tip"><b>${t[0]}</b>${t[1]}</div>`).join('');
+  $('#v-voyage').addEventListener('click',e=>{
+    const sl=e.target.closest('[data-slot]');
+    if(sl){const r=sl.closest('.vp'),d=VDEST[+sl.dataset.slot];r.dataset.ko=vyFill(r.dataset.tpl,d[0]);r.dataset.fr=vyFill(r.dataset.ftpl,d[1]);
+      r.querySelector('.k').innerHTML=esc(r.dataset.tpl).replace('{}',`<mark class="slot">${esc(d[0])}</mark>`);r.querySelector('.f').textContent=r.dataset.fr;
+      r.querySelectorAll('[data-slot]').forEach(c=>c.classList.toggle('on',c===sl));speak(r.dataset.ko);return}
+    const r=e.target.closest('.vp');
+    if(r&&e.target.closest('.say')){speak(r.dataset.ko);return}
+    if(r&&e.target.closest('.show')){vyShow(r.dataset.ko,r.dataset.fr);return}
+    const o=e.target.closest('#vy-q .opt');
+    if(o&&VQ){const ok=o.dataset.ko===VQ.ko;document.querySelectorAll('#vy-q .opt').forEach(b=>{b.disabled=true;if(b.dataset.ko===VQ.ko)b.classList.add('good');else if(b===o)b.classList.add('bad')});
+      $('#vy-res').innerHTML=`<p><b>${ok?'✅ Bravo !':'❌ Pas tout à fait.'}</b> On dit : <span class="k" style="font-size:20px">${esc(VQ.ko)}</span></p><div class="go"><button class="btn alt" type="button" id="vy-l">${sayIcon} Écouter</button><button class="btn" type="button" id="vy-n">Question suivante</button></div>`;
+      $('#vy-l').onclick=()=>speak(VQ.ko);$('#vy-n').onclick=vyQuiz;speak(VQ.ko)}
+  });
+  vyQuiz();
+}
+voyInit();
 }
 </script>
 </body>
