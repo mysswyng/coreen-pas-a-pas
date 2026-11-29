@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer un verbe · Coréen pas à pas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one reading column for a notebook copy — overview of the 3 tools, then one section per tool in the user's order, then how to choose, going further, practice */
+:root{
+  --bg:#f8f7f4; --surface:#ffffff; --fg:#1f1d1a; --muted:#625d55; --line:#e3ded5;
+  --or:#c26a00; --or-soft:#fff1d6;
+  --now:#2f5bb7; --now-soft:#e7eefb;
+  --past:#2e7d4f; --past-soft:#e3f2e8;
+  --fut:#7a3fa8; --fut-soft:#f1e9f8;
+  --nom:#c2307a; --nom-soft:#fbe8f2;
+  --no:#b23a3a; --add:#8a5a00; --add-soft:#fbf1dc;
+  --display:"Fraunces", Georgia, serif;
+  --body:"Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17161a; --surface:#211f24; --fg:#ece8e2; --muted:#a9a399; --line:#38343a;
+  --or:#f5b55c; --or-soft:#3a2c14;
+  --now:#8fb0f2; --now-soft:#25314d; --past:#7fcf9e; --past-soft:#1f3328;
+  --fut:#c9a2ea; --fut-soft:#33274a; --nom:#f08fc0; --nom-soft:#3d2433;
+  --no:#ef9393; --add:#e9c27a; --add-soft:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17161a; --surface:#211f24; --fg:#ece8e2; --muted:#a9a399; --line:#38343a;
+  --or:#f5b55c; --or-soft:#3a2c14;
+  --now:#8fb0f2; --now-soft:#25314d; --past:#7fcf9e; --past-soft:#1f3328;
+  --fut:#c9a2ea; --fut-soft:#33274a; --nom:#f08fc0; --nom-soft:#3d2433;
+  --no:#ef9393; --add:#e9c27a; --add-soft:#3a2f1a; color-scheme:dark}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:860px;margin:0 auto;padding-block:32px 64px;display:flex;flex-direction:column;gap:20px}
+header h1{font-family:var(--display);font-size:2.2rem;line-height:1.15;margin:0;text-wrap:balance}
+header h1 span{color:var(--or)}
+header p{margin:6px 0 0;color:var(--muted);font-size:.9rem}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+section.key{border:2px solid var(--or)}
+h2{font-size:1.2rem;margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;text-wrap:balance}
+h2 .n{font-family:var(--display);color:var(--or);font-size:1.45rem}
+h2 .fr{font-family:var(--display);font-weight:500}
+h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--or);margin:8px 0 0;font-weight:700}
+p{margin:0}
+a{color:var(--or)}
+.rule{border-left:3px solid var(--or);padding:4px 0 4px 12px;font-weight:500}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+th{background:var(--or-soft);font-size:.8rem;font-weight:700}
+td.k{font-weight:700;white-space:nowrap}
+td.fi{font-size:.76rem;color:var(--muted);white-space:nowrap}
+.ex{display:flex;flex-direction:column}
+.ex div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2px 16px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.ex div:last-child{border-bottom:none}
+@media (max-width:580px){.ex div{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.box{border-radius:8px;padding:11px 14px;background:var(--or-soft);min-width:0;font-size:.93rem}
+.box .t{display:block;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--or);margin-bottom:3px}
+.tag.nv{color:var(--surface);background:var(--or)}
+.tag{font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;vertical-align:middle;color:var(--add);background:var(--add-soft);white-space:nowrap}
+.note{font-size:.86rem;color:var(--muted)}
+.warn{background:var(--add-soft);border-radius:8px;padding:10px 14px;font-size:.93rem}
+.warn > b:first-child{color:var(--no)}
+.no{color:var(--no)}
+.cn{color:var(--now);font-weight:700} .cp{color:var(--past);font-weight:700} .cf{color:var(--fut);font-weight:700} .cm{color:var(--nom);font-weight:700}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:4px 18px;padding:0;margin:0;list-style:none;font-size:.93rem}
+.toc li{display:flex;gap:8px;padding:4px 0;border-bottom:1px solid var(--line)}
+.toc .i{font-family:var(--display);color:var(--or);font-weight:700;min-width:1.4em}
+.toc a{color:var(--fg);text-decoration:none}
+.toc a:hover{text-decoration:underline}
+/* three tools overview */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tool{border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tool .big{font-size:1.5rem;font-weight:700;line-height:1.2}
+.tool .what{font-weight:700}
+.tool .eg{font-size:.92rem}
+.t-gi{background:var(--nom-soft)} .t-gi .big{color:var(--nom)}
+.t-adj{background:var(--now-soft)} .t-adj .big{color:var(--now)}
+.t-geot{background:var(--nom-soft)} .t-geot .big{color:var(--nom)}
+/* word blocks */
+.blocks{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;justify-content:center;font-size:1.2rem;font-weight:700;padding:6px 0}
+.blocks span{padding:5px 12px;border-radius:8px;border:2px solid var(--line);text-align:center;display:flex;flex-direction:column;justify-content:center}
+.blocks small{display:block;font-size:.7rem;font-weight:500;color:var(--muted)}
+.blocks .p{border:0;color:var(--muted)}
+.blocks .v{border-color:var(--past)} .blocks .nn{border-color:var(--fg)}
+.blocks .fr{font-size:.95rem;font-weight:500;border-style:dashed}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tl > div{border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tl .h{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.tl .f{font-size:1.6rem;font-weight:700;line-height:1.1}
+.tl .s{font-size:.9rem}
+.tl .past{background:var(--past-soft)} .tl .past .h,.tl .past .f{color:var(--past)}
+.tl .now{background:var(--now-soft)} .tl .now .h,.tl .now .f{color:var(--now)}
+.tl .fut{background:var(--fut-soft)} .tl .fut .h,.tl .fut .f{color:var(--fut)}
+@media (max-width:560px){.tl{grid-template-columns:1fr}}
+.arrow{text-align:center;color:var(--muted);font-size:.85rem;letter-spacing:.04em}
+.flow{display:flex;flex-direction:column;gap:8px}
+.flow .q{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.flow .q .qn{font-family:var(--display);font-weight:700;color:var(--or);font-size:1.3rem;line-height:1.2}
+details{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+details summary{cursor:pointer;font-weight:500}
+details summary:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+details p{margin-top:6px;font-weight:700;color:var(--or)}
+.qs{display:flex;flex-direction:column;gap:8px}
+.part{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px;padding-bottom:4px;border-bottom:2px solid var(--or)}
+.part .pl{font-family:var(--display);font-weight:700;font-size:2rem;color:var(--or);line-height:1}
+.part span{font-family:var(--display);font-size:1.45rem;font-weight:700}
+.part small{color:var(--muted);font-size:.88rem;flex-basis:100%}
+.bk{display:inline-block;border:2px solid var(--line);border-radius:6px;padding:0 6px;margin:1px 0}
+.bk1{border-color:var(--now);color:var(--now)} .bk2{border-color:var(--no);color:var(--no)} .bk0{border-color:var(--fg)}
+.steps{display:flex;flex-direction:column;gap:10px}
+.steps .st{border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.steps .st .lab{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--or)}
+.steps .st .ko{font-size:1.05rem}
+.steps .st .fr{font-size:.88rem;color:var(--muted)}
+body{margin:0}.wrap{padding-block:12px 40px}
+.fiche{color:var(--or);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <h1>Transformer <span>un verbe</span></h1>
+  <p>Rangé par usage : <b>A · le verbe devient un nom</b> (-기 et -는 것) puis <b>B · le verbe décrit un nom</b> (la forme adjectivale 는 / 은 / ㄴ), <b>C · l'adjectif devient un verbe</b> (-아/어지다, -아/어하다) et <b>D · le nom devient un verbe</b> (하다, 이다). <span class="tag">ajout</span> = complément qui ne vient pas des fiches du cours.</p>
+  <p><b>« Fiche 69 », « fiche 49 »…</b> = le numéro de la fiche dans l'onglet Grammaire de l'appli. Touche le numéro pour l'ouvrir.</p>
+</header>
+
+<section>
+  <h2><span class="fr">Sommaire</span></h2>
+  <ol class="toc">
+    <li><span class="i">0</span><a href="#vue">En un coup d'œil : 4 transformations</a></li>
+    <li><span class="i">A</span><a href="#choisir">Le verbe devient un nom</a></li>
+    <li><span class="i">1</span><a href="#choisir">-기 et -는 것 côte à côte</a></li>
+    <li><span class="i">2</span><a href="#gi">-기 en détail</a></li>
+    <li><span class="i">3</span><a href="#geot">-는 것 en détail (걸 · 게 · 건)</a></li>
+    <li><span class="i">B</span><a href="#adj">Le verbe décrit un nom</a></li>
+    <li><span class="i">4</span><a href="#adj">La forme adjectivale : 는 / 은 / ㄴ / 을</a></li>
+    <li><span class="i">C</span><a href="#devenir">L'adjectif devient un verbe</a></li>
+    <li><span class="i">5</span><a href="#devenir">-아/어지다 : devenir</a></li>
+    <li><span class="i">6</span><a href="#ressentir">-아/어하다 : ce que ressent quelqu'un</a></li>
+    <li><span class="i">D</span><a href="#nom-verbe">Le nom devient un verbe</a></li>
+    <li><span class="i">7</span><a href="#nom-verbe">N + 하다 et N + 이다</a></li>
+    <li><span class="i">8</span><a href="#methode">Comment choisir : 3 questions</a></li>
+    <li><span class="i">9</span><a href="#loin">Pour aller plus loin</a></li>
+    <li><span class="i">10</span><a href="#entrainement">Entraînement</a></li>
+  </ol>
+</section>
+
+<section class="key" id="vue">
+  <h2><span class="n">0</span><span class="fr">En un coup d'œil : 4 transformations</span></h2>
+  <p class="rule">Un verbe coréen ne peut pas être « posé » tel quel à côté d'un nom ou d'un autre verbe. On garde son <b>radical</b> (le verbe sans 다) et on lui colle un outil. Tout dépend de ce que tu veux en faire.</p>
+  <h3>A · Le verbe devient un nom (« le fait de… ») — deux outils, même sens</h3>
+  <div class="tools">
+    <div class="tool t-gi"><span class="big">R + 기</span><span class="what">forme courte</span><span class="eg"><b>말하기</b> 어려워요<br>= parler, c'est difficile</span></div>
+    <div class="tool t-geot"><span class="big">R + 는 것</span><span class="what">« la chose de… », marche presque partout</span><span class="eg"><b>말하는 게</b> 어려워요<br>= parler, c'est difficile</span></div>
+  </div>
+  <h3>B · Le verbe décrit un nom (« qui… / que… »)</h3>
+  <div class="tools">
+    <div class="tool t-adj"><span class="big">R + 는 / 은 / ㄴ / 을</span><span class="what">la forme adjectivale</span><span class="eg"><b>먹는</b> 사람 = la personne qui mange<br><b>본</b> 영화 = le film que j'ai vu</span></div>
+  </div>
+  <h3>C · L'adjectif devient un verbe</h3>
+  <div class="tools">
+    <div class="tool t-adj"><span class="big">A + 아/어지다</span><span class="what">devenir (changement d'état)</span><span class="eg">춥다 → <b>추워졌어요</b><br>= il fait plus froid</span></div>
+    <div class="tool t-adj"><span class="big">A + 아/어하다</span><span class="what">ce que ressent quelqu'un</span><span class="eg">싶다 → 가고 <b>싶어해요</b><br>= il / elle veut y aller</span></div>
+  </div>
+  <h3>D · Le nom devient un verbe</h3>
+  <div class="tools">
+    <div class="tool t-gi"><span class="big">N + 하다</span><span class="what">faire (le nom)</span><span class="eg">공부 → <b>공부하다</b> = étudier</span></div>
+    <div class="tool t-gi"><span class="big">N + 이다</span><span class="what">être (le nom)</span><span class="eg">학생 → <b>학생이에요</b> · 학생<b>인</b> 친구</span></div>
+  </div>
+</section>
+
+<div class="part"><span class="pl">A</span><span>Le verbe devient un nom</span><small>« le fait de… » · -기 et -는 것</small></div>
+<section class="key" id="choisir">
+  <h2><span class="n">1</span><span class="fr">-기 et -는 것 côte à côte</span></h2>
+  <p class="rule">Les deux veulent dire « le fait de… » : ils font la <b>même chose</b> (le verbe devient un nom). La seule différence, c'est <b>avec quels mots on les emploie</b>. C'est le mot qui suit qui choisit l'outil.</p>
+  <div class="tbl"><table>
+    <tr><th></th><th><span class="cm">-기</span></th><th><span class="cm">-는 것</span></th></tr>
+    <tr><td class="k">Comment le former</td><td>radical + 기, <b>même forme pour tous</b> : 먹기 · 가기 · 만들기 · 듣기</td><td>radical + 는 것 : 먹는 것 · 가는 것 · 만들다 → <b>만드는</b> 것 (le ㄹ tombe)</td></tr>
+    <tr><td class="k">Sens</td><td>le fait de…</td><td>le fait de… (mot à mot : « la chose de… »)</td></tr>
+    <tr><td class="k">Même phrase</td><td>말하<b>기</b> 어려워요</td><td>말하<b>는 게</b> 어려워요</td></tr>
+    <tr><td class="k">Traduction</td><td colspan="2">Parler, c'est difficile. (exactement le même sens)</td></tr>
+  </table></div>
+  <h3>Comment savoir ? Regarde la fin de la phrase</h3>
+  <p>« Le mot qui suit » = le verbe ou l'adjectif qui <b>termine</b> la phrase, juste après ton verbe transformé. Dans 말하기 <b>어려워요</b>, c'est 어렵다. Dans 먹는 걸 <b>좋아해요</b>, c'est 좋아하다. Pose-toi cette question : <b>que fait la fin de la phrase avec l'action ?</b></p>
+  <div class="cols">
+    <div class="box"><span class="t">Elle JUGE l'action → -기 (ou -는 것)</span>C'est facile, difficile, dur, amusant… L'action est vue comme une <b>activité en général</b>, une idée.<br>어렵다 · 쉽다 · 힘들다 · 짜증나다 · 재미있다 (+ 시작하다, commencer à)<br>한국어 읽<b>기</b> 쉬워요 (lire le coréen, c'est facile)</div>
+    <div class="box"><span class="t">Elle VOIT, SAIT, AIME l'action → -는 것</span>L'action est un <b>fait réel</b> : on la voit, on la sait, on l'aime, on l'oublie.<br>보다 · 듣다 · 알다 · 모르다 · 잊다 · 좋아하다 · 싫어하다 · 이다<br>비가 오<b>는 걸</b> 몰랐어요 (je ne savais pas qu'il pleuvait) · <span class="no">비가 오기를 몰랐어요 ✗</span></div>
+  </div>
+  <p class="note">Autre indice : -는 것 peut porter un temps (어제 먹<b>은</b> 것 = ce que j'ai mangé hier), -기 ne le peut pas. Donc si l'action est passée et que tu dois le dire, prends -는 것 (à la forme -은 것, voir partie B). <span class="tag">ajout</span> pour cette explication, vérifiée sur une grammaire en ligne (elon.io)</p>
+  <h3>Le tableau récap</h3>
+  <div class="tbl"><table>
+    <tr><th>Le mot qui suit</th><th><span class="cm">-기</span></th><th><span class="cm">-는 것</span></th></tr>
+    <tr><td>보다, 알다, 모르다 (voir, savoir)</td><td>✗</td><td>✓ 비가 오<b>는 걸</b> 몰랐어요</td></tr>
+    <tr><td>좋아하다, 싫어하다</td><td>possible, moins courant : 책 읽<b>기</b> 싫어해요</td><td>✓ 먹<b>는 걸</b> 좋아해요</td></tr>
+    <tr><td>어렵다, 쉽다, 힘들다 (évaluation)</td><td>✓ 말하<b>기</b> 어려워요</td><td>✓ 말하<b>는 게</b> 어려워요</td></tr>
+    <tr><td>이다 (mon loisir, c'est…)</td><td>possible aussi (요리하기예요), moins utile pour l'instant</td><td>✓ 춤추<b>는 거예요</b> (forme du cours)</td></tr>
+  </table></div>
+  <div class="cols">
+    <div class="box"><span class="t">La règle simple</span>Par défaut, prends <b>-는 것</b> : il marche presque partout. Prends <b>-기</b> avec <b>어렵다 · 쉽다 · 힘들다</b> (c'est plus court).</div>
+    <div class="box"><span class="t">Pourquoi deux outils ?</span>Comme en français, où l'on dit « <b>manger</b> est un plaisir » ou « <b>le fait de manger</b> est un plaisir » : même sens, deux tournures. -기 est la forme courte ; -는 것 est la forme « la chose de… ». <span class="tag">ajout</span></div>
+  </div>
+  <p class="note">Détails de chaque outil : -기 au §2, -는 것 au §3.</p>
+</section>
+
+<section id="gi">
+  <h2><span class="n">2</span><span class="fr">-기 en détail</span> <span class="note">fiche 69</span></h2>
+  <p class="rule">Radical + <span class="cm">기</span>. C'est la <b>même forme pour tous les mots</b> : consonne, voyelle, verbe ou adjectif. Aucun calcul.</p>
+  <div class="tbl"><table>
+    <tr><th>Verbe</th><th>Radical</th><th>+ 기</th><th>Sens</th></tr>
+    <tr><td>먹다</td><td>먹</td><td class="k"><span class="cm">먹기</span></td><td>le fait de manger</td></tr>
+    <tr><td>가다</td><td>가</td><td class="k"><span class="cm">가기</span></td><td>le fait d'aller</td></tr>
+    <tr><td>말하다</td><td>말하</td><td class="k"><span class="cm">말하기</span></td><td>le fait de parler</td></tr>
+    <tr><td>만들다</td><td>만들</td><td class="k"><span class="cm">만들기</span></td><td>le fait de fabriquer (le ㄹ reste !)</td></tr>
+  </table></div>
+  <h3>L'idée : après 기, ton verbe est un nom</h3>
+  <p>Une fois 기 ajouté, tu l'utilises <b>exactement comme un nom ordinaire</b> (한국어, 운동, 비…). C'est comme le <b>-ing</b> en anglais : <i>swimming is hard</i> = 수영하<span class="cm">기</span> 어려워요. <span class="tag">ajout</span> pour la comparaison</p>
+  <div class="tbl"><table>
+    <tr><th>Étape</th><th>Exemple</th><th>Ce qui se passe</th></tr>
+    <tr><td class="k">1. Le verbe</td><td>먹다</td><td>manger</td></tr>
+    <tr><td class="k">2. On enlève 다</td><td>먹</td><td>le radical</td></tr>
+    <tr><td class="k">3. On ajoute 기</td><td><span class="cm">먹기</span></td><td>« le manger », le fait de manger : <b>c'est un nom</b></td></tr>
+    <tr><td class="k">4. On l'utilise comme un nom</td><td><span class="cm">먹기</span> 어려워요</td><td>manger, c'est difficile</td></tr>
+  </table></div>
+  <h3>La preuve : un nom ordinaire ↔ un verbe + 기</h3>
+  <div class="tbl"><table>
+    <tr><th>Avec un nom ordinaire</th><th>Avec un verbe + 기</th><th>Fiche</th></tr>
+    <tr><td><b>한국어</b> 어려워요<br><i>Le coréen, c'est difficile.</i></td><td>한국어 <span class="cm">말하기</span> 어려워요<br><i>Parler coréen, c'est difficile.</i></td><td class="fi">69</td></tr>
+    <tr><td><b>운동</b> 힘들어요<br><i>Le sport, c'est dur.</i></td><td>매일 <span class="cm">운동하기</span> 힘들어요<br><i>Faire du sport tous les jours, c'est dur.</i></td><td class="fi">69</td></tr>
+  </table></div>
+  <p class="note">La fin de la phrase ne bouge pas (어려워요, 힘들어요) : seule la case du nom change. <span class="tag">ajout</span> pour ce tableau ; les exemples viennent des fiches.</p>
+  <h3>3 choses qui changent quand on ajoute 기</h3>
+  <div class="cols">
+    <div class="box"><span class="t">1 · Le verbe ne se conjugue plus</span>C'est le mot <b>suivant</b> qui porte le temps : 말하기 <b>어려워요</b> (c'est difficile) · 말하기 <b>어려웠어요</b> (c'était difficile). Jamais <span class="no">말해요기 ✗</span> ni <span class="no">말했기 어려웠어요 ✗</span> : 기 se colle au radical seul.<br><span class="note">Seule exception que tu croiseras : -았/었기 때문에 (늦게 잤<b>기</b> 때문에 = parce que je me suis couchée tard), fiche 42. <span class="tag">ajout</span></span></div>
+    <div class="box"><span class="t">2 · Le verbe garde son complément</span>Ce qui va avec le verbe reste devant lui : <b>한국어를</b> 말하기 어려워요 (parler <b>le coréen</b>, c'est difficile).</div>
+    <div class="box"><span class="t">3 · Même forme pour tous</span>Pas de 은/ㄴ, pas d'irrégulier : 먹기 · 가기 · 듣기 · 만들기 · 예쁘기.</div>
+  </div>
+  <div class="warn"><b>Pourquoi on en a besoin</b> — en coréen, deux verbes ne peuvent pas se suivre directement. Pour « <b>parler</b> est difficile », le 1er verbe doit devenir un nom : <span class="no">말하다 어려워요 ✗</span> → 말하<span class="cm">기</span> 어려워요 ✓.<br><b>Petit test</b> : si tu peux dire « le… » ou « -ing » devant ton verbe (le manger, <i>eating</i>), 기 marche. <span class="tag">ajout</span></div>
+  <h3>L'emploi à retenir · -기 + mot d'évaluation (fiche 69)</h3>
+  <div class="tbl"><table>
+    <tr><th>Mot d'évaluation</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td class="k">어렵다</td><td>c'est difficile de…</td><td>한국어 말하<span class="cm">기</span> 어려워요</td></tr>
+    <tr><td class="k">쉽다</td><td>c'est facile de…</td><td>한국어 읽<span class="cm">기</span> 쉬워요</td></tr>
+    <tr><td class="k">힘들다</td><td>c'est dur de…</td><td>매일 운동하<span class="cm">기</span> 힘들어요</td></tr>
+    <tr><td class="k">짜증나다</td><td>c'est agaçant de…</td><td>어려운 숙제하<span class="cm">기</span> 짜증나요</td></tr>
+    <tr><td class="k">시작하다</td><td>commencer à…</td><td>한국어를 배우<span class="cm">기</span> 시작했어요</td></tr>
+  </table></div>
+  <p class="note">La fiche 69 range ces 5 mots ensemble. 짜증나다 et 시작하다 sont des verbes, les autres des adjectifs : retiens surtout la formule <b>R + 기 + mot d'évaluation</b>.</p>
+  <div class="ex">
+    <div><span>한국어 말하<span class="cm">기</span> 어려워요.</span><span>Parler coréen, c'est difficile.</span></div>
+    <div><span>한국어 읽<span class="cm">기</span> 쉬워요.</span><span>Lire le coréen, c'est facile.</span></div>
+    <div><span>매일 운동하<span class="cm">기</span> 힘들어요.</span><span>Faire du sport tous les jours, c'est dur.</span></div>
+  </div>
+  <h3>Utilisations pratiques de -기 <span class="tag" style="color:var(--or);background:var(--or-soft)">Better Korean</span></h3>
+  <p>-기 transforme les actions en <b>noms abstraits et neutres</b>, faciles à comprendre. On s'en sert de plusieurs façons :</p>
+  <div class="tbl"><table>
+    <tr><th>Usage</th><th>Pourquoi -기</th><th>Exemples</th></tr>
+    <tr><td class="k">1 · Faire des listes</td><td>Pour les tâches ou les activités : -기 exprime l'action de façon générale, ce qui est idéal pour dire ce qu'il y a à faire.</td><td>청소하<span class="cm">기</span> · 빨래하<span class="cm">기</span> · 요리하<span class="cm">기</span><br><i>(nettoyer, faire la lessive, cuisiner)</i></td></tr>
+    <tr><td class="k">2 · Avec certains verbes et adjectifs</td><td>Pour donner un jugement ou un sentiment sur une action : commencer, aimer, trouver facile ou difficile.<br>시작하다 · 좋다 / 안 좋다 · 쉽다 / 어렵다 · 좋아하다 / 싫어하다</td><td>운동하<span class="cm">기</span> 시작했어요 <i>(j'ai commencé à faire du sport)</i><br>운동하<span class="cm">기</span>가 좋아요 <i>(faire du sport, c'est bien)</i><br>공부하<span class="cm">기</span>가 어려워요 <i>(étudier, c'est difficile)</i><br>책 읽<span class="cm">기</span> 싫어해요 <i>(je n'aime pas lire)</i></td></tr>
+    <tr><td class="k">3 · Sur les boutons</td><td>Sur une appli ou un appareil : -기 donne une commande simple et neutre.</td><td>저장하<span class="cm">기</span> <i>(Enregistrer)</i> · 삭제하<span class="cm">기</span> <i>(Supprimer)</i> · 시작하<span class="cm">기</span> <i>(Démarrer)</i> · 종료하<span class="cm">기</span> <i>(Quitter)</i></td></tr>
+    <tr><td class="k">4 · Les loisirs</td><td>Pour dire son loisir : 취미는 ~기예요.</td><td>요리하기 <i>(la cuisine)</i> · 수영하기 <i>(la natation)</i> · 사진 찍기 <i>(la photo)</i> · 영화 보기 <i>(le cinéma)</i> · 그림 그리기 <i>(le dessin)</i></td></tr>
+    <tr><td class="k">5 · La nourriture</td><td>Manger comme activité, et les étapes d'une recette.</td><td>밥 먹기 <i>(le repas)</i> · 과일 먹기 <i>(manger des fruits)</i> · 소금 넣기 <i>(ajouter le sel)</i></td></tr>
+    <tr><td class="k">6 · La lecture et les langues</td><td>Les 4 compétences d'une langue, comme à l'école.</td><td>읽기 <i>(la lecture)</i> · 쓰기 <i>(l'écriture)</i> · 듣기 <i>(l'écoute)</i> · 말하기 <i>(l'oral)</i> · 책 읽기 <i>(la lecture de livres)</i></td></tr>
+    <tr><td class="k">7 · La mémoire</td><td>Retenir ou oublier.</td><td>외우기 <i>(apprendre par cœur)</i> <span class="tag">ajout</span> · 잊기 힘든 추억 <i>(un souvenir inoubliable, mot à mot « difficile à oublier »)</i></td></tr>
+    <tr><td class="k">8 · Des noms tout faits</td><td>Certains mots en -기 sont devenus de vrais noms du dictionnaire.</td><td>크기 <i>(la taille)</i> · 밝기 <i>(la luminosité)</i> · 달리기 <i>(la course)</i></td></tr>
+  </table></div>
+  <div class="cols">
+    <div class="box"><span class="t">Sens</span>Abstrait ou habituel : -기 parle de l'action <b>en général</b>, pas d'un cas précis.</div>
+    <div class="box"><span class="t">Ton</span><b>Neutre</b> : parfait pour les listes, les boutons, les consignes.</div>
+    <div class="box"><span class="t">Avec quels mots</span><b>Commencer</b> (시작하다), et les mots qui disent si une action est <b>facile, difficile, bien</b> (쉽다, 어렵다, 좋다).<br><b>⚠ Aimer</b> : garde <b>-는 걸 좋아해요</b>, comme dans le cours. -기 + 좋아하다 / 싫어하다 existe (책 읽기 싫어해요), mais c'est moins courant : tu le reconnaîtras, pas besoin de l'utiliser.</div>
+  </div>
+  <p class="note">Usages 1 à 3 : résumé de <a href="https://betterkorean.substack.com/p/vs-74c">Better Korean, -기 vs -는 것</a>. Usages 4 à 8 : <a href="https://sublearn.com/learn/ko/vocabulary/gerund-suffix">Sublearn, gerund suffix -기</a> et <a href="https://blogs.transparent.com/korean/?p=3152">Transparent Language</a> (먹기, 읽기) </p>
+  <div class="box"><span class="t">Pour s'en souvenir</span>Les épreuves de langue s'appellent comme ça : 듣<b>기</b> (compréhension orale), 읽<b>기</b> (lecture), 쓰<b>기</b> (écriture), 말하<b>기</b> (expression orale). -기 fabrique des « noms d'action ». <span class="tag">ajout</span></div>
+</section>
+
+<section id="geot">
+  <h2><span class="n">3</span><span class="fr">-는 것 en détail</span> <span class="note">fiche 68</span></h2>
+  <p class="rule">Radical + <b>는</b> + <b>것</b> (la chose). 먹는 것 = « la chose de manger » = <b>le fait de manger</b>. Le 는 est toujours le même, quel que soit le verbe : 먹는 것 · 가는 것 · 보는 것. Seul piège : le ㄹ tombe (만들다 → 만드는 것, 살다 → 사는 것).</p>
+  <p class="note">Ce 는 est celui de la forme adjectivale, que tu verras en partie B : 먹는 것 = « la chose que l'on mange / le fait de manger ». <span class="tag">ajout</span> pour ce lien</p>
+  <p>À quoi ça sert : en français on dit « j'aime <b>manger</b> » avec l'infinitif. En coréen, un verbe ne peut pas être le complément d'un autre verbe. Il faut d'abord le changer en nom : 먹<b>는 것</b>을 좋아해요.</p>
+  <h3>À l'oral, 것 + particule se raccourcit</h3>
+  <p class="note">Pourquoi ? À l'oral, 것 est presque toujours raccourci en 거, qui fusionne avec la particule (learnkorean.in).</p>
+  <div class="tbl"><table>
+    <tr><th>Complet</th><th>À l'oral</th><th>Rôle</th><th>Question à te poser</th><th>Exemple</th></tr>
+    <tr><td>는 것 + 을</td><td class="k"><span class="cm">는 걸</span></td><td>COD</td><td>Qu'est-ce <b>QUE</b> j'aime, j'ai vu ?</td><td>요리하<span class="cm">는 걸</span> 좋아해요. <i>(j'aime cuisiner)</i></td></tr>
+    <tr><td>는 것 + 이</td><td class="k"><span class="cm">는 게</span></td><td>sujet</td><td>Qu'est-ce <b>QUI</b> est bien, difficile ?</td><td>한국어를 말하<span class="cm">는 게</span> 재미있어요. <i>(c'est amusant de parler coréen)</i></td></tr>
+    <tr><td>는 것 + 은</td><td class="k"><span class="cm">는 건</span></td><td>thème</td><td>« Quant à… », je compare</td><td>요리하<span class="cm">는 건</span> 좋아하는데 청소하<span class="cm">는 건</span> 싫어해요.</td></tr>
+    <tr><td>는 것 + 이에요</td><td class="k"><span class="cm">는 거예요</span></td><td>avec 이다</td><td>« C'est… »</td><td>제 취미는 춤추<span class="cm">는 거예요</span>. <i>(mon loisir, c'est danser)</i></td></tr>
+  </table></div>
+  <div class="warn"><b>⚠ Le piège n°1</b> — c'est le <b>verbe de la fin</b> qui décide. 좋아하다 (aimer) → <b>걸</b> · 좋다 (être bien) → <b>게</b>. Pareil : 싫어하다 → 걸 · 싫다 → 게.</div>
+  <h3>La méthode du bloc <span class="tag" style="color:var(--or);background:var(--or-soft)">cours · 25/11</span></h3>
+  <p class="rule">Pars d'une phrase toute simple avec un <b>nom</b>, puis remplace ce nom par <b>tout un bloc d'action</b> qui finit par <span class="cm">-는 것</span>. Le bloc se comporte comme <b>un seul nom</b> : il prend la particule à la fin, comme un nom normal.</p>
+  <div class="steps">
+    <div class="st"><span class="lab">1 · Un seul bloc</span>
+      <span class="ko">저는 <span class="bk bk0">R는 걸</span> 좋아해요</span>
+      <span class="fr">읽다 → 읽는 걸 · 모으다 → 모으는 걸 · 여행하다 → 여행하는 걸 · 운동하다 → 운동하는 걸 · 쉬다 → 쉬는 걸<br>j'aime lire · collectionner · voyager · faire du sport · me reposer</span></div>
+    <div class="st"><span class="lab">2 · Un nom devient une action</span>
+      <span class="ko">저는 <span class="bk bk0">대영</span>을 봐요 <span class="fr">(je regarde Daeyoung)</span></span>
+      <span class="ko">→ 저는 <span class="bk bk1">대영이 쇼콜라틴을 먹는 걸</span> 봐요</span>
+      <span class="fr">Je regarde Daeyoung manger une chocolatine. Dans le bloc, celui qui fait l'action prend <b>이/가</b>.</span></div>
+    <div class="st"><span class="lab">3 · Deux blocs reliés par 하고</span>
+      <span class="ko"><span class="bk bk1">정국</span>하고 <span class="bk bk2">지민</span>을 봐요 <span class="fr">(je regarde Jungkook et Jimin)</span></span>
+      <span class="ko">→ <span class="bk bk1">정국이 춤추는 것</span>하고 <span class="bk bk2">지민이 노래하는 것</span>을 봐요</span>
+      <span class="fr">Je regarde Jungkook danser et Jimin chanter. La particule 을 ne vient qu'<b>une fois, à la fin</b> : le 1er bloc garde 것 + 하고.</span></div>
+    <div class="st"><span class="lab">4 · La même personne fait deux actions</span>
+      <span class="ko">저는 <span class="bk bk0">정국</span>을 봐요</span>
+      <span class="ko">→ 저는 <span class="bk bk1">정국이 춤추고 노래하는 걸</span> 봐요 <span class="fr">(un seul bloc, les actions reliées par -고)</span></span>
+      <span class="ko">→ 저는 <span class="bk bk1">정국이 춤추는 것</span>하고 <span class="bk bk2">노래하는 것</span>을 봐요 <span class="fr">(deux blocs)</span></span>
+      <span class="fr">Je regarde Jungkook danser et chanter.</span></div>
+    <div class="st"><span class="lab">Comparer avec des noms ordinaires</span>
+      <span class="ko">저는 <span class="bk bk0">불고기하고 비빔밥</span>을 먹어요</span>
+      <span class="fr">Je mange du bulgogi et du bibimbap. Même schéma qu'au 3 : 하고 entre les deux, une seule particule à la fin.</span></div>
+  </div>
+  <div class="cols">
+    <div class="box"><span class="t">Rappel du cours : sujet</span>은/는 · 이/가 → qu'est-ce <b>QUI</b> ? / qui est-ce <b>QUI</b> ?</div>
+    <div class="box"><span class="t">Rappel du cours : COD</span>을/를 → qu'est-ce <b>QUE</b> ? / qui est-ce <b>QUE</b> ?</div>
+  </div>
+  <p class="note">D'après le cours du 25/11 (les couleurs bleu / rouge sont celles du cours).</p>
+</section>
+
+<div class="part"><span class="pl">B</span><span>Le verbe décrit un nom</span><small>« qui… / que… » · la forme adjectivale</small></div>
+<section class="key" id="adj">
+  <h2><span class="n">4</span><span class="fr">La forme adjectivale : 는 / 은 / ㄴ / 을</span> <span class="note">fiches 65 et 66</span></h2>
+  <p class="note">Tu connais déjà le <b>는</b> de -는 것 (§3) : c'est cette forme. Ici, au lieu de 것, on met n'importe quel nom.</p>
+  <p class="rule">Le verbe sert à <b>décrire un nom</b>, comme un adjectif. En français, on ajoute « qui » ou « que » <b>après</b> le nom. En coréen, il n'y a pas de « qui / que » : le verbe se place <b>devant</b> le nom et prend une terminaison.</p>
+  <div class="blocks">
+    <span class="v">어제 본<small>que j'ai vu hier</small></span><span class="p">+</span><span class="nn">영화<small>le film</small></span><span class="p">=</span><span class="fr">le film que j'ai vu hier</span>
+  </div>
+  <p class="note">L'ordre est inversé : en coréen, la description d'abord, le nom ensuite.</p>
+
+  <h3>Étape A · Avec un verbe d'action : la terminaison donne le temps</h3>
+  <p>C'est exactement comme le temps du verbe après « que » en français. Écris d'abord ta phrase en français : <b>le temps du verbe français te donne la terminaison.</b></p>
+  <div class="tl">
+    <div class="past"><span class="h">C'est fini (passé)</span><span class="f">-은 / -ㄴ</span><span class="s">먹<b>은</b> 빵<br>le pain que j'<b>ai mangé</b></span><span class="s"><b>본</b> 영화<br>le film que j'<b>ai vu</b></span></div>
+    <div class="now"><span class="h">En ce moment / d'habitude</span><span class="f">-는</span><span class="s">먹<b>는</b> 빵<br>le pain que je <b>mange</b></span><span class="s">보<b>는</b> 영화<br>le film que je <b>regarde</b></span></div>
+    <div class="fut"><span class="h">Pas encore (futur)</span><span class="f">-을 / -ㄹ</span><span class="s">먹<b>을</b> 빵<br>le pain que je <b>vais manger</b></span><span class="s"><b>볼</b> 영화<br>le film que je <b>vais voir</b></span></div>
+  </div>
+  <p class="arrow">hier ← · aujourd'hui · → demain</p>
+  <div class="ex">
+    <div><span>어제 <span class="cp">만난</span> 사람은 태호 씨예요.</span><span>La personne que j'<b>ai vue</b> hier, c'est Taeho.</span></div>
+    <div><span>어제 <span class="cp">먹은</span> 김밥이 정말 맛있었어요.</span><span>Le gimbap que j'<b>ai mangé</b> hier était vraiment bon.</span></div>
+    <div><span>지금 <span class="cn">먹는</span> 빵</span><span>Le pain que je <b>mange</b> maintenant. <span class="tag">ajout</span></span></div>
+    <div><span>친구한테 <span class="cf">줄</span> 선물을 사러 가요.</span><span>Je vais acheter le cadeau que je <b>vais offrir</b> à un ami.</span></div>
+    <div><span>너무 바빠서 <span class="cf">만날</span> 시간이 없어요.</span><span>Je suis trop occupée, je n'ai pas le temps <b>de te voir</b>.</span></div>
+  </div>
+
+  <h3>Étape B · Avec un adjectif : pas de temps, on dit comment est la chose</h3>
+  <p>Un adjectif ne raconte pas une action qui se passe à un moment : il dit <b>comment est</b> la chose. Il prend donc <b>toujours -은 / -ㄴ</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Adjectif</th><th>Forme</th><th>En français</th></tr>
+    <tr><td>작다 (être petit)</td><td class="k"><span class="cp">작은</span> 집</td><td>une maison qui est petite → une petite maison</td></tr>
+    <tr><td>예쁘다 (être joli)</td><td class="k"><span class="cp">예쁜</span> 꽃</td><td>une fleur qui est jolie → une jolie fleur</td></tr>
+    <tr><td>크다 (être grand)</td><td class="k"><span class="cp">큰</span> 자동차</td><td>une grande voiture</td></tr>
+    <tr><td>비싸다 (être cher)</td><td class="k"><span class="cp">비싼</span> 가방</td><td>un sac cher</td></tr>
+  </table></div>
+  <div class="warn"><b>⚠ Ce qui prête à confusion</b> — <span class="cp">-은 / -ㄴ</span> n'a pas le même sens selon le mot :<br>
+    • avec un <b>verbe d'action</b> : l'action est <b>finie</b> → <span class="cp">본</span> 영화 = le film que j'ai vu ;<br>
+    • avec un <b>adjectif</b> : c'est <b>comme ça maintenant</b> → <span class="cp">예쁜</span> 꽃 = une fleur qui est jolie.<br>
+    « État » veut dire ici « comment est la chose ». (fiche 66)</div>
+
+  <h3>Étape C · 은 ou ㄴ ? (et 을 ou ㄹ ?)</h3>
+  <div class="tbl"><table>
+    <tr><th>Le radical finit par…</th><th>Passé / adjectif</th><th>Futur</th><th>Exemples</th></tr>
+    <tr><td class="k">une consonne</td><td><span class="cp">+ 은</span></td><td><span class="cf">+ 을</span></td><td>먹 → 먹<span class="cp">은</span> / 먹<span class="cf">을</span> · 작 → 작<span class="cp">은</span></td></tr>
+    <tr><td class="k">une voyelle</td><td><span class="cp">ㄴ collé dessous</span></td><td><span class="cf">ㄹ collé dessous</span></td><td>보 → <span class="cp">본</span> / <span class="cf">볼</span> · 가 → <span class="cp">간</span> / <span class="cf">갈</span> · 예쁘 → 예<span class="cp">쁜</span></td></tr>
+  </table></div>
+  <p class="note">-는 ne change jamais : 먹는, 보는, 가는.</p>
+
+  <h3>Étape D · Les cas particuliers</h3>
+  <div class="tbl"><table>
+    <tr><th>Cas</th><th>Ce qui se passe</th><th>Exemples</th><th>Fiche</th></tr>
+    <tr><td class="k">있다 / 없다</td><td>toujours <span class="cn">-는</span>, même s'ils ressemblent à des adjectifs</td><td><span class="cn">맛있는</span> 쇼콜라틴 · <span class="cn">재미있는</span> 드라마 (<span class="no">맛있은 ✗</span>)</td><td class="fi">65</td></tr>
+    <tr><td class="k">Un nom</td><td>il passe par 이다 → <b>인</b></td><td>학생<b>인</b> 친구 (un ami qui est étudiant)</td><td class="fi">fiche 16</td></tr>
+    <tr><td class="k">Radical en ㄹ</td><td>le ㄹ tombe devant -는 et -ㄴ</td><td>만들다 → <span class="cn">만드는</span> · 살다 → <span class="cn">사는</span> · 만<span class="cp">든</span> · 만<span class="cf">들</span> <span class="tag">ajout</span> pour ces deux-là</td><td class="fi">68</td></tr>
+    <tr><td class="k">ㅂ irrégulier</td><td>ㅂ → 운</td><td>맵다 → <span class="cp">매운</span> 음식</td><td class="fi">65</td></tr>
+    <tr><td class="k">ㅎ irrégulier</td><td>le ㅎ tombe</td><td>빨갛다 → <span class="cp">빨간</span> · 하얗다 → <span class="cp">하얀</span></td><td class="fi">65</td></tr>
+  </table></div>
+  <p class="note">Le sujet du verbe placé devant le nom prend 이/가 : 대영<b>이</b> 먹은 김밥 (le gimbap que Daeyoung a mangé). (fiche 66)</p>
+</section>
+
+<div class="part"><span class="pl">C</span><span>L'adjectif devient un verbe</span><small>« devenir… » avec -아/어지다 · « il / elle ressent… » avec -아/어하다</small></div>
+<section class="key" id="devenir">
+  <h2><span class="n">5</span><span class="fr">-아/어지다 : devenir</span> <span class="note">fiche 71 · changement d'état</span></h2>
+  <p class="rule">Un adjectif dit <b>comment est</b> la chose (§4, étape B). Avec <b>-아/어지다</b>, il devient un verbe qui raconte un <b>changement</b> : la chose <b>devient</b> comme ça. Souvent au passé : <b>-아/어졌어요</b>.</p>
+  <div class="blocks">
+    <span class="v">춥다<small>il fait froid (état)</small></span><span class="p">→</span><span class="nn">추워지다<small>devenir froid (changement)</small></span><span class="p">→</span><span class="fr">추워졌어요 = il fait plus froid</span>
+  </div>
+  <h3>Comment le former</h3>
+  <p>Comme le présent poli : prends la forme en <b>-아요 / -어요 / -해요</b>, enlève <b>요</b>, ajoute <b>지다</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Adjectif</th><th>Présent poli</th><th>→ devenir</th><th>Au passé</th><th>En français</th></tr>
+    <tr><td>비싸다 (être cher)</td><td>비싸요</td><td class="k">비싸지다</td><td>비싸졌어요</td><td>c'est devenu cher</td></tr>
+    <tr><td>맛있다 (être bon)</td><td>맛있어요</td><td class="k">맛있어지다</td><td>맛있어졌어요</td><td>c'est devenu délicieux</td></tr>
+    <tr><td>똑똑하다 (être intelligent)</td><td>똑똑해요</td><td class="k">똑똑해지다</td><td>똑똑해졌어요</td><td>il est devenu intelligent</td></tr>
+    <tr><td>친하다 (être proche)</td><td>친해요</td><td class="k">친해지다</td><td>친해졌어요</td><td>on est devenus proches <span class="note">(fiche 39)</span></td></tr>
+    <tr><td>예쁘다 (être joli)</td><td>예뻐요</td><td class="k">예뻐지다</td><td>예뻐졌어요</td><td>tu es devenue jolie</td></tr>
+    <tr><td>덥다 (faire chaud) <span class="note">ㅂ irrégulier</span></td><td>더워요</td><td class="k">더워지다</td><td>더워졌어요</td><td>il fait plus chaud</td></tr>
+    <tr><td>춥다 (faire froid) <span class="note">ㅂ irrégulier</span></td><td>추워요</td><td class="k">추워지다</td><td>추워졌어요</td><td>il fait plus froid</td></tr>
+  </table></div>
+  <div class="ex">
+    <div><span>날씨가 더워졌어요.</span><span>Il fait plus chaud.</span></div>
+    <div><span>한국어를 많이 공부해서 익숙해졌어요.</span><span>J'ai beaucoup étudié le coréen, je m'y suis habituée.</span></div>
+    <div><span>처음에는 별로 안 친했는데 요즘 많이 친해졌어요.</span><span>Au début, on n'était pas très proches, mais maintenant on l'est beaucoup.</span></div>
+  </div>
+  <p class="note">Les exemples viennent des fiches 71 et 39.</p>
+
+  <h3>Le chemin inverse : du verbe d'action à l'état <span class="tag">cas limite</span></h3>
+  <p>Avec <b>-아/어 있다</b> (fiche 62), c'est l'inverse : une <b>action</b> devient un <b>état</b> qui dure. Le mot reste un verbe ; c'est le sens qui passe de l'action à l'état.</p>
+  <div class="tbl"><table>
+    <tr><th>Action</th><th>→ état</th><th>En français</th></tr>
+    <tr><td>앉아요 (je m'assois)</td><td class="k">앉아 있어요</td><td>je suis assise</td></tr>
+    <tr><td>창문이 열려요 (la fenêtre s'ouvre)</td><td class="k">창문이 열려 있어요</td><td>la fenêtre est ouverte</td></tr>
+  </table></div>
+  <div class="cols">
+    <div class="box"><span class="t">-아/어지다</span>adjectif → <b>changement</b> (il devient)<br>추워졌어요 = il fait plus froid</div>
+    <div class="box"><span class="t">-아/어 있다</span>verbe d'action → <b>état</b> (c'est fait, ça dure)<br>앉아 있어요 = je suis assise</div>
+  </div>
+</section>
+
+<section class="key" id="ressentir">
+  <h2><span class="n">6</span><span class="fr">-아/어하다 : ce que ressent quelqu'un</span> <span class="note">fiche 31 + lexique</span></h2>
+  <p class="rule">Certains adjectifs disent ce que <b>je</b> ressens : 좋다, 싫다, 싶다… Avec <b>-아/어하다</b>, ils deviennent des verbes : on <b>voit</b> le sentiment chez quelqu'un. C'est ce qu'on utilise pour parler d'<b>une autre personne</b> (il, elle). <span class="tag">ajout</span> pour cette explication</p>
+  <p>Même formation que -아/어지다 : présent poli sans 요, puis <b>하다</b>.</p>
+  <div class="tbl"><table>
+    <tr><th>Adjectif (je ressens)</th><th>→ verbe</th><th>Exemple</th></tr>
+    <tr><td>-고 싶다 (vouloir)</td><td class="k">-고 싶어하다 <span class="note">(fiche 31)</span></td><td>친구가 한국에 가고 <b>싶어해요</b>.<br>Mon amie veut aller en Corée.</td></tr>
+    <tr><td>좋다 (être bien)</td><td class="k">좋아하다</td><td>커피를 <b>좋아해요</b>.<br>J'aime le café.</td></tr>
+    <tr><td>싫다 (être déplaisant)</td><td class="k">싫어하다</td><td>커피를 <b>싫어해요</b>.<br>Je n'aime pas le café. <span class="tag">ajout</span></td></tr>
+    <tr><td>슬프다 (être triste) <span class="tag">ajout</span></td><td class="k">슬퍼하다</td><td>친구가 <b>슬퍼해요</b>.<br>Mon amie est triste (ça se voit). <span class="tag">ajout</span></td></tr>
+    <tr><td>무섭다 (avoir peur) <span class="note">ㅂ irrégulier</span> <span class="tag">ajout</span></td><td class="k">무서워하다</td><td>동생이 개를 <b>무서워해요</b>.<br>Mon petit frère a peur des chiens. <span class="tag">ajout</span></td></tr>
+  </table></div>
+  <div class="warn"><b>⚠ La particule change aussi</b> — l'adjectif prend un sujet en <b>이/가</b>, le verbe en -아/어하다 prend un COD en <b>을/를</b> :<br>
+    • 저는 커피<b>가</b> 좋아요 = le café, ça me plaît (adjectif) ;<br>
+    • 저는 커피<b>를</b> 좋아해요 = j'aime le café (verbe). <span class="tag">ajout</span></div>
+  <p class="note">Dans le lexique, 좋아하다 et 싫어하다 sont déjà rangés dans les verbes : ce sont ces adjectifs + 아/어하다.</p>
+</section>
+
+<div class="part"><span class="pl">D</span><span>Le nom devient un verbe</span><small>N + 하다 · N + 이다</small></div>
+<section class="key" id="nom-verbe">
+  <h2><span class="n">7</span><span class="fr">N + 하다 et N + 이다</span> <span class="note">fiches 28 et 16</span></h2>
+  <h3>N + 하다 : faire (le nom)</h3>
+  <p class="rule">Beaucoup de verbes en 하다 sont un <b>nom + 하다</b> (« faire »). Tu en connais déjà beaucoup.</p>
+  <div class="tbl"><table>
+    <tr><th>Nom</th><th>→ verbe</th><th>En français</th></tr>
+    <tr><td>공부 (l'étude)</td><td class="k">공부하다</td><td>étudier</td></tr>
+    <tr><td>요리 (la cuisine)</td><td class="k">요리하다</td><td>cuisiner</td></tr>
+    <tr><td>청소 (le ménage)</td><td class="k">청소하다</td><td>faire le ménage</td></tr>
+    <tr><td>전화 (le coup de fil)</td><td class="k">전화하다</td><td>téléphoner</td></tr>
+  </table></div>
+  <div class="warn"><b>⚠ La preuve que c'est un nom</b> — 안 et 못 se glissent entre le nom et 하다 (fiche 28) :<br>
+    공부 <b>안</b> 해요 = je n'étudie pas · 요리 <b>안</b> 했어요 = je n'ai pas cuisiné (<span class="no">안 공부해요 ✗</span>).</div>
+  <p class="note">Attention : 좋아하다 et 싫어하다 ne sont pas « nom + 하다 » (좋아 n'est pas un nom) : ce sont des adjectifs + 아/어하다 (§6). Donc on dit <b>안 좋아해요</b>. <span class="tag">ajout</span></p>
+
+  <h3>N + 이다 : être (le nom)</h3>
+  <p class="rule">Avec <b>이다</b>, un nom se conjugue comme un verbe. Il peut prendre toutes les terminaisons, même la forme adjectivale.</p>
+  <div class="tbl"><table>
+    <tr><th>Forme</th><th>Exemple</th><th>En français</th><th>Fiche</th></tr>
+    <tr><td class="k">이에요 / 예요</td><td>학생이에요</td><td>je suis étudiante</td><td class="fi">16</td></tr>
+    <tr><td class="k">인 + nom</td><td>학생<b>인</b> 친구</td><td>un ami qui est étudiant</td><td class="fi">§4 · fiche 16</td></tr>
+    <tr><td class="k">인데</td><td>친구<b>인데</b>…</td><td>c'est mon ami, et…</td><td class="fi">16 · 39</td></tr>
+    <tr><td class="k">이라서</td><td>주말<b>이라서</b>…</td><td>c'est le week-end, donc…</td><td class="fi">16</td></tr>
+  </table></div>
+</section>
+
+<div class="part"><span class="pl">+</span><span>Pour choisir et s'entraîner</span></div>
+<section class="key" id="methode">
+  <h2><span class="n">8</span><span class="fr">Comment choisir : 3 questions</span> <span class="tag">ajout</span></h2>
+  <div class="flow">
+    <div class="q"><span class="qn">①</span><div><b>Que doit faire mon verbe ?</b><br>Devenir un nom (« le fait de… », « j'aime <b>manger</b> ») → <b>partie A</b> : -는 것, ou -기 avec 어렵다 / 쉽다 / 힘들다.<br>Décrire un nom (« le film <b>que</b>… », « la personne <b>qui</b>… ») → <b>partie B</b> : la forme adjectivale.<br>Dire qu'une chose <b>devient</b> comme ça (« il fait <b>plus</b> froid ») → <b>partie C</b> : -아/어지다.</div></div>
+    <div class="q"><span class="qn">②</span><div><b>Si je décris un nom : c'est un verbe d'action ou un adjectif ?</b><br>Adjectif → toujours <span class="cp">-은/ㄴ</span>. Verbe d'action → question ③. (있다 / 없다 → toujours <span class="cn">-는</span>.)</div></div>
+    <div class="q"><span class="qn">③</span><div><b>Verbe d'action : quel temps en français ?</b><br>« que j'<b>ai</b> mangé » → <span class="cp">-은/ㄴ</span> · « que je <b>mange</b> » → <span class="cn">-는</span> · « que je <b>vais</b> manger » → <span class="cf">-을/ㄹ</span>.</div></div>
+  </div>
+</section>
+
+<section id="loin">
+  <h2><span class="n">9</span><span class="fr">Pour aller plus loin : forme adjectivale + petit mot</span></h2>
+  <p class="rule">Beaucoup de règles de la grammaire reprennent la forme adjectivale du §4, suivie d'un petit mot. Tu sais déjà fabriquer la forme : il reste à savoir quel petit mot l'accompagne. <span class="tag">ajout</span> pour ce regroupement</p>
+  
+  <div class="tbl"><table>
+    <tr><th>Forme</th><th>+ petit mot</th><th>Sens</th><th>Exemple</th><th>Fiche</th></tr>
+    <tr><td class="k"><span class="cn">-는</span></td><td>것</td><td>le fait de</td><td>먹는 것</td><td class="fi">68</td></tr>
+    <tr><td class="k"><span class="cn">-는</span></td><td>동안</td><td>pendant que</td><td>자는 동안</td><td class="fi">51</td></tr>
+    <tr><td class="k"><span class="cn">-는</span></td><td>대신</td><td>au lieu de · en échange de</td><td>가르쳐 주는 대신</td><td class="fi">76</td></tr>
+    <tr><td class="k"><span class="cn">-는</span></td><td>길</td><td>en chemin pour</td><td>장 보러 가는 길이지?</td><td class="fi">cours N2</td></tr>
+    <tr><td class="k"><span class="cn">-는</span></td><td>데 <span class="note">(collé)</span></td><td>…, et / mais…</td><td>공부하는데</td><td class="fi">39</td></tr>
+    <tr><td class="k"><span class="cp">-은/ㄴ</span></td><td>후에 (뒤에)</td><td>après avoir</td><td>먹은 후에</td><td class="fi">50</td></tr>
+    <tr><td class="k"><span class="cp">-은/ㄴ</span></td><td>적 있다</td><td>avoir déjà fait</td><td>가 본 적 있어요</td><td class="fi">59</td></tr>
+    <tr><td class="k"><span class="cp">A-은/ㄴ</span></td><td>대신</td><td>…, mais en revanche</td><td>비싼 대신</td><td class="fi">76</td></tr>
+    <tr><td class="k"><span class="cp">A-은/ㄴ</span></td><td>데 <span class="note">(collé)</span></td><td>…, et / mais…</td><td>아픈데</td><td class="fi">39</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>때</td><td>quand</td><td>먹을 때</td><td class="fi">48</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>수 있다</td><td>pouvoir</td><td>먹을 수 있어요</td><td class="fi">32</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>줄 알다</td><td>savoir faire</td><td>요리할 줄 알아요</td><td class="fi">33</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>거예요 <span class="note">(거 = 것)</span></td><td>futur : je vais…</td><td>갈 거예요</td><td class="fi">Les temps</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>것 같다</td><td>je pense que…</td><td>비가 올 것 같아서…</td><td class="fi">43 (remarque)</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>테니까</td><td>puisque… (alors fais…)</td><td>비가 올 테니까 우산을 챙기세요</td><td class="fi">43</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>뻔하다</td><td>avoir failli</td><td>넘어질 뻔했어요</td><td class="fi">63</td></tr>
+  </table></div>
+  <div class="cols">
+    <div class="box"><span class="t">Même règle qu'au §4</span>Avec 대신 et 데, on retrouve l'étape B : <b>verbe d'action → <span class="cn">-는</span></b> (가르쳐 주는 대신, 공부하는데) · <b>adjectif → <span class="cp">-은/ㄴ</span></b> (비싼 대신, 아픈데).</div>
+    <div class="box"><span class="t">Attention à 데</span>-는데 s'écrit <b>collé</b>, sans espace. Au passé, tout prend -는데 : 갔는데 · 아팠는데. (fiche 39)</div>
+  </div>
+  <div class="warn"><b>⚠ Ressemble, mais ce n'est pas ça</b> — -을/ㄹ게요 (fiche 23), -을/ㄹ까요 (fiche 24) et -을/ㄹ까 하다 (fiche 57) commencent aussi par 을/ㄹ, mais ce sont des terminaisons collées au verbe, sans petit mot séparé. <span class="tag">ajout</span></div>
+  <p class="note">Les expressions toutes faites avec -기 (-기 시작하다, -기 전에, -기 때문에, -기로 하다) sont dans la grammaire : fiches 69, 49, 42 et 58.</p>
+  <p class="note">Logique : <span class="cp">-은/ㄴ</span> va avec ce qui est <b>fini</b> (après, déjà fait) ; <span class="cf">-을/ㄹ</span> avec ce qui n'est <b>pas encore arrivé</b> : futur, possible, supposé, ou même jamais arrivé (뻔하다 = j'ai failli, donc ça n'est pas arrivé). <span class="tag">ajout</span></p>
+</section>
+
+<section id="entrainement">
+  <h2><span class="n">10</span><span class="fr">Entraînement</span> <span class="tag">ajout</span></h2>
+  <p class="note">Trouve la forme, puis touche pour voir la correction.</p>
+  <h3>A · Le verbe devient un nom</h3>
+  <div class="qs">
+    <details><summary>[읽다 / 쉽다] Lire le coréen, c'est facile.</summary><p>한국어 읽기 쉬워요. (ou 한국어를 읽는 게 쉬워요.)</p></details>
+    <details><summary>[듣다 / 어렵다] Comprendre le coréen à l'oral, c'est difficile. (2 façons)</summary><p>한국어 듣기 어려워요. = 한국어를 듣는 게 어려워요.</p></details>
+    <details><summary>[요리하다 / 좋아하다] J'aime cuisiner.</summary><p>요리하는 걸 좋아해요. — aimer QUOI ? → 걸</p></details>
+    <details><summary>[운동하다 / 좋다] Faire du sport, c'est bien.</summary><p>운동하는 게 좋아요. — QU'EST-CE QUI est bien ? → 게</p></details>
+  </div>
+  <h3>B · Le verbe décrit un nom</h3>
+  <div class="qs">
+    <details><summary>[보다] le film que j'ai vu hier → 어제 ( ) 영화</summary><p>본 영화 — « ai vu » = fini → -ㄴ (voyelle)</p></details>
+    <details><summary>[보다] le film que je vais voir → ( ) 영화</summary><p>볼 영화 — « vais voir » = pas encore → -ㄹ</p></details>
+    <details><summary>[먹다] le pain que je mange → ( ) 빵</summary><p>먹는 빵 — « mange » = en ce moment → -는</p></details>
+    <details><summary>[예쁘다] une jolie robe → ( ) 원피스</summary><p>예쁜 원피스 — adjectif → toujours -ㄴ</p></details>
+    <details><summary>[작다] une petite maison → ( ) 집</summary><p>작은 집 — adjectif, consonne → -은</p></details>
+    <details><summary>[재미있다] un drama intéressant → ( ) 드라마</summary><p>재미있는 드라마 — 있다 → toujours -는</p></details>
+  </div>
+  <h3>C · L'adjectif devient un verbe</h3>
+  <div class="qs">
+    <details><summary>[춥다] Il fait plus froid.</summary><p>추워졌어요. — ㅂ irrégulier : 추워요 → 추워지다</p></details>
+    <details><summary>[비싸다] C'est devenu cher.</summary><p>비싸졌어요. — 비싸요 → 비싸지다</p></details>
+    <details><summary>[싶다] Mon amie veut aller en Corée.</summary><p>친구가 한국에 가고 싶어해요. — une autre personne → -아/어하다</p></details>
+    <details><summary>[싫다] Mon amie n'aime pas le café.</summary><p>친구가 커피를 싫어해요. — verbe → COD en 를</p></details>
+  </div>
+  <h3>D · Le nom devient un verbe</h3>
+  <div class="qs">
+    <details><summary>[공부하다 / 안] Je n'étudie pas.</summary><p>공부 안 해요. — 안 entre le nom et 하다</p></details>
+    <details><summary>[학생 / 이다] un ami qui est étudiant → ( ) 친구</summary><p>학생인 친구 — nom + 이다 → 인</p></details>
+  </div>
+</section>
+</div>
+<script>
+// numéros de fiche -> lien vers la fiche dans l'appli
+(function(){
+ const top=window.top!==window;const base=top?'#fiche-':'./#fiche-';
+ const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType===3){const t=c.textContent;if(!/fiches? \d/i.test(t))return;
+   const h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(fiches?\s)((?:\d{1,2}(?:,\s|\set\s)?)+)/gi,(m,f,nums)=>f+nums.replace(/\d{1,2}/g,d=>`<a class="fiche" data-f="${d}" href="./#fiche-${d}" target="_top">${d}</a>`));
+   const sp=document.createElement('span');sp.innerHTML=h;c.replaceWith(sp)}else if(c.nodeType===1&&!/^(A|SCRIPT|STYLE)$/.test(c.tagName))walk(c)})};
+ walk(document.body);
+ document.querySelectorAll('td.fi').forEach(td=>{if(/^\d{1,2}$/.test(td.textContent.trim())){const d=td.textContent.trim();td.innerHTML=`<a class="fiche" href="./#fiche-${d}" target="_top">${d}</a>`}});
+ // hauteur pour l'appli
+ const send=()=>{try{parent.postMessage({tvh:document.documentElement.scrollHeight},'*')}catch(e){}};
+ addEventListener('load',send);new ResizeObserver(send).observe(document.body);
+ document.addEventListener('toggle',send,true);
+ // thème de l'appli
+ try{const t=parent.document.documentElement.getAttribute('data-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}
+})();
+</script>
+</body>
+</html>

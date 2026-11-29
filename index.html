@@ -384,6 +384,7 @@ main{zoom:var(--zoom,1)}
       <a class="tile" href="#grammaire"><b>80 fiches de grammaire</b><span>Particules, politesse, liaisons, temps, transformer un verbe en nom… du plus utile au plus rare.</span></a>
       <a class="tile" href="#lexique"><b>Lexique français → coréen</b><span>Verbes, adjectifs, adverbes et vocabulaire par thème.</span></a>
       <a class="tile" href="#voyage"><b>Ton voyage en Corée</b><span>Des phrases simples pour te débrouiller : restaurant, taxi, bus, toilettes, perdu(e). Avec des astuces.</span></a>
+      <a class="tile" href="#regles"><b>Transformer un verbe</b><span>-기, -는 것, 는 / 은 / 을 + nom, -아/어지다, -아/어하다, 하다 et 이다 : le mémo complet.</span></a>
       <a class="tile" href="#reperes"><b>Repères : nombres, heure, questions</b><span>Coréen ou sino-coréen ? L'heure, les dates, poser des questions, les classificateurs et les positions.</span></a>
       <a class="tile" href="#reviser"><b>Cartes mémoire</b><span>Retourne, dis « je sais » ou « à revoir ». Ta progression est gardée.</span></a>
       <a class="tile" href="#quiz"><b>Quiz de 10 questions</b><span>Choisis un thème et un sens de traduction.</span></a>
@@ -592,9 +593,12 @@ main{zoom:var(--zoom,1)}
 
   <section class="view" id="v-regles">
     <h1>Conjugaison</h1>
-    <p class="lead">Les temps et les verbes irréguliers, en condensé. Pour transformer un verbe en nom ou le placer devant un nom : <a href="#fiche-78">grammaire, partie M</a>.</p>
+    <p class="lead">Les temps et les verbes irréguliers, puis le mémo complet pour transformer un verbe : en nom (-기, -는 것), devant un nom (는 / 은 / 을), un adjectif en verbe (-아/어지다, -아/어하다), un nom en verbe (하다, 이다).</p>
+    <div class="rp-nav"><button class="chip" type="button" onclick="document.getElementById('r-conj').scrollIntoView({behavior:'smooth'})">Conjugaison</button><button class="chip" type="button" onclick="document.getElementById('tv').scrollIntoView({behavior:'smooth'})">Transformer un verbe</button><a class="chip" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit" href="transformer.html" target="_blank" rel="noopener">Ouvrir le mémo en plein écran ↗</a></div>
     <div style="display:grid;gap:20px;margin-top:20px">
       <div class="card"><div class="chead"><h2>Conjugaison</h2><span class="fr">les temps et les irréguliers</span></div><div id="r-conj"></div></div>
+      <div class="card" id="tv" style="scroll-margin-top:140px"><div class="chead"><h2>Transformer un verbe</h2><span class="fr">en nom · devant un nom · adjectif → verbe · nom → verbe</span></div>
+        <iframe id="tvf" src="transformer.html" title="Mémo : transformer un verbe" loading="lazy" style="width:100%;border:0;min-height:600px;border-radius:10px"></iframe></div>
     </div>
   </section>
 </main>
@@ -848,7 +852,7 @@ function showCard(n,scroll){
   const part=D.parts.find(p=>p.letter===c.part);
   $('#gcard').innerHTML=`<article class="card"><div class="chead"><span class="num">Fiche ${c.n} · ${esc(part.name)}</span><h2>${esc(c.ko)}</h2><span class="fr">${esc(c.fr)}</span>
   <div style="margin-top:8px">${prtBtn}${c.nat.map(x=>`<span class="nat">${esc(x)}</span>`).join('')}${lvTags(c.lv)} <span class="st">${stars(c.st)}</span></div></div>
-  ${linkFiches(c.html)}${decoHtml(c.n)}
+  ${linkFiches(c.html)}${decoHtml(c.n)}${c.part==='M'||[65,66,68,69,71].includes(c.n)?'<p class="note">📘 Tout est réuni dans le mémo <a class="fl" href="#regles" onclick="setTimeout(()=>document.getElementById(\'tv\').scrollIntoView(),300)">Transformer un verbe</a> (onglet Conjugaison).</p>':''}
   <div class="nav2">${prev?`<a class="btn alt" href="#fiche-${prev.n}">← ${prev.n}</a>`:'<span></span>'}${next?`<a class="btn alt" href="#fiche-${next.n}">${next.n} →</a>`:''}</div></article>`;
   addSay($('#gcard'));
   document.querySelectorAll('#glist .gi').forEach(b=>b.classList.toggle('on',+b.dataset.n===c.n));
@@ -1076,6 +1080,7 @@ const DECO={1:[
 function decoHtml(n){const L=DECO[n];if(!L)return '';
  return `<div class="deco"><h3>🔍 La phrase décortiquée</h3><p class="note">Chaque bloc = une case de l'ordre. En gras : la particule qui dit le rôle du mot. Touche un bloc pour l'écouter.</p>${L.map(x=>`<div class="dline"><div class="dblocks">${x.p.map(([r,m,pa])=>`<button class="dblk" type="button" data-say="${esc(m+pa)}" style="--rc:${ROLES[r][1]}"><span class="dk">${esc(m)}<b>${esc(pa)}</b></span><span class="dr">${ROLES[r][0]}${pa?` · ${esc(pa)}`:''}</span></button>`).join('')}</div><p class="dfr">${esc(x.fr)}</p>${x.note?`<p class="note">${esc(x.note)}</p>`:''}</div>`).join('')}
  <div class="rule" style="margin-top:14px">À retenir : le verbe est toujours <b>la dernière case</b> de la phrase. Sa terminaison change selon le temps (먹어요 = je mange, 먹었어요 = j'ai mangé), mais il reste à la fin.</div><p class="note" style="margin-top:8px">Le <b>complément de temps</b> (il répond à la question « quand ? ») peut aussi se mettre en tout premier : <b>어제</b> 저는 불고기를 먹었어요 = 저는 <b>어제</b> 불고기를 먹었어요. Les deux sont justes.</p><p class="note" style="margin-top:4px">Les espaces se placent entre ces cases : voir <a class="fl" href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-espaces').scrollIntoView(),300)">les espaces dans une phrase</a>.</p><p class="note" style="margin-top:4px">Il prend deux formes : un <b>adverbe de temps</b> seul (어제, 오늘, 내일, 지금 : jamais de 에) ou un <b>nom de temps + 에</b> (주말에, 월요일에, 세 시에).</p></div>`}
+addEventListener('message',e=>{if(e.data&&e.data.tvh){const f=$('#tvf');if(f)f.style.height=(e.data.tvh+20)+'px'}});
 /* ---------- impression d'une fiche ---------- */
 function printEl(el){if(!el)return;document.querySelectorAll('.print-me').forEach(x=>x.classList.remove('print-me'));
   el.classList.add('print-me');document.body.classList.add('printing');
