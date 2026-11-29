@@ -53,6 +53,7 @@ a{color:var(--or)}
 table{border-collapse:collapse;width:100%;font-size:.93rem}
 th,td{padding:8px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:none}
+th,td,.ex span,.steps .ko{word-break:keep-all}
 th{background:var(--or-soft);font-size:.8rem;font-weight:700}
 td.k{font-weight:700;white-space:nowrap}
 td.fi{font-size:.76rem;color:var(--muted);white-space:nowrap}
@@ -123,6 +124,19 @@ details p{margin-top:6px;font-weight:700;color:var(--or)}
 .steps .st .fr{font-size:.88rem;color:var(--muted)}
 body{margin:0}.wrap{padding-block:12px 40px}
 .fiche{color:var(--or);font-weight:700}
+
+/* téléphone : chaque ligne de tableau devient une carte, rien ne dépasse */
+@media (max-width:600px){
+ .tbl{overflow:visible;border:0}
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+ table.stack tr:first-child{display:none}
+ table.stack tr{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-bottom:8px;background:var(--surface)}
+ table.stack td{border:0;padding:4px 0;white-space:normal}
+ table.stack td.fi{white-space:normal}
+ table.stack td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--or)}
+ table.stack td:empty{display:none}
+ .toc{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -401,7 +415,7 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <tr><td>비싸다 (être cher)</td><td>비싸요</td><td class="k">비싸지다</td><td>비싸졌어요</td><td>c'est devenu cher</td></tr>
     <tr><td>맛있다 (être bon)</td><td>맛있어요</td><td class="k">맛있어지다</td><td>맛있어졌어요</td><td>c'est devenu délicieux</td></tr>
     <tr><td>똑똑하다 (être intelligent)</td><td>똑똑해요</td><td class="k">똑똑해지다</td><td>똑똑해졌어요</td><td>il est devenu intelligent</td></tr>
-    <tr><td>친하다 (être proche)</td><td>친해요</td><td class="k">친해지다</td><td>친해졌어요</td><td>on est devenus proches <span class="note">(fiche 39)</span></td></tr>
+    <tr><td>친하다 (être proche)</td><td>친해요</td><td class="k">친해지다</td><td>친해졌어요</td><td>on est devenus proches <span class="note">(fiche 4)</span></td></tr>
     <tr><td>예쁘다 (être joli)</td><td>예뻐요</td><td class="k">예뻐지다</td><td>예뻐졌어요</td><td>tu es devenue jolie</td></tr>
     <tr><td>덥다 (faire chaud) <span class="note">ㅂ irrégulier</span></td><td>더워요</td><td class="k">더워지다</td><td>더워졌어요</td><td>il fait plus chaud</td></tr>
     <tr><td>춥다 (faire froid) <span class="note">ㅂ irrégulier</span></td><td>추워요</td><td class="k">추워지다</td><td>추워졌어요</td><td>il fait plus froid</td></tr>
@@ -411,7 +425,7 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <div><span>한국어를 많이 공부해서 익숙해졌어요.</span><span>J'ai beaucoup étudié le coréen, je m'y suis habituée.</span></div>
     <div><span>처음에는 별로 안 친했는데 요즘 많이 친해졌어요.</span><span>Au début, on n'était pas très proches, mais maintenant on l'est beaucoup.</span></div>
   </div>
-  <p class="note">Les exemples viennent des fiches 71 et 39.</p>
+  <p class="note">Les exemples viennent des fiches 71 et 4.</p>
 
   <h3>Le chemin inverse : du verbe d'action à l'état <span class="tag">cas limite</span></h3>
   <p>Avec <b>-아/어 있다</b> (fiche 62), c'est l'inverse : une <b>action</b> devient un <b>état</b> qui dure. Le mot reste un verbe ; c'est le sens qui passe de l'action à l'état.</p>
@@ -490,7 +504,7 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <tr><td class="k"><span class="cn">-는</span></td><td>것</td><td>le fait de</td><td>먹는 것</td><td class="fi">68</td></tr>
     <tr><td class="k"><span class="cn">-는</span></td><td>동안</td><td>pendant que</td><td>자는 동안</td><td class="fi">51</td></tr>
     <tr><td class="k"><span class="cn">-는</span></td><td>대신</td><td>au lieu de · en échange de</td><td>가르쳐 주는 대신</td><td class="fi">76</td></tr>
-    <tr><td class="k"><span class="cn">-는</span></td><td>길</td><td>en chemin pour</td><td>장 보러 가는 길이지?</td><td class="fi">cours N2</td></tr>
+    <tr><td class="k"><span class="cn">-는</span></td><td>길</td><td>en chemin pour</td><td>장 보러 가는 길이지?</td><td class="fi">—</td></tr>
     <tr><td class="k"><span class="cn">-는</span></td><td>데 <span class="note">(collé)</span></td><td>…, et / mais…</td><td>공부하는데</td><td class="fi">39</td></tr>
     <tr><td class="k"><span class="cp">-은/ㄴ</span></td><td>후에 (뒤에)</td><td>après avoir</td><td>먹은 후에</td><td class="fi">50</td></tr>
     <tr><td class="k"><span class="cp">-은/ㄴ</span></td><td>적 있다</td><td>avoir déjà fait</td><td>가 본 적 있어요</td><td class="fi">59</td></tr>
@@ -499,7 +513,7 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>때</td><td>quand</td><td>먹을 때</td><td class="fi">48</td></tr>
     <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>수 있다</td><td>pouvoir</td><td>먹을 수 있어요</td><td class="fi">32</td></tr>
     <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>줄 알다</td><td>savoir faire</td><td>요리할 줄 알아요</td><td class="fi">33</td></tr>
-    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>거예요 <span class="note">(거 = 것)</span></td><td>futur : je vais…</td><td>갈 거예요</td><td class="fi">Les temps</td></tr>
+    <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>거예요 <span class="note">(거 = 것)</span></td><td>futur : je vais…</td><td>갈 거예요</td><td class="fi"><a class="fiche" href="./#regles" target="_top">Conjugaison</a></td></tr>
     <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>것 같다</td><td>je pense que…</td><td>비가 올 것 같아서…</td><td class="fi">43 (remarque)</td></tr>
     <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>테니까</td><td>puisque… (alors fais…)</td><td>비가 올 테니까 우산을 챙기세요</td><td class="fi">43</td></tr>
     <tr><td class="k"><span class="cf">-을/ㄹ</span></td><td>뻔하다</td><td>avoir failli</td><td>넘어질 뻔했어요</td><td class="fi">63</td></tr>
@@ -509,7 +523,17 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <div class="box"><span class="t">Attention à 데</span>-는데 s'écrit <b>collé</b>, sans espace. Au passé, tout prend -는데 : 갔는데 · 아팠는데. (fiche 39)</div>
   </div>
   <div class="warn"><b>⚠ Ressemble, mais ce n'est pas ça</b> — -을/ㄹ게요 (fiche 23), -을/ㄹ까요 (fiche 24) et -을/ㄹ까 하다 (fiche 57) commencent aussi par 을/ㄹ, mais ce sont des terminaisons collées au verbe, sans petit mot séparé. <span class="tag">ajout</span></div>
-  <p class="note">Les expressions toutes faites avec -기 (-기 시작하다, -기 전에, -기 때문에, -기로 하다) sont dans la grammaire : fiches 69, 49, 42 et 58.</p>
+  <h3>Le même principe avec -기 + petit mot</h3>
+  <p class="note">Ici, pas de forme adjectivale : on colle <span class="cm">-기</span> au radical, puis le petit mot. Même forme pour tous les verbes.</p>
+  <div class="tbl"><table>
+    <tr><th>Forme</th><th>+ petit mot</th><th>Sens</th><th>Exemple</th><th>Fiche</th></tr>
+    <tr><td class="k"><span class="cm">-기</span></td><td>전에</td><td>avant de</td><td>밥 먹기 전에 손을 씻었지?</td><td class="fi">49</td></tr>
+    <tr><td class="k"><span class="cm">-기</span></td><td>때문에</td><td>parce que</td><td>한국에 가고 싶기 때문이에요</td><td class="fi">42</td></tr>
+    <tr><td class="k"><span class="cm">-기</span></td><td>시작하다</td><td>commencer à</td><td>한국어를 배우기 시작했어요</td><td class="fi">69</td></tr>
+    <tr><td class="k"><span class="cm">-기</span></td><td>로 하다</td><td>décider de</td><td>한국에 가기로 했어요</td><td class="fi">58</td></tr>
+  </table></div>
+  <div class="warn"><b>⚠ Avant / après : deux outils différents</b> — <b>avant de</b> → <span class="cm">-기</span> 전에 : 먹<b>기</b> 전에 (avant de manger) · <b>après avoir</b> → <span class="cp">-은/ㄴ</span> 후에 : 먹<b>은</b> 후에 (après avoir mangé). <span class="no">먹은 전에 ✗</span> · <span class="no">먹기 후에 ✗</span>. Logique : « avant », l'action n'a pas encore eu lieu (pas de temps → -기) ; « après », elle est finie (→ -은/ㄴ). <span class="tag">ajout</span> pour cette explication</div>
+
   <p class="note">Logique : <span class="cp">-은/ㄴ</span> va avec ce qui est <b>fini</b> (après, déjà fait) ; <span class="cf">-을/ㄹ</span> avec ce qui n'est <b>pas encore arrivé</b> : futur, possible, supposé, ou même jamais arrivé (뻔하다 = j'ai failli, donc ça n'est pas arrivé). <span class="tag">ajout</span></p>
 </section>
 
@@ -553,6 +577,10 @@ body{margin:0}.wrap{padding-block:12px 40px}
  const walk=n=>{n.childNodes.forEach(c=>{if(c.nodeType===3){const t=c.textContent;if(!/fiches? \d/i.test(t))return;
    const h=t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/(fiches?\s)((?:\d{1,2}(?:,\s|\set\s)?)+)/gi,(m,f,nums)=>f+nums.replace(/\d{1,2}/g,d=>`<a class="fiche" data-f="${d}" href="./#fiche-${d}" target="_top">${d}</a>`));
    const sp=document.createElement('span');sp.innerHTML=h;c.replaceWith(sp)}else if(c.nodeType===1&&!/^(A|SCRIPT|STYLE)$/.test(c.tagName))walk(c)})};
+
+ // tableaux : étiquettes de colonne pour l'affichage téléphone
+ document.querySelectorAll('table').forEach(t=>{const h=t.rows[0];if(!h||!h.querySelector('th'))return;const labs=[...h.cells].map(c=>c.textContent.trim());
+   t.classList.add('stack');[...t.rows].slice(1).forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.setAttribute('data-l',labs[i]||'');i+=c.colSpan||1})})});
  walk(document.body);
  document.querySelectorAll('td.fi').forEach(td=>{if(/^\d{1,2}$/.test(td.textContent.trim())){const d=td.textContent.trim();td.innerHTML=`<a class="fiche" href="./#fiche-${d}" target="_top">${d}</a>`}});
  // hauteur pour l'appli

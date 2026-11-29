@@ -290,6 +290,23 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 .blk .bk{font-family:var(--kfont);font-size:calc(21px*var(--zoom,1));word-break:keep-all;white-space:nowrap}.blk .bk b{color:var(--red)}
 .blk .bl{font-size:11px;font-weight:600;color:var(--mut)}
 .gap{display:inline-flex;align-items:center;justify-content:center;min-width:26px;margin:0 3px;color:var(--gold);font-weight:800;font-size:18px;background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:6px}
+.tabwrap{position:relative}
+.tabarr{position:absolute;top:0;bottom:0;z-index:2;width:34px;border:0;color:#fff;font-size:26px;font-weight:700;cursor:pointer;padding:0}
+.tabarr.l{left:-6px;background:linear-gradient(90deg,var(--solid) 55%,transparent)}
+.tabarr.r{right:-6px;background:linear-gradient(270deg,var(--solid) 55%,transparent)}
+.tabarr[hidden]{display:none}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:40px;padding-top:16px;border-top:2px solid var(--line)}
+.pager a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:12px;padding:10px 14px;max-width:48%}
+.pager a small{font-size:12px;color:var(--mut)}.pager a b{color:var(--blue);font-size:17px}
+.pager a.nx{margin-left:auto;text-align:right}
+@media(max-width:600px){
+ .tbl.stk{overflow:visible;border:0}
+ table.stk,table.stk tbody,table.stk tr,table.stk td,table.stk th{display:block;width:auto}
+ table.stk tr.hd{display:none}
+ table.stk tr{border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;margin-bottom:8px;background:var(--bg)}
+ table.stk td,table.stk th{border:0;padding:3px 0;text-align:left;background:none}
+ table.stk td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
+}
 td,th,.rc .k,.vp .k,.ex .ko{word-break:keep-all}
 .tl th,.tl td{text-align:center}.tl td{font-weight:700;font-size:17px}.tl td small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.conv{grid-template-columns:minmax(0,1fr)}.rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -358,9 +375,9 @@ main{zoom:var(--zoom,1)}
     <button class="btn red" id="vtest">Tester : 안녕하세요</button>
     <p id="vnote"></p>
   </div>
-  <nav class="tabs" aria-label="Sections">
-    <a href="#accueil" data-v="accueil">Accueil</a><a href="#alphabet" data-v="alphabet">Alphabet</a><a href="#grammaire" data-v="grammaire">Grammaire</a><a href="#lexique" data-v="lexique">Lexique</a><a href="#reperes" data-v="reperes">Repères</a><a href="#voyage" data-v="voyage">Voyage</a><a href="#reviser" data-v="reviser">Cartes mémoire</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#regles" data-v="regles">Conjugaison</a>
-  </nav>
+  <div class="tabwrap"><button class="tabarr l" type="button" aria-label="Onglets précédents" hidden>‹</button><nav class="tabs" aria-label="Sections">
+    <a href="#accueil" data-v="accueil">Accueil</a><a href="#alphabet" data-v="alphabet">Alphabet</a><a href="#grammaire" data-v="grammaire">Grammaire</a><a href="#regles" data-v="regles">Conjugaison</a><a href="#lexique" data-v="lexique">Lexique</a><a href="#reperes" data-v="reperes">Repères</a><a href="#reviser" data-v="reviser">Cartes mémoire</a><a href="#quiz" data-v="quiz">Quiz</a><a href="#voyage" data-v="voyage">Voyage</a>
+  </nav><button class="tabarr r" type="button" aria-label="Onglets suivants" hidden>›</button></div>
 </header>
 <main>
   <section class="view" id="v-accueil">
@@ -1081,6 +1098,31 @@ function decoHtml(n){const L=DECO[n];if(!L)return '';
  return `<div class="deco"><h3>🔍 La phrase décortiquée</h3><p class="note">Chaque bloc = une case de l'ordre. En gras : la particule qui dit le rôle du mot. Touche un bloc pour l'écouter.</p>${L.map(x=>`<div class="dline"><div class="dblocks">${x.p.map(([r,m,pa])=>`<button class="dblk" type="button" data-say="${esc(m+pa)}" style="--rc:${ROLES[r][1]}"><span class="dk">${esc(m)}<b>${esc(pa)}</b></span><span class="dr">${ROLES[r][0]}${pa?` · ${esc(pa)}`:''}</span></button>`).join('')}</div><p class="dfr">${esc(x.fr)}</p>${x.note?`<p class="note">${esc(x.note)}</p>`:''}</div>`).join('')}
  <div class="rule" style="margin-top:14px">À retenir : le verbe est toujours <b>la dernière case</b> de la phrase. Sa terminaison change selon le temps (먹어요 = je mange, 먹었어요 = j'ai mangé), mais il reste à la fin.</div><p class="note" style="margin-top:8px">Le <b>complément de temps</b> (il répond à la question « quand ? ») peut aussi se mettre en tout premier : <b>어제</b> 저는 불고기를 먹었어요 = 저는 <b>어제</b> 불고기를 먹었어요. Les deux sont justes.</p><p class="note" style="margin-top:4px">Les espaces se placent entre ces cases : voir <a class="fl" href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-espaces').scrollIntoView(),300)">les espaces dans une phrase</a>.</p><p class="note" style="margin-top:4px">Il prend deux formes : un <b>adverbe de temps</b> seul (어제, 오늘, 내일, 지금 : jamais de 에) ou un <b>nom de temps + 에</b> (주말에, 월요일에, 세 시에).</p></div>`}
 addEventListener('message',e=>{if(e.data&&e.data.tvh){const f=$('#tvf');if(f)f.style.height=(e.data.tvh+20)+'px'}});
+
+/* ---------- onglets : ordre logique, flèches, page suivante ---------- */
+const TABS=[...document.querySelectorAll('.tabs a')].map(a=>[a.dataset.v,a.textContent]);
+TABS.forEach(([v],i)=>{const sec=$('#v-'+v);if(!sec)return;const pv=TABS[i-1],nx=TABS[i+1];
+  sec.insertAdjacentHTML('beforeend',`<nav class="pager" aria-label="Onglet précédent ou suivant">${pv?`<a href="#${pv[0]}"><small>← Onglet précédent</small><b>${pv[1]}</b></a>`:''}${nx?`<a class="nx" href="#${nx[0]}"><small>Onglet suivant →</small><b>${nx[1]}</b></a>`:''}</nav>`)});
+const tabsEl=$('.tabs'),tl=$('.tabarr.l'),tr=$('.tabarr.r');
+const tabArr=()=>{const m=tabsEl.scrollWidth-tabsEl.clientWidth;tl.hidden=tabsEl.scrollLeft<8;tr.hidden=tabsEl.scrollLeft>m-8};
+tabsEl.addEventListener('scroll',tabArr,{passive:true});addEventListener('resize',tabArr);
+tl.onclick=()=>tabsEl.scrollBy({left:-180,behavior:'smooth'});tr.onclick=()=>tabsEl.scrollBy({left:180,behavior:'smooth'});
+const tabShow=()=>{const a=tabsEl.querySelector('a.on');if(a)tabsEl.scrollTo({left:a.offsetLeft-tabsEl.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});setTimeout(tabArr,400)};
+addEventListener('hashchange',tabShow);setTimeout(tabShow,300);
+
+/* ---------- tableaux : sur téléphone, une carte par ligne si le tableau dépasse ---------- */
+function fitTables(){
+  document.querySelectorAll('main table').forEach(t=>{
+    if(!t.dataset.lab){const h=t.rows[0];if(!h)return;const hasTh=h.cells.length&&[...h.cells].every(c=>c.tagName==='TH');t.dataset.lab='1';
+      if(hasTh){h.classList.add('hd');const labs=[];[...h.cells].forEach(c=>{for(let k=0;k<(c.colSpan||1);k++)labs.push(c.textContent.trim())});
+        [...t.rows].slice(1).forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.setAttribute('data-l',labs[i]||'');i+=c.colSpan||1})})}}
+    if(innerWidth>600){t.classList.remove('stk');t.parentElement.classList.remove('stk');return}
+    if(t.classList.contains('stk'))return;
+    const box=t.parentElement;if(!box||t.closest('.syl'))return;
+    if(t.scrollWidth>box.clientWidth+2){t.classList.add('stk');box.classList.add('stk')}
+  })}
+let ftT;const ftRun=()=>{clearTimeout(ftT);ftT=setTimeout(fitTables,120)};
+new MutationObserver(ftRun).observe($('main'),{childList:true,subtree:true});addEventListener('resize',ftRun);addEventListener('hashchange',()=>setTimeout(fitTables,200));
 /* ---------- impression d'une fiche ---------- */
 function printEl(el){if(!el)return;document.querySelectorAll('.print-me').forEach(x=>x.classList.remove('print-me'));
   el.classList.add('print-me');document.body.classList.add('printing');
