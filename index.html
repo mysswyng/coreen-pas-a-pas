@@ -272,7 +272,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
  body.printing .print-me .vy-hear{display:block}
  body.printing .print-me *{color:#000!important;background:transparent!important;box-shadow:none!important}
  body.printing .print-me mark,body.printing .print-me mark.slot{background:#ffe9a8!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body.printing .print-me .vp,body.printing .print-me .rc,body.printing .print-me tr{break-inside:avoid}
+ body.printing .print-me .vp,body.printing .print-me .rc,body.printing .print-me tr,body.printing .print-me .ex>div,body.printing .print-me .rw,body.printing .print-me .tbl,body.printing .print-me .use,body.printing .print-me .qrow,body.printing .print-me .lxg,body.printing .print-me .warn,body.printing .print-me .trap,body.printing .print-me .deco,body.printing .print-me .dline{break-inside:avoid}
+ body.printing .print-me h1,body.printing .print-me h2,body.printing .print-me h3,body.printing .print-me h3+p,body.printing .print-me h2+p,body.printing .print-me .lead{break-after:avoid;break-inside:avoid}
+ body.printing #lx-print.print-me{display:block!important}
  body.printing .print-me h1,body.printing .print-me h2{font-size:26px}
  body.printing .print-me .vp .k{font-size:22px}
 }
@@ -307,7 +309,14 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
  table.stk td,table.stk th{border:0;padding:3px 0;text-align:left;background:none}
  table.stk td[data-l]:not([data-l=""])::before{content:attr(data-l);display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--blue)}
 }
-td,th,.rc .k,.vp .k,.ex .ko{word-break:keep-all}
+.rev{display:inline-block;font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-s);border-radius:999px;padding:1px 8px;margin:2px 6px 0 0;white-space:nowrap}
+.gi .t .rev{display:inline-block;margin-top:2px}
+#lx-print h2{font-size:24px;margin:0 0 4px}#lx-print .lxsub{font-size:13px;color:var(--mut);margin:0 0 10px}
+.lxg{margin-top:10px}.lxg h3{font-size:14px;margin:0 0 4px;color:var(--blue);border-bottom:1.5px solid var(--line);padding-bottom:2px}
+.lxc{column-count:2;column-gap:22px}.lxr{display:flex;gap:10px;break-inside:avoid;padding:2px 0;border-bottom:1px dotted var(--line);font-size:14px}
+.lxr b{font-family:var(--kfont,var(--body));font-size:16px;min-width:7em;word-break:keep-all}
+.maj{margin-top:24px;background:var(--paper);border-radius:14px;padding:12px 16px;border-left:5px solid var(--ok)}.maj summary{cursor:pointer;font-weight:700;font-size:17px}.maj ul{margin:8px 0 0;padding-left:20px}.maj li{margin:4px 0}
+td,th,.rc .k,.vp .k,.ex .ko,.card p,.note,.warn,.trap,.lead,li{word-break:keep-all;overflow-wrap:break-word}
 .tl th,.tl td{text-align:center}.tl td{font-weight:700;font-size:17px}.tl td small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.conv{grid-template-columns:minmax(0,1fr)}.rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -322,6 +331,8 @@ main{zoom:var(--zoom,1)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);z-index:60;max-width:min(94vw,620px);background:var(--bg);color:var(--ink);border:2px solid var(--solid2);border-radius:14px;padding:14px 44px 14px 16px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}#toast button{position:absolute;top:8px;right:8px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--mut);width:32px;height:32px}
 #loupe{position:fixed;z-index:50;pointer-events:none;background:var(--bg);color:var(--ink);border:2px solid var(--solid);border-radius:16px;padding:10px 18px;box-shadow:0 14px 34px -10px rgba(0,0,0,.45);font-family:var(--kfont-l,var(--kfont,var(--body)));font-size:64px;line-height:1.15;max-width:min(92vw,900px);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;white-space:normal}
 #loupe.on{opacity:1;transform:none}
+.ex .ko,.k,.q,.bigsyl,.face .big,mark.sx{font-synthesis:none}
+#loupe,#loupe *{font-synthesis:none;font-weight:400!important}#loupe mark.sx,#loupe b{color:var(--red);background:none;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
 #loupe mark.sx{text-underline-offset:8px;text-decoration-thickness:3px}#loupe .k,#loupe .ko,#loupe span{font-family:inherit;font-weight:inherit}#loupe.mid{font-size:40px}#loupe.long{font-size:28px}
 @media(prefers-reduced-motion:reduce){#loupe{transition:none}}
 .vpanel{position:relative}
@@ -396,6 +407,18 @@ main{zoom:var(--zoom,1)}
         <p class="hint">Touche la carte pour la retourner · <span class="fl" id="d-next">un autre mot</span> · <span class="fl" id="d-say">écouter</span></p>
       </div>
     </div>
+    <details class="maj" open><summary>🆕 Mises à jour du 29/11/2026</summary>
+      <p class="note">Ce qui a été revu ou ajouté. Les fiches de grammaire revues portent le badge <span class="rev">✓ revue 29/11</span>.</p>
+      <ul>
+        <li><b>Grammaire revue</b> : fiches <a href="#fiche-1">1</a> · <a href="#fiche-3">3</a> · <a href="#fiche-5">5</a> · <a href="#fiche-6">6</a> · <a href="#fiche-7">7</a> · <a href="#fiche-8">8</a> · <a href="#fiche-9">9</a> · <a href="#fiche-11">11</a> · <a href="#fiche-12">12</a> · <a href="#fiche-14">14</a> · <a href="#fiche-15">15</a> · <a href="#fiche-16">16</a> · <a href="#fiche-20">20</a> · <a href="#fiche-36">36</a> ; partie J reliée au mémo.</li>
+        <li><b>Conjugaison</b> : mémo complet <a href="#regles">« Transformer un verbe »</a> (avec -기 + petit mot, avant / après).</li>
+        <li><b>Alphabet</b> : <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-espaces').scrollIntoView(),300)">les espaces (띄어쓰기)</a> et <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-intonation').scrollIntoView(),300)">l'intonation</a>.</li>
+        <li><b>Voyage</b> : nouvel onglet <a href="#voyage">« Ton voyage en Corée »</a>.</li>
+        <li><b>Cartes mémoire</b> : <a href="#reviser">prononcer et être corrigé</a> (micro).</li>
+        <li><b>Impression</b> : 🖨️ sur les Repères, les fiches, le Voyage et le <a href="#lexique">Lexique</a> ; pages coupées proprement.</li>
+        <li><b>Navigation</b> : onglets dans un ordre logique, flèches ‹ ›, onglet précédent / suivant ; tableaux lisibles sur téléphone.</li>
+      </ul>
+    </details>
     <div class="tiles">
       <a class="tile" href="#alphabet"><b>L'alphabet hangeul</b><span>Voyelles, consonnes, ordre des traits, syllabes et batchim. Le point de départ.</span></a>
       <a class="tile" href="#grammaire"><b>80 fiches de grammaire</b><span>Particules, politesse, liaisons, temps, transformer un verbe en nom… du plus utile au plus rare.</span></a>
@@ -487,7 +510,8 @@ main{zoom:var(--zoom,1)}
     <p class="lead">Classé de A à Z en français. Touche ▶ pour entendre la voix de synthèse, ou <b>🗣 Naver</b> pour ouvrir le dictionnaire Naver, où la plupart des mots sont prononcés par de vrais Coréens.</p>
     <div class="filters"><input id="lq" type="search" placeholder="Chercher en français ou en coréen" aria-label="Chercher dans le lexique"><select id="lt" aria-label="Thème"></select><select id="ls" aria-label="Sous-thème" hidden></select></div>
     <div class="filters" id="lcat"></div>
-    <p class="count" id="lcount"></p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><p class="count" id="lcount"></p><button class="prt" type="button" id="lprint">🖨️ Imprimer cette liste</button></div>
+    <div id="lx-print" hidden></div>
     <div class="wl" id="llist"></div>
     <button class="btn alt more" id="lmore">Afficher plus</button>
   </section>
@@ -852,6 +876,8 @@ function rpInit(){
 
 abInit();
 /* ---------- grammaire ---------- */
+const REVU={1:'29/11/2026',3:'29/11/2026',5:'29/11/2026',6:'29/11/2026',7:'29/11/2026',8:'29/11/2026',9:'29/11/2026',11:'29/11/2026',12:'29/11/2026',14:'29/11/2026',15:'29/11/2026',16:'29/11/2026',20:'29/11/2026',36:'29/11/2026'};
+const revTag=n=>REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'';
 let curCard=null;
 function gList(){
   const q=norm($('#gq').value.trim()),min=+$('#gs').value;
@@ -859,7 +885,7 @@ function gList(){
   D.parts.filter(p=>p.letter!=='+').forEach(p=>{
     const cs=D.cards.filter(c=>c.part===p.letter&&c.st>=min&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
     if(!cs.length)return;
-    html+=`<p class="ph">${esc(p.letter)} · ${esc(p.name)}</p>`+cs.map(c=>`<button class="gi${c.n===curCard?' on':''}" data-n="${c.n}"><span class="n">${c.n}</span><span class="t"><b>${esc(c.ko)}</b><span>${esc(c.fr)}</span></span><span class="st">${stars(c.st)}</span></button>`).join('');
+    html+=`<p class="ph">${esc(p.letter)} · ${esc(p.name)}</p>`+cs.map(c=>`<button class="gi${c.n===curCard?' on':''}" data-n="${c.n}"><span class="n">${c.n}</span><span class="t"><b>${esc(c.ko)}</b><span>${esc(c.fr)}</span>${revTag(c.n)}</span><span class="st">${stars(c.st)}</span></button>`).join('');
   });
   $('#glist').innerHTML=html||'<p class="empty">Aucune fiche ne correspond.</p>';
 }
@@ -868,8 +894,8 @@ function showCard(n,scroll){
   const prev=D.cards.find(x=>x.n===c.n-1),next=D.cards.find(x=>x.n===c.n+1);
   const part=D.parts.find(p=>p.letter===c.part);
   $('#gcard').innerHTML=`<article class="card"><div class="chead"><span class="num">Fiche ${c.n} · ${esc(part.name)}</span><h2>${esc(c.ko)}</h2><span class="fr">${esc(c.fr)}</span>
-  <div style="margin-top:8px">${prtBtn}${c.nat.map(x=>`<span class="nat">${esc(x)}</span>`).join('')}${lvTags(c.lv)} <span class="st">${stars(c.st)}</span></div></div>
-  ${linkFiches(c.html)}${decoHtml(c.n)}${c.part==='M'||[65,66,68,69,71].includes(c.n)?'<p class="note">📘 Tout est réuni dans le mémo <a class="fl" href="#regles" onclick="setTimeout(()=>document.getElementById(\'tv\').scrollIntoView(),300)">Transformer un verbe</a> (onglet Conjugaison).</p>':''}
+  <div style="margin-top:8px">${prtBtn}${revTag(c.n)}${c.nat.map(x=>`<span class="nat">${esc(x)}</span>`).join('')}${lvTags(c.lv)} <span class="st">${stars(c.st)}</span></div></div>
+  ${linkFiches(c.html)}${decoHtml(c.n)}${c.part==='M'||c.part==='J'?'<p class="note">📘 Ces formes sont aussi dans l\'onglet Conjugaison : tout est réuni dans le mémo <a class="fl" href="#regles" onclick="setTimeout(()=>document.getElementById(\'tv\').scrollIntoView(),300)">Transformer un verbe</a> (onglet Conjugaison).</p>':''}
   <div class="nav2">${prev?`<a class="btn alt" href="#fiche-${prev.n}">← ${prev.n}</a>`:'<span></span>'}${next?`<a class="btn alt" href="#fiche-${next.n}">${next.n} →</a>`:''}</div></article>`;
   addSay($('#gcard'));
   document.querySelectorAll('#glist .gi').forEach(b=>b.classList.toggle('on',+b.dataset.n===c.n));
@@ -1110,6 +1136,16 @@ tl.onclick=()=>tabsEl.scrollBy({left:-180,behavior:'smooth'});tr.onclick=()=>tab
 const tabShow=()=>{const a=tabsEl.querySelector('a.on');if(a)tabsEl.scrollTo({left:a.offsetLeft-tabsEl.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});setTimeout(tabArr,400)};
 addEventListener('hashchange',tabShow);setTimeout(tabShow,300);
 
+
+/* ---------- imprimer une liste du lexique ---------- */
+$('#lprint').onclick=()=>{
+  const r=lFilter();if(!r.length)return;
+  const t=$('#lt').value,su=$('#ls').hidden?'*':$('#ls').value,q=$('#lq').value.trim();
+  const title=(su!=='*'?su:t!=='*'?t:lCat!=='Tout'?(lCat==='Vocabulaire'?'Vocabulaire':lCat+'s'):'Lexique')+(q?` · « ${q} »`:'');
+  const groups=[];let cur=null;r.forEach(w=>{const k=gKey(w);if(!cur||cur.k!==k){cur={k,ws:[]};groups.push(cur)}cur.ws.push(w)});
+  const lp=$('#lx-print');
+  lp.innerHTML=`<h2>${esc(title)}</h2><p class="lxsub">${r.length} mot${r.length>1?'s':''} · Coréen pas à pas</p>`+groups.map(g=>`<div class="lxg">${groups.length>1?`<h3>${esc(g.k)}</h3>`:''}<div class="lxc">${g.ws.map(w=>`<div class="lxr"><b>${esc(w.ko)}</b><span>${esc(w.fr)}</span></div>`).join('')}</div></div>`).join('');
+  lp.hidden=false;printEl(lp)};
 /* ---------- tableaux : sur téléphone, une carte par ligne si le tableau dépasse ---------- */
 function fitTables(){
   document.querySelectorAll('main table').forEach(t=>{
@@ -1127,8 +1163,12 @@ new MutationObserver(ftRun).observe($('main'),{childList:true,subtree:true});add
 function printEl(el){if(!el)return;document.querySelectorAll('.print-me').forEach(x=>x.classList.remove('print-me'));
   el.classList.add('print-me');document.body.classList.add('printing');
   document.querySelectorAll('details').forEach(d=>{if(el.contains(d)){d.dataset.wasOpen=d.open?'1':'';d.open=true}});
-  setTimeout(()=>window.print(),50)}
-addEventListener('afterprint',()=>{document.body.classList.remove('printing');document.querySelectorAll('.print-me').forEach(x=>x.classList.remove('print-me'));
+  // tenir sur une page si ça dépasse un peu (jusqu'à 1,35 page) ; sinon, coupures propres entre blocs
+  el.style.zoom='';const W=700,H=1010,ow=el.style.width,omw=el.style.maxWidth;el.style.width=W+'px';el.style.maxWidth='none';
+  const h=el.scrollHeight;el.style.width=ow;el.style.maxWidth=omw;
+  if(h>H&&h<H*1.35)el.style.zoom=Math.max(.72,H/h*.96).toFixed(3);
+  setTimeout(()=>window.print(),60)}
+addEventListener('afterprint',()=>{document.body.classList.remove('printing');document.querySelectorAll('.print-me').forEach(x=>{x.classList.remove('print-me');x.style.zoom=''});const lp=$('#lx-print');if(lp){lp.hidden=true;lp.innerHTML=''}
   document.querySelectorAll('details[data-was-open]').forEach(d=>{d.open=!!d.dataset.wasOpen;delete d.dataset.wasOpen})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-print]');if(!b)return;e.preventDefault();
   printEl(b.closest('.rp-sec,.vy-sc,article.card,#v-voyage'+(b.dataset.print==='all'?'':'-none')))});
