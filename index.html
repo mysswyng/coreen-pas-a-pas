@@ -311,6 +311,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 }
 .rev{display:inline-block;font-size:11px;font-weight:700;color:var(--ok);background:var(--ok-s);border-radius:999px;padding:1px 8px;margin:2px 6px 0 0;white-space:nowrap}
 .gi .t .rev{display:inline-block;margin-top:2px}
+.rev.nouv{color:var(--red);background:var(--red-s)}.rev.maj2{color:var(--blue);background:var(--blue-s)}
 #lx-print h2{font-size:24px;margin:0 0 4px}#lx-print .lxsub{font-size:13px;color:var(--mut);margin:0 0 10px}
 .lxg{margin-top:10px}.lxg h3{font-size:14px;margin:0 0 4px;color:var(--blue);border-bottom:1.5px solid var(--line);padding-bottom:2px}
 .lxc{column-count:2;column-gap:22px}.lxr{display:flex;gap:10px;break-inside:avoid;padding:2px 0;border-bottom:1px dotted var(--line);font-size:14px}
@@ -407,7 +408,15 @@ main{zoom:var(--zoom,1)}
         <p class="hint">Touche la carte pour la retourner · <span class="fl" id="d-next">un autre mot</span> · <span class="fl" id="d-say">écouter</span></p>
       </div>
     </div>
-    <details class="maj" open><summary>🆕 Mises à jour du 29/11/2026</summary>
+    <details class="maj" open><summary>🆕 Mises à jour du 30/11/2026</summary>
+      <ul>
+        <li><b>2 nouvelles fiches</b> (partie G, temps) : <a href="#fiche-77">77 · -은/ㄴ 지 [durée] 되다</a> (ça fait… que) et <a href="#fiche-78">78 · [nombre + compteur](이)나</a> (autant que ça !).</li>
+        <li><b>Fiches complétées</b> : <a href="#fiche-15">15</a> · <a href="#fiche-19">19</a> (style écrit 한다체) · <a href="#fiche-43">43</a> · <a href="#fiche-45">45</a> · <a href="#fiche-55">55</a> · <a href="#fiche-59">59</a> · <a href="#fiche-68">68</a> · <a href="#fiche-75">75</a>.</li>
+        <li><b>Lexique</b> : nouveaux mots (Niveau 3, notes 6 à 8) et doublons fusionnés : un mot coréen = une ligne. 1 060 mots.</li>
+        <li>Les fiches « Mécanique des mots » passent aux numéros <a href="#fiche-101">101 à 104</a> pour ne plus gêner la numérotation du cours.</li>
+      </ul>
+    </details>
+    <details class="maj"><summary>Mises à jour du 29/11/2026</summary>
       <p class="note">Ce qui a été revu ou ajouté. Les fiches de grammaire revues portent le badge <span class="rev">✓ revue 29/11</span>.</p>
       <ul>
         <li><b>Grammaire revue</b> : fiches <a href="#fiche-1">1</a> · <a href="#fiche-3">3</a> · <a href="#fiche-5">5</a> · <a href="#fiche-6">6</a> · <a href="#fiche-7">7</a> · <a href="#fiche-8">8</a> · <a href="#fiche-9">9</a> · <a href="#fiche-11">11</a> · <a href="#fiche-12">12</a> · <a href="#fiche-14">14</a> · <a href="#fiche-15">15</a> · <a href="#fiche-16">16</a> · <a href="#fiche-20">20</a> · <a href="#fiche-36">36</a> ; partie J reliée au mémo.</li>
@@ -877,7 +886,8 @@ function rpInit(){
 abInit();
 /* ---------- grammaire ---------- */
 const REVU={1:'29/11/2026',3:'29/11/2026',5:'29/11/2026',6:'29/11/2026',7:'29/11/2026',8:'29/11/2026',9:'29/11/2026',11:'29/11/2026',12:'29/11/2026',14:'29/11/2026',15:'29/11/2026',16:'29/11/2026',20:'29/11/2026',36:'29/11/2026'};
-const revTag=n=>REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'';
+const NOUV={77:'30/11',78:'30/11'},MAJF={15:'30/11',19:'30/11',43:'30/11',45:'30/11',55:'30/11',59:'30/11',68:'30/11',75:'30/11'};
+const revTag=n=>(NOUV[n]?`<span class="rev nouv" title="Nouvelle fiche du ${NOUV[n]}">🆕 nouvelle ${NOUV[n]}</span>`:'')+(MAJF[n]?`<span class="rev maj2" title="Complétée le ${MAJF[n]}">↻ complétée ${MAJF[n]}</span>`:'')+(REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'');
 let curCard=null;
 function gList(){
   const q=norm($('#gq').value.trim()),min=+$('#gs').value;
@@ -891,7 +901,7 @@ function gList(){
 }
 function showCard(n,scroll){
   const c=D.cards.find(x=>x.n===n)||D.cards[0];curCard=c.n;
-  const prev=D.cards.find(x=>x.n===c.n-1),next=D.cards.find(x=>x.n===c.n+1);
+  const ci=D.cards.indexOf(c),prev=D.cards[ci-1],next=D.cards[ci+1];
   const part=D.parts.find(p=>p.letter===c.part);
   $('#gcard').innerHTML=`<article class="card"><div class="chead"><span class="num">Fiche ${c.n} · ${esc(part.name)}</span><h2>${esc(c.ko)}</h2><span class="fr">${esc(c.fr)}</span>
   <div style="margin-top:8px">${prtBtn}${revTag(c.n)}${c.nat.map(x=>`<span class="nat">${esc(x)}</span>`).join('')}${lvTags(c.lv)} <span class="st">${stars(c.st)}</span></div></div>
@@ -1077,15 +1087,32 @@ function qShow(){
 }
 
 /* ---------- recherche globale ---------- */
+/* mots-clés : ce que l'on cherche en français → la fiche qui répond */
+const KEYS={3:'sujet qui est-ce qui',4:'theme quant a contraste',5:'cod complement objet quoi',6:'a au destination lieu temps heure',7:'lieu action provenance venir de',8:'aussi egalement non plus meme',9:'de possession appartenance',10:'et avec',11:'de a depuis jusqu a jusqu\'a debut fin',12:'vers direction moyen en par avec cause transformation choix',13:'a quelqu\'un destinataire donner',14:'seulement juste ne que que ca',15:'comme que comparaison ressembler',16:'etre ce n\'est pas',17:'il y a avoir se trouver',18:'ce cet cette ici la la-bas comme ca',19:'familier poli formel tutoyer vouvoyer niveau langage style ecrit',20:'respect politesse honorifique',21:'imperatif ordre faites',22:'s\'il vous plait demande pouvez-vous',23:'promesse je vais je m\'en occupe',24:'proposition on ca te dit',25:'et si suggestion pourquoi pas',26:'question interrogatif qui quoi ou quand pourquoi comment combien',27:'n\'est-ce pas bien sur',28:'negation ne pas pas encore ne pas pouvoir',29:'ne faites pas interdiction ne pas',30:'jamais rien pas vraiment pas du tout',31:'vouloir envie desirer',32:'pouvoir possible capacite',33:'savoir faire',34:'devoir il faut obligation',35:'permission interdit on peut il ne faut pas',36:'connecteur connecteurs et mais donc ou ou bien alors pourtant quand meme parce que cependant',37:'et et puis',38:'mais',39:'mais or au fait contexte',40:'donc parce que cause',41:'du coup',42:'parce que a cause de car',43:'puisque alors',44:'si condition quand',45:'ou ou bien choix choisir alternative soit',46:'en meme temps pendant que tout en',47:'et ensuite',48:'quand lorsque moment',49:'avant avant de',50:'apres apres avoir',51:'pendant pendant que',52:'nombres nombre compter chiffres',53:'frequence souvent fois',54:'pour aller pour venir pour but',55:'afin de pour but',56:'intention compter faire avoir l\'intention',57:'penser faire peut-etre hesiter',58:'decider decision',59:'deja experience jamais',60:'fini completement regret soulagement',61:'a l\'avance laisser',62:'etat etre assis',63:'failli presque',64:'apporter rapporter',65:'adjectif devant nom',66:'que qui relative passe futur',67:'plus que comparaison',68:'le fait de nominalisation aimer faire',69:'facile difficile commencer',70:'avoir l\'air sembler',71:'devenir changement',72:'finir par en venir a',73:'exclamation constat oh',74:'mourir de tres trop',75:'expressions tournures',76:'au lieu de a la place en echange en revanche',77:'depuis ca fait duree combien de temps',78:'autant que ca beaucoup surprise'};
+const rxEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const koForms=k=>{const b=String(k).replace(/[RVAN]-|N(?=[(가-힣])/g,'');return b+' '+b.replace(/\((.*?)\)/g,'$1')+' '+b.replace(/\(.*?\)/g,'')};
 function search(){
   const raw=$('#q').value.trim(),q=norm(raw);
   if(!q){$('#sr-title').textContent='Tape un mot dans la barre de recherche';$('#sr').innerHTML='';return}
-  const cs=D.cards.filter(c=>norm(c.ko+' '+c.fr).includes(q)).concat(D.cards.filter(c=>!norm(c.ko+' '+c.fr).includes(q)&&norm(c.text).includes(q)));
-  const ws=D.words.filter(w=>norm(w.fr).includes(q)||w.ko.includes(raw)).sort((a,b)=>(norm(a.fr).startsWith(q)||a.ko.startsWith(raw)?0:1)-(norm(b.fr).startsWith(q)||b.ko.startsWith(raw)?0:1));
-  $('#sr-title').textContent=`« ${raw} » : ${cs.length+ws.length} résultat${cs.length+ws.length>1?'s':''}`;
-  $('#sr').innerHTML=(ws.length?`<h3>Lexique (${ws.length})</h3><div class="wl">${ws.slice(0,60).map(wRow).join('')}</div>`:'')+
-    (cs.length?`<h3>Fiches de grammaire (${cs.length})</h3>${cs.slice(0,30).map(c=>`<a class="gi" href="#fiche-${c.n}" style="text-decoration:none;color:inherit"><span class="n">${c.n}</span><span class="t"><b>${esc(c.ko)}</b><span>${esc(c.fr)}</span></span><span class="st">${stars(c.st)}</span></a>`).join('')}`:'')||
-    '<p class="empty">Rien trouvé. Essaie un mot plus court, sans accent, ou en coréen.</p>';
+  const hasKo=/[가-힣]/.test(raw);
+  const wrx=new RegExp('(^|[^a-z0-9À-ɏㄱ-힣])'+rxEsc(q)+'($|[^a-z0-9À-ɏ])');
+  const whole=t=>wrx.test(norm(t));
+  const score=c=>{let sc=0;
+    if(hasKo){if(koForms(c.ko).includes(raw))sc+=100;else if(c.text.includes(raw))sc+=10;return sc}
+    if(whole(c.fr))sc+=100;
+    if(norm(c.fr).split(/[,·(]/).some(x=>x.trim()===q))sc+=60;
+    if(KEYS[c.n]&&whole(KEYS[c.n]))sc+=80;
+    const tn=norm(c.text);if(whole(c.text))sc+=Math.min(5,(tn.split(q).length-1))*4;else if(q.length>=4&&tn.includes(q))sc+=2;
+    return sc};
+  const cs=D.cards.map(c=>[score(c),c]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
+  const wsc=w=>hasKo?(w.ko.includes(raw)?(w.ko.startsWith(raw)?3:2):0):(whole(w.fr)?(norm(w.fr).startsWith(q)?3:2):(q.length>=4&&norm(w.fr).includes(q)?1:0));
+  const ws=D.words.map(w=>[wsc(w),w]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+  const n=cs.length+ws.length;
+  $('#sr-title').textContent=`« ${raw} » : ${n} résultat${n>1?'s':''}`;
+  const gHtml=cs.length?`<h3>Fiches de grammaire (${cs.length})</h3>${cs.slice(0,30).map(([sc,c])=>`<a class="gi" href="#fiche-${c.n}" style="text-decoration:none;color:inherit"><span class="n">${c.n}</span><span class="t"><b>${esc(c.ko)}</b><span>${esc(c.fr)}</span></span><span class="st">${stars(c.st)}</span></a>`).join('')}`:'';
+  const wHtml=ws.length?`<h3>Lexique (${ws.length})</h3><div class="wl">${ws.slice(0,60).map(wRow).join('')}</div>`:'';
+  const gFirst=cs.length&&cs[0][0]>=80;
+  $('#sr').innerHTML=(gFirst?gHtml+wHtml:wHtml+gHtml)||'<p class="empty">Rien trouvé. Essaie un autre mot, sans accent, ou en coréen.</p>';
 }
 let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>{if(location.hash!=='#recherche')location.hash='recherche';else search()},180)});
 
