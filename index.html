@@ -316,7 +316,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 .lxg{margin-top:10px}.lxg h3{font-size:14px;margin:0 0 4px;color:var(--blue);border-bottom:1.5px solid var(--line);padding-bottom:2px}
 .lxc{column-count:2;column-gap:22px}.lxr{display:flex;gap:10px;break-inside:avoid;padding:2px 0;border-bottom:1px dotted var(--line);font-size:14px}
 .lxr b{font-family:var(--kfont,var(--body));font-size:16px;min-width:7em;word-break:keep-all}
-.maj{margin-top:24px;background:var(--paper);border-radius:14px;padding:12px 16px;border-left:5px solid var(--ok)}.maj summary{cursor:pointer;font-weight:700;font-size:17px}.maj ul{margin:8px 0 0;padding-left:20px}.maj li{margin:4px 0}
+.maj{margin-top:24px;background:var(--paper);border-radius:14px;padding:12px 16px;border-left:5px solid var(--ok)}.maj summary{cursor:pointer;font-weight:700;font-size:17px}.maj ul{margin:8px 0 0;padding-left:20px}.maj li{margin:4px 0}.maj.src{border-left-color:var(--red)}.maj.src p{margin:8px 0}#sources{scroll-margin-top:90px}
 td,th,.rc .k,.vp .k,.ex .ko,.card p,.note,.warn,.trap,.lead,li{word-break:keep-all;overflow-wrap:break-word}
 .tl th,.tl td{text-align:center}.tl td{font-weight:700;font-size:17px}.tl td small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
 @media(max-width:600px){.conv{grid-template-columns:minmax(0,1fr)}.rw{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -438,6 +438,18 @@ main{zoom:var(--zoom,1)}
       <a class="tile" href="#reviser"><b>Cartes mémoire</b><span>Retourne, dis « je sais » ou « à revoir ». Ta progression est gardée.</span></a>
       <a class="tile" href="#quiz"><b>Quiz de 10 questions</b><span>Choisis un thème et un sens de traduction.</span></a>
     </div>
+    <details class="maj src" id="sources"><summary>📚 D'où viennent ces fiches ?</summary>
+      <p>Ce sont les <b>fiches personnelles d'une apprenante</b> (niveaux débutant 1 et 2), écrites au fil de ses cours et de ses révisions. Ce n'est pas un cours : c'est un <b>outil de révision</b>, qui complète l'enseignement d'un professeur.</p>
+      <p><b>Merci à celles et ceux qui m'ont appris le coréen</b> :</p>
+      <ul>
+        <li><b>DD Coréen</b></li>
+        <li><b>Ma professeure sur Preply</b></li>
+        <li><b>L'Institut du Roi Sejong</b></li>
+      </ul>
+      <p class="note">Chaque professeur explique à sa manière : comme en danse, le pas est le même, mais chacun a sa technique. Ces fiches sont ma façon de le comprendre, avec mes mots. Les éventuelles erreurs sont les miennes, pas celles de mes professeurs.</p>
+      <p class="note"><b>Comment l'appli a été faite</b> : un travail à deux, piloté par une humaine. L'idée est la mienne, et j'ai apporté mes fiches, mes notes et mes supports. Une IA (Claude) a codé l'application et m'a aidée à mettre les fiches en forme. J'ai ensuite tout relu, corrigé et retravaillé : je challenge l'IA et je valide chaque changement. Une IA ne fait pas tout : le regard humain reste indispensable pour vérifier que tout est juste.</p>
+      <p class="note"><b>Vérifications</b> : orthographe, syntaxe et sens contrôlés avec des dictionnaires et des ressources publiques (dont le dictionnaire Naver). Une erreur ? Merci de la signaler.</p>
+    </details>
   </section>
 
 
@@ -653,7 +665,7 @@ main{zoom:var(--zoom,1)}
   </section>
 </main>
 <div id="loupe" aria-hidden="true"></div>
-<footer>Fiches réalisées au fil de cours de coréen pour francophones (niveaux 1 et 2). Outil gratuit d'aide à l'apprentissage.</footer>
+<footer>Fiches personnelles réalisées au fil de cours de coréen pour francophones (niveaux 1 et 2). Outil gratuit d'aide à l'apprentissage. <a href="#accueil" onclick="setTimeout(()=>{const d=document.getElementById('sources');d.open=true;d.scrollIntoView()},300)">D'où viennent ces fiches ?</a></footer>
 
 <script>
 {

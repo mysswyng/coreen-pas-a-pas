@@ -20,6 +20,14 @@ L'onglet Voyage propose des phrases simples pour se débrouiller en Corée, et q
 
 Une appli faite par une apprenante, pour les apprenants. Elle ne remplace pas un professeur : elle sert de mémoire, toujours à portée de main. Les contenus sont vérifiés, et l'appli s'enrichit au fil des cours.
 
+## Comment l'appli a été faite
+
+Un travail à deux, piloté par une humaine. L'idée est la mienne, et j'ai apporté mes fiches, mes notes et mes supports. Une IA (Claude) a codé l'application et m'a aidée à mettre les fiches en forme. J'ai ensuite tout relu, corrigé et retravaillé : je challenge l'IA et je valide chaque changement. Une IA ne fait pas tout : le regard humain reste indispensable pour vérifier que tout est juste.
+
+Orthographe, syntaxe et sens sont contrôlés avec des dictionnaires et des ressources publiques (dont le dictionnaire Naver). Une erreur ? Merci de la signaler.
+
+Merci à celles et ceux qui m'ont appris le coréen : DD Coréen, ma professeure sur Preply et l'Institut du Roi Sejong. Chaque professeur explique à sa manière ; ces fiches sont ma façon de comprendre, avec mes mots. Les éventuelles erreurs sont les miennes.
+
 ## Ce qu'on y trouve
 
 | Onglet | Contenu |
