@@ -35,7 +35,7 @@ Merci à celles et ceux qui m'ont appris le coréen : DD Coréen, ma professeure
 | Alphabet | voyelles, consonnes, ordre des traits, syllabes, batchim, espaces dans la phrase, intonation |
 | Grammaire | 78 fiches du cours + 4 fiches « mécanique des mots », exemples à écouter, fiches à imprimer |
 | Conjugaison | temps, irréguliers, mémo « Transformer un verbe » |
-| Lexique | environ 1 060 mots classés par thème, voix de synthèse et lien vers le dictionnaire Naver |
+| Lexique | environ 1 200 mots classés par thème, voix de synthèse et lien vers le dictionnaire Naver |
 | Repères | nombres, heure, dates, questions, classificateurs, météo, positions |
 | Cartes mémoire | répétition espacée, prononciation au micro |
 | Quiz | 10 questions par thème |

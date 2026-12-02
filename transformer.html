@@ -126,7 +126,21 @@ body{margin:0}.wrap{padding-block:12px 40px}
 .fiche{color:var(--or);font-weight:700}
 
 /* téléphone : chaque ligne de tableau devient une carte, rien ne dépasse */
+.egq{display:block;margin-top:6px;padding:6px 10px;border-radius:6px;background:var(--surface);border:1px dashed var(--line);font-size:.9rem}
+.egq::before{content:"Exemple : ";font-weight:700;color:var(--or)}
+.tcards{display:none}
 @media (max-width:600px){
+ body{padding-left:8px;padding-right:8px}
+ .wrap{gap:14px}
+ section{padding:14px 12px 12px}
+ .tbl.has-tc{display:none}
+ .tcards{display:flex;flex-direction:column;gap:10px}
+ .tcard{border:1px solid var(--line);border-left:4px solid var(--or);border-radius:8px;padding:8px 12px;background:var(--surface)}
+ .tcard>h4{margin:0 0 4px;font-size:1.05rem;color:var(--or)}
+ .tcard .r{padding:4px 0;border-top:1px dashed var(--line)}
+ .tcard .r:first-of-type{border-top:0}
+ .tcard .l{display:block;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+ .ex div{grid-template-columns:1fr}
  .tbl{overflow:visible;border:0}
  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
  table.stack tr:first-child{display:none}
@@ -376,6 +390,8 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <tr><td>크다 (être grand)</td><td class="k"><span class="cp">큰</span> 자동차</td><td>une grande voiture</td></tr>
     <tr><td>비싸다 (être cher)</td><td class="k"><span class="cp">비싼</span> 가방</td><td>un sac cher</td></tr>
   </table></div>
+  <h3>En phrase</h3>
+  <div class="ex"><div><span class="ko"><b>작은</b> 집에 살아요.</span><span>J'habite dans une petite maison. <span class="tag">ajout</span></span></div><div><span class="ko"><b>예쁜</b> 꽃을 샀어요.</span><span>J'ai acheté une jolie fleur. <span class="tag">ajout</span></span></div><div><span class="ko"><b>비싼</b> 가방은 안 사요.</span><span>Je n'achète pas de sac cher. <span class="tag">ajout</span></span></div></div>
   <div class="warn"><b>⚠ Ce qui prête à confusion</b> — <span class="cp">-은 / -ㄴ</span> n'a pas le même sens selon le mot :<br>
     • avec un <b>verbe d'action</b> : l'action est <b>finie</b> → <span class="cp">본</span> 영화 = le film que j'ai vu ;<br>
     • avec un <b>adjectif</b> : c'est <b>comme ça maintenant</b> → <span class="cp">예쁜</span> 꽃 = une fleur qui est jolie.<br>
@@ -470,6 +486,8 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <tr><td>청소 (le ménage)</td><td class="k">청소하다</td><td>faire le ménage</td></tr>
     <tr><td>전화 (le coup de fil)</td><td class="k">전화하다</td><td>téléphoner</td></tr>
   </table></div>
+  <h3>En phrase</h3>
+  <div class="ex"><div><span class="ko">매일 한국어를 <b>공부해요</b>.</span><span>J'étudie le coréen tous les jours. <span class="tag">ajout</span></span></div><div><span class="ko">어제 저녁에 <b>요리했어요</b>.</span><span>Hier soir, j'ai cuisiné. <span class="tag">ajout</span></span></div><div><span class="ko">내일 엄마한테 <b>전화할게요</b>.</span><span>Demain, j'appellerai ma mère. <span class="tag">ajout</span></span></div></div>
   <div class="warn"><b>⚠ La preuve que c'est un nom</b> — 안 et 못 se glissent entre le nom et 하다 (fiche 28) :<br>
     공부 <b>안</b> 해요 = je n'étudie pas · 요리 <b>안</b> 했어요 = je n'ai pas cuisiné (<span class="no">안 공부해요 ✗</span>).</div>
   <p class="note">Attention : 좋아하다 et 싫어하다 ne sont pas « nom + 하다 » (좋아 n'est pas un nom) : ce sont des adjectifs + 아/어하다 (§6). Donc on dit <b>안 좋아해요</b>. <span class="tag">ajout</span></p>
@@ -483,15 +501,17 @@ body{margin:0}.wrap{padding-block:12px 40px}
     <tr><td class="k">인데</td><td>친구<b>인데</b>…</td><td>c'est mon ami, et…</td><td class="fi">16 · 39</td></tr>
     <tr><td class="k">이라서</td><td>주말<b>이라서</b>…</td><td>c'est le week-end, donc…</td><td class="fi">16</td></tr>
   </table></div>
+  <h3>En phrase</h3>
+  <div class="ex"><div><span class="ko">저는 <b>학생이에요</b>.</span><span>Je suis étudiante. <span class="tag">ajout</span></span></div><div><span class="ko"><b>학생인</b> 친구가 있어요.</span><span>J'ai un ami qui est étudiant. <span class="tag">ajout</span></span></div><div><span class="ko">제 <b>친구인데</b> 아주 친절해요.</span><span>C'est mon ami, et il est très gentil. <span class="tag">ajout</span></span></div><div><span class="ko"><b>주말이라서</b> 사람이 많아요.</span><span>C'est le week-end, donc il y a beaucoup de monde. <span class="tag">ajout</span></span></div></div>
 </section>
 
 <div class="part"><span class="pl">+</span><span>Pour choisir et s'entraîner</span></div>
 <section class="key" id="methode">
   <h2><span class="n">8</span><span class="fr">Comment choisir : 3 questions</span> <span class="tag">ajout</span></h2>
   <div class="flow">
-    <div class="q"><span class="qn">①</span><div><b>Que doit faire mon verbe ?</b><br>Devenir un nom (« le fait de… », « j'aime <b>manger</b> ») → <b>partie A</b> : -는 것, ou -기 avec 어렵다 / 쉽다 / 힘들다.<br>Décrire un nom (« le film <b>que</b>… », « la personne <b>qui</b>… ») → <b>partie B</b> : la forme adjectivale.<br>Dire qu'une chose <b>devient</b> comme ça (« il fait <b>plus</b> froid ») → <b>partie C</b> : -아/어지다.</div></div>
-    <div class="q"><span class="qn">②</span><div><b>Si je décris un nom : c'est un verbe d'action ou un adjectif ?</b><br>Adjectif → toujours <span class="cp">-은/ㄴ</span>. Verbe d'action → question ③. (있다 / 없다 → toujours <span class="cn">-는</span>.)</div></div>
-    <div class="q"><span class="qn">③</span><div><b>Verbe d'action : quel temps en français ?</b><br>« que j'<b>ai</b> mangé » → <span class="cp">-은/ㄴ</span> · « que je <b>mange</b> » → <span class="cn">-는</span> · « que je <b>vais</b> manger » → <span class="cf">-을/ㄹ</span>.</div></div>
+    <div class="q"><span class="qn">①</span><div><b>Que doit faire mon verbe ?</b><br>Devenir un nom (« le fait de… », « j'aime <b>manger</b> ») → <b>partie A</b> : -는 것, ou -기 avec 어렵다 / 쉽다 / 힘들다.<br>Décrire un nom (« le film <b>que</b>… », « la personne <b>qui</b>… ») → <b>partie B</b> : la forme adjectivale.<br>Dire qu'une chose <b>devient</b> comme ça (« il fait <b>plus</b> froid ») → <b>partie C</b> : -아/어지다.<span class="egq">한국 음식을 먹<b>는 걸</b> 좋아해요 (j'aime manger coréen) · 어제 <b>본</b> 영화 (le film que j'ai vu hier) · 날씨가 추<b>워졌어요</b> (il fait plus froid)</span></div></div>
+    <div class="q"><span class="qn">②</span><div><b>Si je décris un nom : c'est un verbe d'action ou un adjectif ?</b><br>Adjectif → toujours <span class="cp">-은/ㄴ</span>. Verbe d'action → question ③. (있다 / 없다 → toujours <span class="cn">-는</span>.)<span class="egq">예쁘다 = adjectif → <b>예쁜</b> 꽃 (une jolie fleur) · 맛있다 → <b>맛있는</b> 빵 (du pain délicieux) · 읽다 = action → question ③</span></div></div>
+    <div class="q"><span class="qn">③</span><div><b>Verbe d'action : quel temps en français ?</b><br>« que j'<b>ai</b> mangé » → <span class="cp">-은/ㄴ</span> · « que je <b>mange</b> » → <span class="cn">-는</span> · « que je <b>vais</b> manger » → <span class="cf">-을/ㄹ</span>.<span class="egq">어제 <b>먹은</b> 빵 (le pain que j'ai mangé hier) · 지금 <b>먹는</b> 빵 (le pain que je mange) · 내일 <b>먹을</b> 빵 (le pain que je vais manger)</span></div></div>
   </div>
 </section>
 
@@ -580,6 +600,11 @@ body{margin:0}.wrap{padding-block:12px 40px}
 
  // tableaux : étiquettes de colonne pour l'affichage téléphone
  document.querySelectorAll('table').forEach(t=>{const h=t.rows[0];if(!h||!h.querySelector('th'))return;const labs=[...h.cells].map(c=>c.textContent.trim());
+   if(!labs[0]&&labs.length>2){const cards=document.createElement('div');cards.className='tcards';
+     for(let j=1;j<labs.length;j++){const c=document.createElement('div');c.className='tcard';c.innerHTML='<h4>'+h.cells[j].innerHTML+'</h4>';
+       [...t.rows].slice(1).forEach(r=>{let i=0,lab='',val=null;[...r.cells].forEach(td=>{const span=td.colSpan||1;if(i===0)lab=td.innerHTML;else if(j>=i&&j<i+span)val=td.innerHTML;i+=span});
+         if(val!==null&&val.trim())c.insertAdjacentHTML('beforeend','<div class="r"><span class="l">'+lab+'</span>'+val+'</div>')});cards.appendChild(c)}
+     const box=t.closest('.tbl')||t;box.classList.add('has-tc');box.after(cards);return}
    t.classList.add('stack');[...t.rows].slice(1).forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.setAttribute('data-l',labs[i]||'');i+=c.colSpan||1})})});
  walk(document.body);
  document.querySelectorAll('td.fi').forEach(td=>{if(/^\d{1,2}$/.test(td.textContent.trim())){const d=td.textContent.trim();td.innerHTML=`<a class="fiche" href="./#fiche-${d}" target="_top">${d}</a>`}});

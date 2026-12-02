@@ -195,6 +195,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 
 /* repères */
 .rp-nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.gnav{margin:14px 0 4px}@media(max-width:600px){#tv.card{padding:12px 0;border:0;background:none}#tv .chead{padding-inline:6px}}#glist{scroll-margin-top:120px}
 .rp-sec{margin-top:38px;scroll-margin-top:140px}
 .rp-sec>h2{margin-bottom:6px}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:14px}
@@ -408,7 +409,15 @@ main{zoom:var(--zoom,1)}
         <p class="hint">Touche la carte pour la retourner · <span class="fl" id="d-next">un autre mot</span> · <span class="fl" id="d-say">écouter</span></p>
       </div>
     </div>
-    <details class="maj" open><summary>🆕 Mises à jour du 30/11/2026</summary>
+    <details class="maj" open><summary>🆕 Mises à jour du 02/12/2026</summary>
+      <ul>
+        <li><b>Grammaire</b> : une barre de thèmes en haut de l'onglet (A à N, Mises à jour, Particule ou terminaison ?) pour aller directement au bon groupe de fiches.</li>
+        <li><b>Nouvelle partie N</b> « Petits mots faciles à confondre » : <a href="#fiche-111">111 · 또 · 다시</a> (encore ou de nouveau ?).</li>
+        <li><b>Lexique</b> : environ 150 mots ajoutés (sentiments, corps, couleurs, cuisine, objets d'école, calendrier…) : 1 205 mots.</li>
+        <li><b>Conjugaison › Transformer un verbe</b> : plus lisible sur téléphone (une carte par forme) et des exemples en phrase ajoutés (forme adjectivale, 하다 / 이다, « Comment choisir »).</li>
+      </ul>
+    </details>
+    <details class="maj"><summary>🆕 Mises à jour du 30/11/2026</summary>
       <ul>
         <li><b>2 nouvelles fiches</b> (partie G, temps) : <a href="#fiche-77">77 · -은/ㄴ 지 [durée] 되다</a> (ça fait… que) et <a href="#fiche-78">78 · [nombre + compteur](이)나</a> (autant que ça !).</li>
         <li><b>Fiches complétées</b> : <a href="#fiche-15">15</a> · <a href="#fiche-19">19</a> (style écrit 한다체) · <a href="#fiche-43">43</a> · <a href="#fiche-45">45</a> · <a href="#fiche-55">55</a> · <a href="#fiche-59">59</a> · <a href="#fiche-68">68</a> · <a href="#fiche-75">75</a>.</li>
@@ -521,6 +530,7 @@ main{zoom:var(--zoom,1)}
   <section class="view" id="v-grammaire">
     <h1>Grammaire</h1>
     <p class="lead">Les fiches sont numérotées du plus indispensable (★★★) au plus rare. Chaque fiche : la règle, des exemples, les particularités et les pièges fréquents. <b style="color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px">En rouge souligné</b> dans les exemples : la syntaxe de la fiche. La partie M explique la mécanique : reconnaître une particule, transformer un verbe ou un adjectif (en nom, devant un nom).</p>
+    <div class="rp-nav gnav" id="gnav" aria-label="Thèmes de grammaire"></div>
     <div class="filters"><input id="gq" type="search" placeholder="Filtrer les fiches (ex. parce que, 는데)" aria-label="Filtrer les fiches">
       <select id="gs" aria-label="Importance"><option value="0">Toutes les fiches</option><option value="3">★★★ indispensables</option><option value="2">★★ et plus</option></select></div>
     <div class="split"><div class="side" id="glist"></div><div id="gcard"></div></div>
@@ -898,14 +908,22 @@ function rpInit(){
 abInit();
 /* ---------- grammaire ---------- */
 const REVU={1:'29/11/2026',3:'29/11/2026',5:'29/11/2026',6:'29/11/2026',7:'29/11/2026',8:'29/11/2026',9:'29/11/2026',11:'29/11/2026',12:'29/11/2026',14:'29/11/2026',15:'29/11/2026',16:'29/11/2026',20:'29/11/2026',36:'29/11/2026'};
-const NOUV={77:'30/11',78:'30/11'},MAJF={15:'30/11',19:'30/11',43:'30/11',45:'30/11',55:'30/11',59:'30/11',68:'30/11',75:'30/11'};
+const NOUV={77:'30/11',78:'30/11',111:'02/12'},MAJF={15:'30/11',19:'30/11',43:'30/11',45:'30/11',55:'30/11',59:'30/11',68:'30/11',75:'30/11'};
 const revTag=n=>(NOUV[n]?`<span class="rev nouv" title="Nouvelle fiche du ${NOUV[n]}">🆕 nouvelle ${NOUV[n]}</span>`:'')+(MAJF[n]?`<span class="rev maj2" title="Complétée le ${MAJF[n]}">↻ complétée ${MAJF[n]}</span>`:'')+(REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'');
-let curCard=null;
+let curCard=null,gPart='all';
+const isMaj=n=>!!(NOUV[n]||MAJF[n]||REVU[n]);
+function gNav(){
+  const ch=(k,l,t)=>`<button class="chip${gPart===k?' on':''}" type="button" data-p="${k}"${t?` title="${esc(t)}"`:''}>${l}</button>`;
+  $('#gnav').innerHTML=ch('all','Toutes les fiches')+ch('maj','🆕 Mises à jour','Fiches nouvelles, complétées ou revues')
+    +`<button class="chip" type="button" data-f="101">Particule ou terminaison ?</button>`
+    +D.parts.filter(p=>p.letter!=='+').map(p=>ch(p.letter,`${esc(p.letter)} · ${esc(p.name)}`,p.sub)).join('')
+    +`<a class="chip" href="#regles" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">+ Conjugaison</a>`;
+}
 function gList(){
   const q=norm($('#gq').value.trim()),min=+$('#gs').value;
   let html='';
-  D.parts.filter(p=>p.letter!=='+').forEach(p=>{
-    const cs=D.cards.filter(c=>c.part===p.letter&&c.st>=min&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
+  D.parts.filter(p=>p.letter!=='+'&&(gPart==='all'||gPart==='maj'||gPart===p.letter)).forEach(p=>{
+    const cs=D.cards.filter(c=>c.part===p.letter&&c.st>=min&&(gPart!=='maj'||isMaj(c.n))&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
     if(!cs.length)return;
     html+=`<p class="ph">${esc(p.letter)} · ${esc(p.name)}</p>`+cs.map(c=>`<button class="gi${c.n===curCard?' on':''}" data-n="${c.n}"><span class="n">${c.n}</span><span class="t"><b>${esc(c.ko)}</b><span>${esc(c.fr)}</span>${revTag(c.n)}</span><span class="st">${stars(c.st)}</span></button>`).join('');
   });
@@ -1100,7 +1118,7 @@ function qShow(){
 
 /* ---------- recherche globale ---------- */
 /* mots-clés : ce que l'on cherche en français → la fiche qui répond */
-const KEYS={3:'sujet qui est-ce qui',4:'theme quant a contraste',5:'cod complement objet quoi',6:'a au destination lieu temps heure',7:'lieu action provenance venir de',8:'aussi egalement non plus meme',9:'de possession appartenance',10:'et avec',11:'de a depuis jusqu a jusqu\'a debut fin',12:'vers direction moyen en par avec cause transformation choix',13:'a quelqu\'un destinataire donner',14:'seulement juste ne que que ca',15:'comme que comparaison ressembler',16:'etre ce n\'est pas',17:'il y a avoir se trouver',18:'ce cet cette ici la la-bas comme ca',19:'familier poli formel tutoyer vouvoyer niveau langage style ecrit',20:'respect politesse honorifique',21:'imperatif ordre faites',22:'s\'il vous plait demande pouvez-vous',23:'promesse je vais je m\'en occupe',24:'proposition on ca te dit',25:'et si suggestion pourquoi pas',26:'question interrogatif qui quoi ou quand pourquoi comment combien',27:'n\'est-ce pas bien sur',28:'negation ne pas pas encore ne pas pouvoir',29:'ne faites pas interdiction ne pas',30:'jamais rien pas vraiment pas du tout',31:'vouloir envie desirer',32:'pouvoir possible capacite',33:'savoir faire',34:'devoir il faut obligation',35:'permission interdit on peut il ne faut pas',36:'connecteur connecteurs et mais donc ou ou bien alors pourtant quand meme parce que cependant',37:'et et puis',38:'mais',39:'mais or au fait contexte',40:'donc parce que cause',41:'du coup',42:'parce que a cause de car',43:'puisque alors',44:'si condition quand',45:'ou ou bien choix choisir alternative soit',46:'en meme temps pendant que tout en',47:'et ensuite',48:'quand lorsque moment',49:'avant avant de',50:'apres apres avoir',51:'pendant pendant que',52:'nombres nombre compter chiffres',53:'frequence souvent fois',54:'pour aller pour venir pour but',55:'afin de pour but',56:'intention compter faire avoir l\'intention',57:'penser faire peut-etre hesiter',58:'decider decision',59:'deja experience jamais',60:'fini completement regret soulagement',61:'a l\'avance laisser',62:'etat etre assis',63:'failli presque',64:'apporter rapporter',65:'adjectif devant nom',66:'que qui relative passe futur',67:'plus que comparaison',68:'le fait de nominalisation aimer faire',69:'facile difficile commencer',70:'avoir l\'air sembler',71:'devenir changement',72:'finir par en venir a',73:'exclamation constat oh',74:'mourir de tres trop',75:'expressions tournures',76:'au lieu de a la place en echange en revanche',77:'depuis ca fait duree combien de temps',78:'autant que ca beaucoup surprise'};
+const KEYS={3:'sujet qui est-ce qui',4:'theme quant a contraste',5:'cod complement objet quoi',6:'a au destination lieu temps heure',7:'lieu action provenance venir de',8:'aussi egalement non plus meme',9:'de possession appartenance',10:'et avec',11:'de a depuis jusqu a jusqu\'a debut fin',12:'vers direction moyen en par avec cause transformation choix',13:'a quelqu\'un destinataire donner',14:'seulement juste ne que que ca',15:'comme que comparaison ressembler',16:'etre ce n\'est pas',17:'il y a avoir se trouver',18:'ce cet cette ici la la-bas comme ca',19:'familier poli formel tutoyer vouvoyer niveau langage style ecrit',20:'respect politesse honorifique',21:'imperatif ordre faites',22:'s\'il vous plait demande pouvez-vous',23:'promesse je vais je m\'en occupe',24:'proposition on ca te dit',25:'et si suggestion pourquoi pas',26:'question interrogatif qui quoi ou quand pourquoi comment combien',27:'n\'est-ce pas bien sur',28:'negation ne pas pas encore ne pas pouvoir',29:'ne faites pas interdiction ne pas',30:'jamais rien pas vraiment pas du tout',31:'vouloir envie desirer',32:'pouvoir possible capacite',33:'savoir faire',34:'devoir il faut obligation',35:'permission interdit on peut il ne faut pas',36:'connecteur connecteurs et mais donc ou ou bien alors pourtant quand meme parce que cependant',37:'et et puis',38:'mais',39:'mais or au fait contexte',40:'donc parce que cause',41:'du coup',42:'parce que a cause de car',43:'puisque alors',44:'si condition quand',45:'ou ou bien choix choisir alternative soit',46:'en meme temps pendant que tout en',47:'et ensuite',48:'quand lorsque moment',49:'avant avant de',50:'apres apres avoir',51:'pendant pendant que',52:'nombres nombre compter chiffres',53:'frequence souvent fois',54:'pour aller pour venir pour but',55:'afin de pour but',56:'intention compter faire avoir l\'intention',57:'penser faire peut-etre hesiter',58:'decider decision',59:'deja experience jamais',60:'fini completement regret soulagement',61:'a l\'avance laisser',62:'etat etre assis',63:'failli presque',64:'apporter rapporter',65:'adjectif devant nom',66:'que qui relative passe futur',67:'plus que comparaison',68:'le fait de nominalisation aimer faire',69:'facile difficile commencer',70:'avoir l\'air sembler',71:'devenir changement',72:'finir par en venir a',73:'exclamation constat oh',74:'mourir de tres trop',75:'expressions tournures',76:'au lieu de a la place en echange en revanche',77:'depuis ca fait duree combien de temps',78:'autant que ca beaucoup surprise',111:'encore de nouveau a nouveau refaire recommencer corriger reprendre une fois de plus re repeter'};
 const rxEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const koForms=k=>{const b=String(k).replace(/[RVAN]-|N(?=[(가-힣])/g,'');return b+' '+b.replace(/\((.*?)\)/g,'$1')+' '+b.replace(/\(.*?\)/g,'')};
 function search(){
@@ -1136,6 +1154,14 @@ let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>
   dayCard();$('#daycard').onclick=()=>$('#daycard').classList.toggle('back');$('#d-next').onclick=()=>dayCard(true);
   gList();$('#gq').oninput=gList;$('#gs').onchange=gList;
   $('#glist').addEventListener('click',e=>{const b=e.target.closest('.gi');if(b)location.hash='fiche-'+b.dataset.n});
+  gNav();
+  $('#gnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.f){gPart='all';gNav();gList();location.hash='fiche-'+b.dataset.f;return}
+    gPart=b.dataset.p;gNav();gList();
+    const first=D.cards.find(c=>(gPart==='all'||gPart==='maj'?(gPart!=='maj'||isMaj(c.n)):c.part===gPart));
+    if(innerWidth>=900){if(first&&gPart!=='all')location.hash='fiche-'+first.n}
+    else $('#glist').scrollIntoView({behavior:'smooth',block:'start'});
+    $('#glist').scrollTop=0});
   const ths=[...new Set(D.words.map(w=>w.th))].filter(t=>!['Verbe','Adjectif'].includes(t));
   $('#lt').innerHTML='<option value="*">Tous les thèmes</option>'+ths.map(t=>`<option>${esc(t)}</option>`).join('');
   $('#lcat').innerHTML=['Tout','Verbe','Adjectif','Adverbe','Vocabulaire'].map(x=>`<button class="chip${x==='Tout'?' on':''}" data-c="${x}">${x==='Tout'?'Tout':x==='Vocabulaire'?x:x+'s'}</button>`).join('');
