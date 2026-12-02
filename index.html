@@ -88,7 +88,7 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
 .side{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;background:var(--paper);border-radius:14px;padding:10px}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
 .filters input,.filters select{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
-.filters input{flex:1 1 220px}
+.filters input{flex:1 1 220px}#gnav{flex:1 1 260px;font-weight:600;color:var(--ink)}
 .chip{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
 .chip.on{background:var(--solid);border-color:var(--solid);color:#fff}
 .ph{font-family:var(--disp);font-size:16px;color:var(--red);margin:14px 8px 4px;font-weight:400}
@@ -411,7 +411,7 @@ main{zoom:var(--zoom,1)}
     </div>
     <details class="maj" open><summary>🆕 Mises à jour du 02/12/2026</summary>
       <ul>
-        <li><b>Grammaire</b> : une barre de thèmes en haut de l'onglet (A à N, Mises à jour, Particule ou terminaison ?) pour aller directement au bon groupe de fiches.</li>
+        <li><b>Grammaire</b> : un menu déroulant des thèmes en haut de l'onglet (A à N, Mises à jour, Particule ou terminaison ?) pour aller directement au bon groupe de fiches.</li>
         <li><b>Nouvelle partie N</b> « Petits mots faciles à confondre » : <a href="#fiche-111">111 · 또 · 다시</a> (encore ou de nouveau ?).</li>
         <li><b>Lexique</b> : environ 150 mots ajoutés (sentiments, corps, couleurs, cuisine, objets d'école, calendrier…) : 1 205 mots.</li>
         <li><b>Conjugaison › Transformer un verbe</b> : plus lisible sur téléphone (une carte par forme) et des exemples en phrase ajoutés (forme adjectivale, 하다 / 이다, « Comment choisir »).</li>
@@ -529,10 +529,8 @@ main{zoom:var(--zoom,1)}
 
   <section class="view" id="v-grammaire">
     <h1>Grammaire</h1>
-    <p class="lead">Les fiches sont numérotées du plus indispensable (★★★) au plus rare. Chaque fiche : la règle, des exemples, les particularités et les pièges fréquents. <b style="color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px">En rouge souligné</b> dans les exemples : la syntaxe de la fiche. La partie M explique la mécanique : reconnaître une particule, transformer un verbe ou un adjectif (en nom, devant un nom).</p>
-    <div class="rp-nav gnav" id="gnav" aria-label="Thèmes de grammaire"></div>
-    <div class="filters"><input id="gq" type="search" placeholder="Filtrer les fiches (ex. parce que, 는데)" aria-label="Filtrer les fiches">
-      <select id="gs" aria-label="Importance"><option value="0">Toutes les fiches</option><option value="3">★★★ indispensables</option><option value="2">★★ et plus</option></select></div>
+    <p class="lead">Choisis un thème dans le menu, ou tape un mot pour filtrer les fiches. Chaque fiche : la règle, des exemples, les particularités et les pièges fréquents. <b style="color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px">En rouge souligné</b> dans les exemples : la syntaxe de la fiche. La partie M explique la mécanique : reconnaître une particule, transformer un verbe ou un adjectif (en nom, devant un nom).</p>
+    <div class="filters"><select id="gnav" aria-label="Thème de grammaire"></select><input id="gq" type="search" placeholder="Filtrer les fiches (ex. parce que, 는데)" aria-label="Filtrer les fiches"></div>
     <div class="split"><div class="side" id="glist"></div><div id="gcard"></div></div>
   </section>
 
@@ -913,14 +911,12 @@ const revTag=n=>(NOUV[n]?`<span class="rev nouv" title="Nouvelle fiche du ${NOUV
 let curCard=null,gPart='all';
 const isMaj=n=>!!(NOUV[n]||MAJF[n]||REVU[n]);
 function gNav(){
-  const ch=(k,l,t)=>`<button class="chip${gPart===k?' on':''}" type="button" data-p="${k}"${t?` title="${esc(t)}"`:''}>${l}</button>`;
-  $('#gnav').innerHTML=ch('all','Toutes les fiches')+ch('maj','🆕 Mises à jour','Fiches nouvelles, complétées ou revues')
-    +`<button class="chip" type="button" data-f="101">Particule ou terminaison ?</button>`
-    +D.parts.filter(p=>p.letter!=='+').map(p=>ch(p.letter,`${esc(p.letter)} · ${esc(p.name)}`,p.sub)).join('')
-    +`<a class="chip" href="#regles" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">+ Conjugaison</a>`;
+  const o=(v,l)=>`<option value="${v}"${gPart===v?' selected':''}>${l}</option>`;
+  $('#gnav').innerHTML=o('all','Tous les thèmes')+o('maj','🆕 Mises à jour')+o('f101','Particule ou terminaison ?')
+    +D.parts.filter(p=>p.letter!=='+').map(p=>o(p.letter,`${esc(p.letter)} · ${esc(p.name)}`)).join('')+o('conj','+ Conjugaison');
 }
 function gList(){
-  const q=norm($('#gq').value.trim()),min=+$('#gs').value;
+  const q=norm($('#gq').value.trim()),min=0;
   let html='';
   D.parts.filter(p=>p.letter!=='+'&&(gPart==='all'||gPart==='maj'||gPart===p.letter)).forEach(p=>{
     const cs=D.cards.filter(c=>c.part===p.letter&&c.st>=min&&(gPart!=='maj'||isMaj(c.n))&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
@@ -1152,14 +1148,15 @@ let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>
   const c=t=>D.words.filter(w=>w.cat===t).length;
   $('#stats').innerHTML=[[D.cards.length,'fiches de grammaire'],[c('Verbe'),'verbes'],[c('Adjectif'),'adjectifs'],[c('Vocabulaire')+c('Adverbe'),'mots de vocabulaire']].map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
   dayCard();$('#daycard').onclick=()=>$('#daycard').classList.toggle('back');$('#d-next').onclick=()=>dayCard(true);
-  gList();$('#gq').oninput=gList;$('#gs').onchange=gList;
+  gList();$('#gq').oninput=gList;
   $('#glist').addEventListener('click',e=>{const b=e.target.closest('.gi');if(b)location.hash='fiche-'+b.dataset.n});
   gNav();
-  $('#gnav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-    if(b.dataset.f){gPart='all';gNav();gList();location.hash='fiche-'+b.dataset.f;return}
-    gPart=b.dataset.p;gNav();gList();
-    const first=D.cards.find(c=>(gPart==='all'||gPart==='maj'?(gPart!=='maj'||isMaj(c.n)):c.part===gPart));
-    if(innerWidth>=900){if(first&&gPart!=='all')location.hash='fiche-'+first.n}
+  $('#gnav').addEventListener('change',e=>{const v=e.target.value;
+    if(v==='f101'){gPart='all';gNav();gList();location.hash='fiche-101';return}
+    if(v==='conj'){gPart='all';gNav();location.hash='regles';return}
+    gPart=v;gList();
+    const first=D.cards.find(c=>gPart==='all'?false:gPart==='maj'?isMaj(c.n):c.part===gPart);
+    if(innerWidth>=900){if(first)location.hash='fiche-'+first.n}
     else $('#glist').scrollIntoView({behavior:'smooth',block:'start'});
     $('#glist').scrollTop=0});
   const ths=[...new Set(D.words.map(w=>w.th))].filter(t=>!['Verbe','Adjectif'].includes(t));
