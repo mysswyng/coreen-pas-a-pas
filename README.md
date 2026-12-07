@@ -47,3 +47,9 @@ Merci à celles et ceux qui m'ont appris le coréen : DD Coréen, ma professeure
 - `transformer.html` : mémo « Transformer un verbe »
 - `manifest.webmanifest`, `sw.js`, `icon-*.png` : installation et hors-ligne
 - `outils/` : mise à jour à partir des fiches (`extract.py` → `highlight.py` → `corrections.py`)
+
+## Droits d'auteur
+
+© 2026 Gaëtane Tricot — Tous droits réservés.
+
+Le contenu (fiches, lexique, textes, exemples) et le code de cette application sont protégés par le droit d'auteur. Vous pouvez utiliser l'appli librement pour apprendre. Toute reproduction, copie, modification ou réutilisation, même partielle, est interdite sans autorisation écrite. Voir le fichier `LICENCE`.
