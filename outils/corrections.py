@@ -39,7 +39,7 @@ def lexnorm(fr):
     ps=_split(head)
     for k in range(1,len(ps)):
         sp=ps[k];lead=sp[:len(sp)-len(sp.lstrip())];trail=sp[len(sp.rstrip()):];core=sp.strip()
-        if core and not KEEP.match(core) and '(s' not in core and core.split()[0] not in SKIP: ps[k]=lead+'être '+core+trail
+        if core and not KEEP.match(core) and not re.search(r"\((se|s')\)",core) and core.split()[0] not in SKIP: ps[k]=lead+'être '+core+trail
     return ','.join(ps)+tail
 def alias(fr):
     al=[]

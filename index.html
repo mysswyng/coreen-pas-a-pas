@@ -437,7 +437,7 @@ main{zoom:var(--zoom,1)}
           <a href="#fiche-36">36 · Connecteurs</a> (colonne « Au passé » + tableau « Du mot seul à la forme collée ») ·
           <a href="#fiche-39">39 · -는데</a> (passe à ★★★, 맛있다 / ㅂ / 중인데, verbes en 2 parties, 8 exemples « -는데 + proposition ou question ») ·
           <a href="#fiche-68">68 · -는 것</a> (좋다 / 좋아하다 · 싫다 / 싫어하다 : la particule change).</li>
-        <li><b>Lexique</b> : 8 mots ajoutés (남다, 깨우다, 조용히, 중, 섬, 짐, 말차, 내용) : 1 213 mots.</li>
+        <li><b>Lexique</b> : 20 mots ajoutés (남다, 깨우다, 조용히, 중, 섬, 짐, 말차, 내용, 잘하다, 맞다, 부탁하다, 알려 주다, 가르쳐 주다, 전화가 오다, 냉면, 피자, 번호, 대화, 설명, 방법, 문제) : 1 225 mots. Chaque sens est écrit en entier (« être content, être joyeux ») et la recherche trouve aussi « se lever », « s'asseoir »…</li>
       </ul>
     </details>
     <details class="maj"><summary>🆕 Mises à jour du 05/12/2026</summary>
@@ -1047,8 +1047,8 @@ function showCard(n,scroll){
 /* ---------- lexique ---------- */
 let lCat='Tout',lLimit=80;
 function lFilter(){
-  const q=norm($('#lq').value.trim()),t=$('#lt').value,su=$('#ls').hidden?'*':$('#ls').value;
-  return D.words.filter(w=>(lCat==='Tout'||w.cat===lCat)&&(t==='*'||w.th===t)&&(su==='*'||w.sub===su)&&(!q||norm(w.fr+' · '+(w.alt||'')).includes(q)||w.ko.includes(q)));
+  const raw=$('#lq').value.trim().replace(/\s/g,''),q=norm($('#lq').value.trim()),t=$('#lt').value,su=$('#ls').hidden?'*':$('#ls').value;
+  return D.words.filter(w=>(lCat==='Tout'||w.cat===lCat)&&(t==='*'||w.th===t)&&(su==='*'||w.sub===su)&&(!q||norm(w.fr+' · '+(w.alt||'')).includes(q)||(raw&&w.ko.replace(/\s/g,'').includes(raw))));
 }
 const naverQ=k=>String(k).replace(/\(.*?\)|\[.*?\]/g,'').split(/[\/·=,]/)[0].trim();
 const naver=k=>`<a class="nv" href="https://ko.dict.naver.com/#/search?query=${encodeURIComponent(naverQ(k))}" target="_blank" rel="noopener" title="Écouter une voix humaine sur le dictionnaire coréen de Naver" aria-label="Écouter ${esc(naverQ(k))} sur Naver">🗣 Naver</a>`;
@@ -1237,7 +1237,7 @@ function search(){
     const tn=norm(c.text);if(whole(c.text))sc+=Math.min(5,(tn.split(q).length-1))*4;else if(q.length>=4&&tn.includes(q))sc+=2;
     return sc};
   const cs=D.cards.map(c=>[score(c),c]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
-  const wsc=w=>hasKo?(w.ko.includes(raw)?(w.ko.startsWith(raw)?3:2):0):(()=>{const f=w.fr+' · '+(w.alt||'');return whole(f)?(norm(f).startsWith(q)||norm(w.alt||'').startsWith(q)?3:2):(q.length>=4&&norm(f).includes(q)?1:0)})();
+  const wsc=w=>hasKo?((k=>k.includes(raw.replace(/\s/g,''))?(k.startsWith(raw.replace(/\s/g,''))?3:2):0)(w.ko.replace(/\s/g,''))):(()=>{const f=w.fr+' · '+(w.alt||'');return whole(f)?(norm(f).startsWith(q)||norm(w.alt||'').startsWith(q)?3:2):(q.length>=4&&norm(f).includes(q)?1:0)})();
   const ws=D.words.map(w=>[wsc(w),w]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   const n=cs.length+ws.length;
   $('#sr-title').textContent=`« ${raw} » : ${n} résultat${n>1?'s':''}`;
