@@ -191,6 +191,27 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:30px 16px}
 .build select{height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
 .bigsyl{font-family:var(--disp);font-size:clamp(90px,14vw,150px);line-height:1;text-align:center;color:var(--blue)}
 .bigsyl+p{text-align:center;font-size:18px;font-weight:600}
+.mklegend{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.mklegend span{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:2px solid currentColor}
+.mk-i{color:var(--blue)}.mk-v{color:var(--red)}.mk-f{color:var(--gold)}
+.mkex{display:flex;gap:6px;flex-wrap:wrap}.mkex .chip{font-size:17px}
+#mk-word{text-align:center}#mk-word .bigsyl{font-size:clamp(56px,10vw,96px)}#mk-word p{margin:6px 0 0;font-size:17px}
+.mkblocks{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;align-items:flex-start}
+.mkb{background:var(--paper);border-radius:16px;padding:12px;width:min(100%,220px);display:grid;gap:8px;justify-items:center}
+.mkb .s{font-family:var(--kfont-d,var(--disp));font-size:52px;line-height:1;color:var(--ink);background:none;border:0;cursor:pointer}
+.mkg{display:grid;gap:4px;width:150px;grid-template-columns:1fr 1fr}
+.mkg>div{border-radius:8px;border:2px solid currentColor;padding:4px;text-align:center;font-family:var(--kfont,var(--disp));font-size:26px;line-height:1.1;background:var(--bg)}
+.mkg>div small{display:block;font-family:var(--body);font-size:10px;font-weight:700;letter-spacing:.03em}
+.mkg .i{color:var(--blue)}.mkg .v{color:var(--red)}.mkg .f{color:var(--gold);border-style:dashed}
+.mkg.vert .i{grid-area:1/1}.mkg.vert .v{grid-area:1/2}.mkg .f{grid-column:1/3}
+.mkg.hor .i,.mkg.hor .v{grid-column:1/3}
+.mkg.mix .i{grid-area:1/1}.mkg.mix .v.b{grid-area:2/1}.mkg.mix .v.r{grid-area:1/2/3/3;display:flex;flex-direction:column;justify-content:center}
+.mkb .eq{font-size:15px;text-align:center}.mkb .eq b{font-family:var(--kfont,var(--disp));font-size:18px}
+.mkb .ro{font-weight:700;color:var(--blue)}
+.mkb .pos{font-size:12px;color:var(--mut);text-align:center}
+#mk-read .trap{margin-top:14px}
+.mkb p{margin:0}
+@media(max-width:600px){.mkblocks{gap:8px}.mkb{width:calc(50% - 4px);padding:8px}.mkg{width:100%}.mkg>div{font-size:22px}.mkb .s{font-size:42px}}
+
 @media(max-width:600px){.build{grid-template-columns:minmax(0,1fr)}.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* repères */
@@ -409,7 +430,22 @@ main{zoom:var(--zoom,1)}
         <p class="hint">Touche la carte pour la retourner · <span class="fl" id="d-next">un autre mot</span> · <span class="fl" id="d-say">écouter</span></p>
       </div>
     </div>
-    <details class="maj" open><summary>🆕 Mises à jour du 02/12/2026</summary>
+    <details class="maj" open><summary>🆕 Mises à jour du 07/12/2026</summary>
+      <ul>
+        <li><b>Grammaire</b> (tes notes du 07/12) :
+          <a href="#fiche-24">24 · -을까요?</a> (irrégulier ㄷ : 듣다 → 들을까요?) ·
+          <a href="#fiche-36">36 · Connecteurs</a> (colonne « Au passé » + tableau « Du mot seul à la forme collée ») ·
+          <a href="#fiche-39">39 · -는데</a> (passe à ★★★, 맛있다 / ㅂ / 중인데, verbes en 2 parties, 8 exemples « -는데 + proposition ou question ») ·
+          <a href="#fiche-68">68 · -는 것</a> (좋다 / 좋아하다 · 싫다 / 싫어하다 : la particule change).</li>
+        <li><b>Lexique</b> : 8 mots ajoutés (남다, 깨우다, 조용히, 중, 섬, 짐, 말차, 내용) : 1 213 mots.</li>
+      </ul>
+    </details>
+    <details class="maj"><summary>🆕 Mises à jour du 05/12/2026</summary>
+      <ul>
+        <li><b>Alphabet</b> : <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-mot').scrollIntoView(),300)">4 · Former un mot, syllabe par syllabe</a> (tape un mot, il se décompose) et <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-briques').scrollIntoView(),300)">5 · Les mots : briques de sens</a> (syllabes qui reviennent, mots composés, ce qu'on colle au mot).</li>
+      </ul>
+    </details>
+    <details class="maj"><summary>🆕 Mises à jour du 02/12/2026</summary>
       <ul>
         <li><b>Grammaire</b> : un menu déroulant des thèmes en haut de l'onglet (A à N, Mises à jour, Particule ou terminaison ?) pour aller directement au bon groupe de fiches.</li>
         <li><b>Nouvelle partie N</b> « Petits mots faciles à confondre » : <a href="#fiche-111">111 · 또 · 다시</a> (encore ou de nouveau ?).</li>
@@ -478,10 +514,41 @@ main{zoom:var(--zoom,1)}
       <p class="note">La place de la voyelle (à droite ou en dessous) est une précision ajoutée, elle ne figure pas dans les fiches d'origine.</p></div>
       <div class="build"><div><label>Consonne de départ<select id="b-i"></select></label><label>Voyelle<select id="b-v"></select></label><label>Consonne finale (batchim)<select id="b-f"></select></label></div>
       <div><div class="bigsyl" id="b-out"></div><p id="b-rom"></p><p class="center"><button class="btn alt" id="b-say">Écouter</button></p></div></div></div>
-    <div class="ab-sec"><h2>4 · La grande grille</h2><p class="lead">Toutes les combinaisons consonne + voyelle. Certaines n'existent dans aucun mot, mais elles montrent la logique.</p>
+    <div class="ab-sec" id="ab-mot"><h2>4 · Former un mot, syllabe par syllabe</h2>
+      <p class="lead">Un mot coréen est une suite de <b>blocs</b> (syllabes), qu'on lit de gauche à droite. Chaque bloc se construit toujours de la même façon. Tape un mot ou touche un exemple pour voir comment il est fabriqué.</p>
+      <div class="card" style="margin-top:12px"><p class="rule">① Une <b>consonne de départ</b> (toujours : si le son commence par une voyelle, on met ㅇ muet) → ② une <b>voyelle</b>, à droite si elle est verticale, en dessous si elle est horizontale → ③ parfois une <b>consonne finale</b> (batchim), toujours en bas.</p>
+      <div class="mklegend"><span class="mk-i">Départ</span><span class="mk-v">Voyelle</span><span class="mk-f">Batchim</span></div></div>
+      <div class="conv mkconv"><div><label>Tape un mot coréen<input id="mk-in" type="text" value="한국어" autocomplete="off" lang="ko"></label><div class="mkex" id="mk-ex"></div></div><div id="mk-word"></div></div>
+      <div class="mkblocks" id="mk-out"></div>
+      <div id="mk-read"></div>
+      <p class="note">Section ajoutée : elle ne vient pas des fiches d'origine. La décomposition des blocs suit la norme Unicode du hangeul ; seules deux règles de lecture sont calculées automatiquement (liaison, nasalisation). D'autres règles existent (ex. 좋다 [조타]), écoute toujours le mot.</p></div>
+    <div class="ab-sec" id="ab-briques"><h2>5 · Les mots : briques de sens et ce qu'on y colle</h2>
+      <p class="lead">Une fois qu'on sait lire les blocs, on remarque que certains reviennent souvent, que des mots s'assemblent, et que la phrase « colle » des petits morceaux aux mots.</p>
+      <div class="card" style="margin-top:12px"><h3 style="font-size:18px;margin:0">① Des syllabes qui reviennent : les « briques » de sens</h3>
+      <p class="rule">Plus de la moitié du vocabulaire coréen vient d'anciens mots chinois (mots sino-coréens). Une même syllabe garde souvent le même sens d'un mot à l'autre : si tu la reconnais, tu devines le mot.</p>
+      <div class="tbl"><table><tr><th>Brique</th><th>Sens</th><th>Exemples</th></tr>
+      <tr><td><b>학</b></td><td>étude</td><td>학생 (élève, étudiant) · 학교 (école) · 대학교 (université) · 방학 (vacances scolaires)</td></tr>
+      <tr><td><b>국</b></td><td>pays</td><td>한국 (Corée) · 중국 (Chine) · 외국 (étranger)</td></tr>
+      <tr><td><b>인</b></td><td>personne</td><td>한국인 (un Coréen) · 외국인 (un étranger)</td></tr>
+      <tr><td><b>어</b></td><td>langue</td><td>한국어 (coréen) · 중국어 (chinois) · 영어 (anglais)</td></tr></table></div>
+      <div class="rw sm"><button class="rc" data-say="학생"><span class="k">학생</span><span class="f">élève</span></button><button class="rc" data-say="한국인"><span class="k">한국인</span><span class="f">Coréen</span></button><button class="rc" data-say="외국인"><span class="k">외국인</span><span class="f">étranger</span></button><button class="rc" data-say="중국어"><span class="k">중국어</span><span class="f">chinois</span></button></div></div>
+      <div class="card" style="margin-top:12px"><h3 style="font-size:18px;margin:0">② Deux mots coréens collés = un nouveau mot</h3>
+      <p class="rule">Comme « porte-monnaie » en français, on assemble deux mots pour en créer un.</p>
+      <div class="tbl"><table><tr><th>Mot 1</th><th>Mot 2</th><th>Nouveau mot</th></tr>
+      <tr><td>눈 (œil)</td><td>물 (eau)</td><td><b>눈물</b> (larme)</td></tr>
+      <tr><td>비 (pluie)</td><td>옷 (vêtement)</td><td><b>비옷</b> (imperméable)</td></tr>
+      <tr><td>손 (main)</td><td>목 (cou)</td><td><b>손목</b> (poignet)</td></tr></table></div>
+      <p class="note">Il y a aussi les mots venus de l'anglais, écrits en hangeul : 커피 (café), 버스 (bus), 컴퓨터 (ordinateur).</p></div>
+      <div class="card" style="margin-top:12px"><h3 style="font-size:18px;margin:0">③ Ce qu'on colle au mot dans une phrase</h3>
+      <div class="tbl"><table><tr><th>Type de mot</th><th>Comment ça marche</th><th>Exemple</th></tr>
+      <tr><td><b>Nom</b></td><td>nom + particule (son rôle dans la phrase)</td><td>학교 + 에 → <b>학교에</b> (à l'école)</td></tr>
+      <tr><td><b>Verbe</b></td><td>dans le dictionnaire : radical + 다. On enlève 다 et on colle une terminaison</td><td>먹다 → 먹 + 어요 → <b>먹어요</b> (je mange)</td></tr>
+      <tr><td><b>Nom + 하다</b></td><td>un nom devient un verbe</td><td>공부 (étude) + 하다 → <b>공부해요</b> (j'étudie)</td></tr></table></div>
+      <p class="note">C'est pour ça qu'il n'y a pas d'espace entre le mot et ce qu'on y colle (section 9). Pour aller plus loin : Grammaire, partie M « Mécanique des mots », et Conjugaison › « Transformer un verbe ».</p></div></div>
+    <div class="ab-sec"><h2>6 · La grande grille</h2><p class="lead">Toutes les combinaisons consonne + voyelle. Certaines n'existent dans aucun mot, mais elles montrent la logique.</p>
       <div class="seg" id="ab-gseg"><button class="chip on" data-k="vs">Voyelles simples</button><button class="chip" data-k="vc">Voyelles composées</button></div>
       <div class="syl" id="ab-grid"></div></div>
-    <div class="ab-sec"><h2>5 · Le batchim (consonne finale)</h2><p class="lead">En bas d'une syllabe, il n'y a que 7 sons possibles. Plusieurs consonnes se prononcent pareil.</p>
+    <div class="ab-sec"><h2>7 · Le batchim (consonne finale)</h2><p class="lead">En bas d'une syllabe, il n'y a que 7 sons possibles. Plusieurs consonnes se prononcent pareil.</p>
       <div class="tbl" style="margin-top:12px"><table><tr><th>Batchim écrit</th><th>Se prononce</th><th>Exemples</th></tr><tbody id="ab-bat"></tbody></table></div>
       <div class="card" style="margin-top:16px"><h3 style="font-size:18px;margin:0">Bien prononcer le batchim</h3>
         <p class="rule">En fin de syllabe, on <b>ferme</b> le son sans le relâcher : pour 밥, les lèvres se ferment sur le ㅂ et restent fermées, sans souffle (pas « ba-pe »). Pareil pour ㄱ (fond de la gorge) et ㄷ (langue contre les dents).</p>
@@ -491,8 +558,8 @@ main{zoom:var(--zoom,1)}
         <div class="rw sm" id="ab-liai"></div>
         <p class="note">La liaison et l'explication de la fermeture du son sont des compléments ajoutés aux fiches d'origine.</p></div></div>
 
-    <div class="ab-sec"><h2>6 · Je m'entraîne à lire</h2><p class="lead">Une syllabe s'affiche : choisis sa prononciation.</p><div class="panel" id="ab-quiz"></div></div>
-    <div class="ab-sec" id="ab-espaces"><h2>7 · Les espaces dans une phrase (띄어쓰기)</h2>
+    <div class="ab-sec"><h2>8 · Je m'entraîne à lire</h2><p class="lead">Une syllabe s'affiche : choisis sa prononciation.</p><div class="panel" id="ab-quiz"></div></div>
+    <div class="ab-sec" id="ab-espaces"><h2>9 · Les espaces dans une phrase (띄어쓰기)</h2>
       <p class="lead">En coréen, on met un espace entre chaque « bloc » de la phrase. Un bloc = un mot + tout ce qui s'y colle.</p>
       <div class="card" style="margin-top:12px"><p class="rule">Ce qui se <b>colle</b> (pas d'espace) : la particule au nom (저<b>는</b>, 식당<b>에서</b>), la terminaison au verbe (먹<b>었어요</b>), 이에요 / 예요 au nom (학생<b>이에요</b>).</p>
       <div class="tbl"><table><tr><th>Règle</th><th>Exemple</th></tr>
@@ -510,7 +577,7 @@ main{zoom:var(--zoom,1)}
       <p class="note" style="margin-top:6px">Même lettres, mêmes sons : seul l'espace a bougé (가 passe d'un bloc à l'autre). C'est l'exemple classique que les Coréens utilisent eux-mêmes.</p></div>
       <div class="card" style="margin-top:14px"><h3 style="font-size:17px;margin:0">Sur des phrases plus longues</h3><div class="spl"><button class="say" type="button" data-say="저는 주말에 친구하고 카페에서 커피를 마셨어요" aria-label="Écouter">▶</button><div><div class="blks"><span class="blk"><span class="bk">저<b>는</b></span><span class="bl">Sujet</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">주말<b>에</b></span><span class="bl">Temps</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">친구<b>하고</b></span><span class="bl">Avec qui</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">카페<b>에서</b></span><span class="bl">Lieu</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">커피<b>를</b></span><span class="bl">COD</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">마셨어요</span><span class="bl">Verbe</span></span></div><p class="dfr">Le week-end, j'ai bu un café au café avec un ami.</p></div></div><div class="spl"><button class="say" type="button" data-say="저는 드라마를 보는 것을 좋아해요" aria-label="Écouter">▶</button><div><div class="blks"><span class="blk"><span class="bk">저<b>는</b></span><span class="bl">Sujet</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">드라마<b>를</b></span><span class="bl">COD</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">보는</span><span class="bl">regarder</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">것<b>을</b></span><span class="bl">« le fait de »</span></span><span class="gap" aria-label="espace">␣</span><span class="blk"><span class="bk">좋아해요</span><span class="bl">Verbe</span></span></div><p class="dfr">J'aime regarder des dramas. (것 est un mot à part : espace avant)</p></div></div></div></div>
 
-    <div class="ab-sec" id="ab-intonation"><h2>8 · L'intonation : elle donne le sens</h2>
+    <div class="ab-sec" id="ab-intonation"><h2>10 · L'intonation : elle donne le sens</h2>
       <p class="lead">En style poli (-요), une affirmation et une question s'écrivent pareil. À l'oral, <b>seule la mélodie de la fin</b> fait la différence. Touche pour écouter.</p>
       <div class="card" style="margin-top:12px"><p class="rule">↘ La voix descend à la fin = j'affirme, ou je propose. ↗ La voix monte à la fin = je pose une question.</p>
       <div class="tbl"><table><tr><th>La phrase</th><th>↘ voix qui descend</th><th>↗ voix qui monte</th></tr>
@@ -522,7 +589,7 @@ main{zoom:var(--zoom,1)}
       <p class="note">Avec 어디, 뭐, 누구 : voix qui descend = « où, quoi, qui ? ». Voix qui monte = « quelque part, quelque chose, quelqu'un ? ». La réponse attendue n'est pas la même !</p></div>
       <div class="rw" style="margin-top:12px"><button class="rc" data-say="가요."><span class="k">가요.</span><span class="f">↘ J'y vais.</span></button><button class="rc" data-say="가요?"><span class="k">가요?</span><span class="f">↗ Tu y vas ?</span></button><button class="rc" data-say="밥 먹었어요."><span class="k">밥 먹었어요.</span><span class="f">↘ J'ai mangé.</span></button><button class="rc" data-say="밥 먹었어요?"><span class="k">밥 먹었어요?</span><span class="f">↗ Tu as mangé ?</span></button></div>
       <p class="note" style="margin-top:8px">Contrairement au chinois, les syllabes coréennes n'ont pas de « ton » propre : on les prononce assez à plat, et c'est la fin de phrase qui porte la mélodie. La voix de synthèse ne rend pas toujours bien la montée : écoute surtout ton professeur et les dramas.</p>
-      <p class="note">Les sections 7 et 8 sont des compléments ajoutés aux fiches d'origine.</p></div>
+      <p class="note">Les sections 5, 9 et 10 sont des compléments ajoutés aux fiches d'origine.</p></div>
   </section>
 
   <section class="view" id="v-recherche"><h2 id="sr-title">Résultats</h2><div class="sr" id="sr"></div></section>
@@ -823,8 +890,47 @@ function abInit(){abVowels('vs');abCons('cs');abGrid('vs');seg('#ab-vseg',abVowe
   $('#b-i').value='ㅎ';$('#b-v').value='ㅏ';$('#b-f').value='ㄴ';['#b-i','#b-v','#b-f'].forEach(id=>$(id).onchange=abBuild);abBuild();
   $('#ab-bat').innerHTML=BAT.map(b=>`<tr><td style="font-family:var(--disp);font-size:24px;letter-spacing:4px">${b[0]}</td><td style="font-size:18px"><b>${b[1]}</b></td><td>${b[2].split(' · ').map(x=>{const k=x.split(' [')[0];return `<button class="rc" style="display:inline-grid;margin:2px" data-say="${k}"><span class="k">${esc(x)}</span></button>`}).join(' ')}</td></tr>`).join('');abQuiz();
   $('#ab-batpair').innerHTML=[['아','sans batchim'],['악','[ㄱ] fermé au fond'],['안','[ㄴ]'],['앋','[ㄷ] langue aux dents'],['알','[ㄹ]'],['암','[ㅁ] lèvres fermées'],['압','[ㅂ] lèvres fermées'],['앙','[ng]']].map(([k,f])=>rc(k,f)).join('');
+  mkInit();
   $('#ab-liai').innerHTML=[['한국어','[한구거] la langue coréenne'],['음악','[으막] la musique'],['맛있어요','[마시써요] c\'est bon'],['읽어요','[일거요] je lis'],['옷이','[오시] le vêtement (sujet)']].map(([k,f])=>rc(k,f)).join('');
 }
+
+/* ---------- former un mot ---------- */
+const VERT='ㅏㅐㅑㅒㅓㅔㅕㅖㅣ',HOR='ㅗㅛㅜㅠㅡ',MIX={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
+const DBL={'ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+const dec=c=>{const n=c.charCodeAt(0)-0xAC00;if(n<0||n>11171)return null;return {i:INI[Math.floor(n/588)],v:MED[Math.floor(n%588/28)],f:FIN[n%28]}};
+const romJ=j=>rom[j]!==undefined?rom[j]:j;
+function mkRead(parts){ // liaison + nasalisation
+  const p=parts.map(x=>x?{...x}:x),rules=new Set();
+  for(let k=0;k<p.length-1;k++){const a=p[k],b=p[k+1];if(!a||!b||!a.f)continue;
+    if(b.i==='ㅇ'&&a.f!=='ㅇ'){ // liaison
+      if(DBL[a.f]){const [x,y]=DBL[a.f];if(y==='ㅎ'){a.f='';b.i=x}else{a.f=x;b.i=y}}
+      else if(a.f==='ㅎ'){a.f=''}
+      else{b.i=a.f;a.f=''}
+      rules.add('liaison');continue}
+    if('ㄴㅁ'.includes(b.i)){const s=batSound(a.f)||a.f,m={g:'ㅇ',d:'ㄴ',b:'ㅁ'}[s];if(m&&!DBL[a.f]){a.f=m;rules.add('nasal')}}
+  }
+  return {txt:p.map(x=>x?syl(x.i,x.v,x.f):' ').join(''),rules}}
+function mkShow(){
+  const w=$('#mk-in').value.trim().slice(0,12);const cs=[...w];const parts=cs.map(dec);
+  if(!w||!parts.some(Boolean)){$('#mk-out').innerHTML='<p class="note">Tape un mot en coréen (hangeul).</p>';$('#mk-word').innerHTML='';$('#mk-read').innerHTML='';return}
+  $('#mk-out').innerHTML=cs.map((c,k)=>{const d=parts[k];if(!d)return '';
+    const kind=MIX[d.v]?'mix':HOR.includes(d.v)?'hor':'vert';
+    const iL=d.i==='ㅇ'?'muet':romJ(d.i);
+    const vCells=kind==='mix'?`<div class="v b">${MIX[d.v][0]}<small>VOYELLE</small></div><div class="v r">${MIX[d.v][1]}<small>VOYELLE</small></div>`:`<div class="v">${d.v}<small>VOYELLE · ${esc(romJ(d.v))}</small></div>`;
+    const fS=d.f?(DBL[d.f]?null:batSound(d.f)):null;
+    const pos=kind==='vert'?'voyelle verticale → à droite':kind==='hor'?'voyelle horizontale → en dessous':'voyelle mixte → dessous et à droite';
+    return `<div class="mkb"><button class="s" data-say="${c}" aria-label="Écouter ${c}">${c}</button>
+    <div class="mkg ${kind}"><div class="i">${d.i}<small>DÉPART · ${esc(iL)}</small></div>${vCells}${d.f?`<div class="f">${d.f}<small>BATCHIM${fS?' · ['+esc(fS)+']':''}</small></div>`:''}</div>
+    <p class="eq"><b>${d.i}</b> + <b>${d.v}</b>${d.f?` + <b>${d.f}</b>`:''} = <b>${c}</b></p><p class="ro">« ${esc(d.f&&DBL[d.f]?romJ(d.i)+romJ(d.v)+'…':sylRom(d.i,d.v,d.f))} »</p><p class="pos">${pos}${d.i==='ㅇ'?' · ㅇ muet au départ':''}</p></div>`}).join('');
+  const r=mkRead(parts),changed=r.txt!==cs.join('');
+  const romW=parts.map(d=>d?(DBL[d.f]?romJ(d.i)+romJ(d.v)+romJ(DBL[d.f][0]):sylRom(d.i,d.v,d.f)):'·').join('-');
+  $('#mk-word').innerHTML=`<div class="bigsyl" lang="ko">${esc(w)}</div><p>${parts.filter(Boolean).length} bloc${parts.filter(Boolean).length>1?'s':''} · lettre à lettre : <b>${esc(romW)}</b></p><p><button class="btn alt" data-say="${esc(w)}">${'▶'} Écouter le mot</button></p>`;
+  $('#mk-read').innerHTML=changed?`<div class="trap"><b>🎯 À l'oral, il se lit [${esc(r.txt)}]</b><ul>${r.rules.has('liaison')?'<li><b>Liaison</b> : un batchim suivi d\'un bloc qui commence par ㅇ muet « glisse » sur ce bloc.</li>':''}${r.rules.has('nasal')?'<li><b>Nasalisation</b> : devant ㄴ ou ㅁ, un batchim [ㄱ] devient [ㅇ], [ㄷ] devient [ㄴ], [ㅂ] devient [ㅁ]. Ex. 합니다 [함니다].</li>':''}</ul><p style="margin-top:6px"><button class="btn alt" data-say="${esc(w)}">▶ Écouter</button></p></div>`:'<p class="note" style="margin-top:12px">Ce mot se lit comme il s\'écrit, bloc par bloc.</p>';
+}
+function mkInit(){const EX=['한국어','김치','사랑해요','학생','맛있어요','감사합니다','서울','친구','읽어요','좋아요'];
+  $('#mk-ex').innerHTML=EX.map(x=>`<button class="chip" data-w="${x}" lang="ko">${x}</button>`).join('');
+  $('#mk-ex').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;$('#mk-in').value=b.dataset.w;mkShow()};
+  $('#mk-in').oninput=mkShow;mkShow()}
 
 
 /* ---------- repères ---------- */
@@ -906,7 +1012,7 @@ function rpInit(){
 abInit();
 /* ---------- grammaire ---------- */
 const REVU={1:'29/11/2026',3:'29/11/2026',5:'29/11/2026',6:'29/11/2026',7:'29/11/2026',8:'29/11/2026',9:'29/11/2026',11:'29/11/2026',12:'29/11/2026',14:'29/11/2026',15:'29/11/2026',16:'29/11/2026',20:'29/11/2026',36:'29/11/2026'};
-const NOUV={77:'30/11',78:'30/11',111:'02/12'},MAJF={15:'30/11',19:'30/11',43:'30/11',45:'30/11',55:'30/11',59:'30/11',68:'30/11',75:'30/11'};
+const NOUV={77:'30/11',78:'30/11',111:'02/12'},MAJF={15:'30/11',19:'30/11',43:'30/11',45:'30/11',55:'30/11',59:'30/11',75:'30/11',24:'07/12',36:'07/12',39:'07/12',68:'07/12'};
 const revTag=n=>(NOUV[n]?`<span class="rev nouv" title="Nouvelle fiche du ${NOUV[n]}">🆕 nouvelle ${NOUV[n]}</span>`:'')+(MAJF[n]?`<span class="rev maj2" title="Complétée le ${MAJF[n]}">↻ complétée ${MAJF[n]}</span>`:'')+(REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'');
 let curCard=null,gPart='all';
 const isMaj=n=>!!(NOUV[n]||MAJF[n]||REVU[n]);
@@ -942,7 +1048,7 @@ function showCard(n,scroll){
 let lCat='Tout',lLimit=80;
 function lFilter(){
   const q=norm($('#lq').value.trim()),t=$('#lt').value,su=$('#ls').hidden?'*':$('#ls').value;
-  return D.words.filter(w=>(lCat==='Tout'||w.cat===lCat)&&(t==='*'||w.th===t)&&(su==='*'||w.sub===su)&&(!q||norm(w.fr).includes(q)||w.ko.includes(q)));
+  return D.words.filter(w=>(lCat==='Tout'||w.cat===lCat)&&(t==='*'||w.th===t)&&(su==='*'||w.sub===su)&&(!q||norm(w.fr+' · '+(w.alt||'')).includes(q)||w.ko.includes(q)));
 }
 const naverQ=k=>String(k).replace(/\(.*?\)|\[.*?\]/g,'').split(/[\/·=,]/)[0].trim();
 const naver=k=>`<a class="nv" href="https://ko.dict.naver.com/#/search?query=${encodeURIComponent(naverQ(k))}" target="_blank" rel="noopener" title="Écouter une voix humaine sur le dictionnaire coréen de Naver" aria-label="Écouter ${esc(naverQ(k))} sur Naver">🗣 Naver</a>`;
@@ -1131,7 +1237,7 @@ function search(){
     const tn=norm(c.text);if(whole(c.text))sc+=Math.min(5,(tn.split(q).length-1))*4;else if(q.length>=4&&tn.includes(q))sc+=2;
     return sc};
   const cs=D.cards.map(c=>[score(c),c]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]);
-  const wsc=w=>hasKo?(w.ko.includes(raw)?(w.ko.startsWith(raw)?3:2):0):(whole(w.fr)?(norm(w.fr).startsWith(q)?3:2):(q.length>=4&&norm(w.fr).includes(q)?1:0));
+  const wsc=w=>hasKo?(w.ko.includes(raw)?(w.ko.startsWith(raw)?3:2):0):(()=>{const f=w.fr+' · '+(w.alt||'');return whole(f)?(norm(f).startsWith(q)||norm(w.alt||'').startsWith(q)?3:2):(q.length>=4&&norm(f).includes(q)?1:0)})();
   const ws=D.words.map(w=>[wsc(w),w]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
   const n=cs.length+ws.length;
   $('#sr-title').textContent=`« ${raw} » : ${n} résultat${n>1?'s':''}`;
