@@ -16,7 +16,7 @@ H111=f'''
 <h3>또 : encore, une fois de plus</h3>
 <div class="ex"><div><span class="ko">{M("또")} 늦었어요!</span><span>Encore en retard !</span></div><div><span class="ko">비가 {M("또")} 와요.</span><span>Il pleut encore.</span></div><div><span class="ko">{M("또")} 만났네요!</span><span>Tiens, on se croise encore ! (par hasard)</span></div><div><span class="ko">{M("또")} 뭐가 필요해요?</span><span>De quoi d'autre as-tu besoin ?</span></div><div><span class="ko">{M("또")} 봐요!</span><span>À la prochaine ! (on se reverra)</span></div></div>
 <h3>다시 : de nouveau, à nouveau, refaire, recommencer, corriger</h3>
-<div class="ex"><div><span class="ko">{M("다시")} 말해 주세요.</span><span>Répétez, s'il vous plaît. (voir fiche 22)</span></div><div><span class="ko">{M("다시")} 해 보세요.</span><span>Refaites-le, essayez encore une fois.</span></div><div><span class="ko">{M("다시")} 써 주세요.</span><span>Réécrivez-le, s'il vous plaît. (pour corriger)</span></div><div><span class="ko">처음부터 {M("다시")} 시작해요.</span><span>On recommence depuis le début.</span></div><div><span class="ko">한국어를 {M("다시")} 배우고 싶어요.</span><span>Je veux reprendre le coréen. (après avoir arrêté)</span></div><div><span class="ko">{M("다시")} 만나요!</span><span>On se reverra ! / Au revoir, à une prochaine fois.</span></div></div>
+<div class="ex"><div><span class="ko">{M("다시")} 말해 주세요.</span><span>Répétez, s'il vous plaît. (voir fiche 39)</span></div><div><span class="ko">{M("다시")} 해 보세요.</span><span>Refaites-le, essayez encore une fois.</span></div><div><span class="ko">{M("다시")} 써 주세요.</span><span>Réécrivez-le, s'il vous plaît. (pour corriger)</span></div><div><span class="ko">처음부터 {M("다시")} 시작해요.</span><span>On recommence depuis le début.</span></div><div><span class="ko">한국어를 {M("다시")} 배우고 싶어요.</span><span>Je veux reprendre le coréen. (après avoir arrêté)</span></div><div><span class="ko">{M("다시")} 만나요!</span><span>On se reverra ! / Au revoir, à une prochaine fois.</span></div></div>
 <h3>La même phrase, deux nuances</h3>
 <div class="tbl"><table><tr><th>Phrase</th><th>Ce qu'on entend</th></tr>
 <tr><td class="k">그 책을 또 읽었어요</td><td>J'ai lu ce livre <b>encore une fois</b> (on insiste sur la répétition : une fois de plus)</td></tr>
@@ -29,7 +29,7 @@ H111=f'''
 <tr><td class="k">또다시</td><td>encore une fois (plus fort que 또 ou 다시 seuls)</td><td>또다시 실패했어요 (j'ai encore échoué, une fois de plus)</td></tr>
 </table></div>
 <p class="note">Astuce : en français, si tu peux dire « <b>encore !</b> » (ça recommence), pense <b>또</b>. Si tu peux mettre « <b>re-</b> » devant le verbe (refaire, réécrire, recommencer), pense <b>다시</b>.</p>
-<p class="warn"><b>⚠ Ne pas confondre</b> 또 (mot seul, « encore ») avec 도 (collé au mot, « aussi » : 저도 = moi aussi, fiche 8) et avec 또는 (« ou », à l'écrit, fiche 36).</p>
+<p class="warn"><b>⚠ Ne pas confondre</b> 또 (mot seul, « encore ») avec 도 (collé au mot, « aussi » : 저도 = moi aussi, fiche 11) et avec 또는 (« ou », à l'écrit, fiche 21).</p>
 <p class="note">📝 Fiche ajoutée avec l'IA, hors cours. Sources consultées : réponses de locuteurs natifs sur italki (différence 또 / 다시). À faire relire par un professeur.</p>
 '''
 CARDS=[{'id':'tto-dasi','n':111,'ko':'또 · 다시','fr':'encore, de nouveau : répéter ou refaire ?','nat':['Adverbe'],'lv':['N1','N2'],'st':3,'part':'N','html':H111}]
