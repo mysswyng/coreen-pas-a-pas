@@ -384,6 +384,25 @@ main{zoom:var(--zoom,1)}
 @media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:46vh}.hero{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.ex>div{grid-template-columns:minmax(0,1fr)}.w{grid-template-columns:34px minmax(0,1fr)}.w .fr{grid-column:2}.w .s{grid-column:2;text-align:left}.wcol{display:none}.logo small{display:none}table{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.flip .in,.bar i{transition:none}}
+
+.parcours{margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.parcours h2{margin:0 0 4px;font-size:20px}.parcours .lead{margin:0 0 10px}
+.niv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.niv button{text-align:left;border:1.5px solid var(--line);background:var(--card,#fff);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
+.niv button:hover,.niv button:focus-visible{border-color:var(--red)}
+.niv b{display:block;font-size:16px}.niv span{font-size:13px;color:var(--muted)}
+.steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.steps a{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card,#fff)}
+.steps a .i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--line)}
+.steps a.done .i{background:var(--ok);color:#fff}.steps a.next{border-color:var(--red);border-width:2px}
+.steps a small{display:block;color:var(--muted);font-size:12.5px}
+.prow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.linkbtn{background:none;border:0;padding:0;color:var(--red);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
+.defi h3{margin:0 0 6px}.defi .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.defi .opts button{font-size:30px;padding:14px 0;border-radius:12px;border:2px solid var(--line);background:var(--card,#fff);cursor:pointer}
+.defi .opts button.ok{border-color:var(--ok);background:#e8f5ec}.defi .opts button.ko{border-color:var(--red);background:#fdecec}
+.defi .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.defi .bar i{display:block;height:100%;background:var(--ok)}
+.defi .badge-ok{font-size:18px;font-weight:700;color:var(--ok)}
 </style>
 </head>
 <body>
@@ -431,7 +450,16 @@ main{zoom:var(--zoom,1)}
         <p class="hint">Touche la carte pour la retourner · <span class="fl" id="d-next">un autre mot</span> · <span class="fl" id="d-say">écouter</span></p>
       </div>
     </div>
-    <details class="maj" open><summary>🆕 Mises à jour du 08/12/2026</summary>
+    <details class="maj" open><summary>🆕 Mises à jour du 09/12/2026</summary>
+      <ul>
+        <li><b>Ton niveau et ton parcours</b> : en haut de l'accueil, choisis où tu en es (🌱 Je découvre · 📖 Je débute · 🚶 Je progresse · 🔁 Je révise). L'appli te propose les étapes conseillées, dans l'ordre. Tout reste accessible, et tu peux changer de niveau quand tu veux.</li>
+        <li><b>Le défi hangeul</b> (onglet Hangeul, section 8) : 10 sons à reconnaître à l'écoute. 8 sur 10 = 🏅 « Je lis le hangeul ». Le micro sert seulement à s'entraîner : il ne compte jamais dans le score.</li>
+        <li><b>Grammaire</b> : le menu des thèmes permet aussi d'afficher les fiches par niveau (N1, N2, N3).</li>
+        <li><a href="#fiche-21">21 · Les connecteurs</a> : sens vérifiés (그런데 = mais · au fait · bon…, 왜냐하면 = parce que, car…) + tableau « Mot seul ou forme collée : le sens est-il le même ? ».</li>
+        <li><a href="#fiche-27">27 · -는데</a> réorganisée : ① choisir la forme selon le type de mot (action · existence · description · identité · passé), ② ce qui peut venir après (simple lien = une virgule, info en plus, suggestion, proposition, question, impératif, contraste), un exemple par type de mot.</li>
+      </ul>
+    </details>
+    <details class="maj"><summary>🆕 Mises à jour du 08/12/2026</summary>
       <ul>
         <li><b>Grammaire réorganisée dans l'ordre d'apprentissage</b> : A · Construire la phrase → B · Relier deux idées → C · Dire non → D · Demander, proposer, promettre → E · Vouloir, pouvoir, devoir → F · Le temps et les nombres → G · But et intention → H · Décrire, comparer, transformer → I · Expérience → J · Réagir → K · Tournures. <b>Les numéros des fiches ont changé</b> : les liens et les renvois « fiche N » suivent.</li>
         <li><b>Partie A dans l'ordre</b> : 1 · Ordre de la phrase → 2 · Niveaux de langage → 3 · 이다 / 아니다 → 4 · 있다 / 없다 → 5 à 18 · les particules → 19 · Démonstratifs → 20 · Honorifique.</li>
@@ -489,6 +517,7 @@ main{zoom:var(--zoom,1)}
         <li><b>Navigation</b> : onglets dans un ordre logique, flèches ‹ ›, onglet précédent / suivant ; tableaux lisibles sur téléphone.</li>
       </ul>
     </details>
+    <div id="parcours" class="parcours"></div>
     <div class="tiles">
       <a class="tile" href="#alphabet"><b>L'alphabet hangeul</b><span>Voyelles, consonnes, ordre des traits, syllabes et batchim. Le point de départ.</span></a>
       <a class="tile" href="#grammaire"><b>80 fiches de grammaire</b><span>Particules, politesse, liaisons, temps, transformer un verbe en nom… du plus utile au plus rare.</span></a>
@@ -574,7 +603,8 @@ main{zoom:var(--zoom,1)}
         <div class="rw sm" id="ab-liai"></div>
         <p class="note">La liaison et l'explication de la fermeture du son sont des compléments ajoutés aux fiches d'origine.</p></div></div>
 
-    <div class="ab-sec"><h2>8 · Je m'entraîne à lire</h2><p class="lead">Une syllabe s'affiche : choisis sa prononciation.</p><div class="panel" id="ab-quiz"></div></div>
+    <div class="ab-sec"><h2>8 · Je m'entraîne à lire</h2><p class="lead">Une syllabe s'affiche : choisis sa prononciation.</p><div class="panel" id="ab-quiz"></div>
+      <div class="panel defi" id="ab-defi"></div></div>
     <div class="ab-sec" id="ab-espaces"><h2>9 · Les espaces dans une phrase (띄어쓰기)</h2>
       <p class="lead">En coréen, on met un espace entre chaque « bloc » de la phrase. Un bloc = un mot + tout ce qui s'y colle.</p>
       <div class="card" style="margin-top:12px"><p class="rule">Ce qui se <b>colle</b> (pas d'espace) : la particule au nom (저<b>는</b>, 식당<b>에서</b>), la terminaison au verbe (먹<b>었어요</b>), 이에요 / 예요 au nom (학생<b>이에요</b>).</p>
@@ -1028,20 +1058,20 @@ function rpInit(){
 abInit();
 /* ---------- grammaire ---------- */
 const REVU={1:'29/11/2026',6:'29/11/2026',8:'29/11/2026',9:'29/11/2026',10:'29/11/2026',11:'29/11/2026',14:'29/11/2026',15:'29/11/2026',16:'29/11/2026',17:'29/11/2026',3:'29/11/2026',20:'29/11/2026',21:'29/11/2026'};
-const NOUV={55:'30/11',56:'30/11',111:'02/12',70:'08/12'},MAJF={19:'08/12',5:'08/12',8:'08/12',63:'08/12',2:'30/11',32:'30/11',26:'30/11',58:'30/11',71:'30/11',79:'30/11',40:'07/12',21:'07/12',27:'07/12',65:'07/12',18:'08/12'};
+const NOUV={55:'30/11',56:'30/11',111:'02/12',70:'08/12'},MAJF={21:'09/12',27:'09/12',19:'08/12',5:'08/12',8:'08/12',63:'08/12',2:'30/11',32:'30/11',26:'30/11',58:'30/11',71:'30/11',79:'30/11',40:'07/12',65:'07/12',18:'08/12'};
 const revTag=n=>(NOUV[n]?`<span class="rev nouv" title="Nouvelle fiche du ${NOUV[n]}">🆕 nouvelle ${NOUV[n]}</span>`:'')+(MAJF[n]?`<span class="rev maj2" title="Complétée le ${MAJF[n]}">↻ complétée ${MAJF[n]}</span>`:'')+(REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'');
 let curCard=null,gPart='all';
 const isMaj=n=>!!(NOUV[n]||MAJF[n]||REVU[n]);
 function gNav(){
   const o=(v,l)=>`<option value="${v}"${gPart===v?' selected':''}>${l}</option>`;
-  $('#gnav').innerHTML=o('all','Tous les thèmes')+o('maj','🆕 Mises à jour')+o('f101','Particule ou terminaison ?')
+  $('#gnav').innerHTML=o('all','Tous les thèmes')+o('maj','🆕 Mises à jour')+o('f101','Particule ou terminaison ?')+o('lvN1','Niveau 1 (N1)')+o('lvN2','Niveau 2 (N2)')+o('lvN3','Niveau 3 (N3)')
     +D.parts.filter(p=>p.letter!=='+').map(p=>o(p.letter,`${esc(p.letter)} · ${esc(p.name)}`)).join('')+o('conj','+ Conjugaison');
 }
 function gList(){
   const q=norm($('#gq').value.trim()),min=0;
   let html='';
-  D.parts.filter(p=>p.letter!=='+'&&(gPart==='all'||gPart==='maj'||gPart===p.letter)).forEach(p=>{
-    const cs=D.cards.filter(c=>c.part===p.letter&&c.st>=min&&(gPart!=='maj'||isMaj(c.n))&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
+  D.parts.filter(p=>p.letter!=='+'&&(gPart==='all'||gPart==='maj'||gPart.startsWith('lv')||gPart===p.letter)).forEach(p=>{
+    const cs=D.cards.filter(c=>c.part===p.letter&&c.st>=min&&(gPart!=='maj'||isMaj(c.n))&&(!gPart.startsWith('lv')||(c.lv||[]).includes(gPart.slice(2)))&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
     if(!cs.length)return;
     html+=`<p class="ph">${esc(p.letter)} · ${esc(p.name)}</p>`+cs.map(c=>`<button class="gi${c.n===curCard?' on':''}" data-n="${c.n}"><span class="n">${c.n}</span><span class="t"><b>${esc(c.ko)}</b><span>${esc(c.fr)}</span>${revTag(c.n)}</span><span class="st">${stars(c.st)}</span></button>`).join('');
   });
@@ -1236,7 +1266,7 @@ function qShow(){
 
 /* ---------- recherche globale ---------- */
 /* mots-clés : ce que l'on cherche en français → la fiche qui répond */
-const KEYS={70:'au sujet de concernant a propos de sur parler de',6:'sujet qui est-ce qui',7:'theme quant a contraste',8:'cod complement objet quoi',9:'a au destination lieu temps heure',10:'lieu action provenance venir de',11:'aussi egalement non plus meme',14:'de possession appartenance',12:'et avec',15:'de a depuis jusqu a jusqu\'a debut fin',16:'vers direction moyen en par avec cause transformation choix',13:'a quelqu\'un destinataire donner',17:'seulement juste ne que que ca',18:'comme que comparaison ressembler',3:'etre ce n\'est pas',4:'il y a avoir se trouver',19:'ce cet cette ici la la-bas comme ca',2:'familier poli formel tutoyer vouvoyer niveau langage style ecrit',20:'respect politesse honorifique',38:'imperatif ordre faites',39:'s\'il vous plait demande pouvez-vous',41:'promesse je vais je m\'en occupe',40:'proposition on ca te dit',42:'et si suggestion pourquoi pas',37:'question interrogatif qui quoi ou quand pourquoi comment combien',43:'n\'est-ce pas bien sur',34:'negation ne pas pas encore ne pas pouvoir',35:'ne faites pas interdiction ne pas',36:'jamais rien pas vraiment pas du tout',44:'vouloir envie desirer',45:'pouvoir possible capacite',48:'savoir faire',46:'devoir il faut obligation',47:'permission interdit on peut il ne faut pas',21:'connecteur connecteurs et mais donc ou ou bien alors pourtant quand meme parce que cependant',22:'et et puis',23:'mais',27:'mais or au fait contexte',24:'donc parce que cause',31:'du coup',28:'parce que a cause de car',32:'puisque alors',25:'si condition quand',26:'ou ou bien choix choisir alternative soit',29:'en meme temps pendant que tout en',30:'et ensuite',52:'quand lorsque moment',50:'avant avant de',51:'apres apres avoir',53:'pendant pendant que',49:'nombres nombre compter chiffres',54:'frequence souvent fois',57:'pour aller pour venir pour but',58:'afin de pour but',59:'intention compter faire avoir l\'intention',61:'penser faire peut-etre hesiter',60:'decider decision',71:'deja experience jamais',74:'fini completement regret soulagement',73:'a l\'avance laisser',72:'etat etre assis',75:'failli presque',76:'apporter rapporter',62:'adjectif devant nom',64:'que qui relative passe futur',63:'plus que comparaison',65:'le fait de nominalisation aimer faire',67:'facile difficile commencer',68:'avoir l\'air sembler',66:'devenir changement',69:'finir par en venir a',77:'exclamation constat oh',78:'mourir de tres trop',79:'expressions tournures',33:'au lieu de a la place en echange en revanche',55:'depuis ca fait duree combien de temps',56:'autant que ca beaucoup surprise',111:'encore de nouveau a nouveau refaire recommencer corriger reprendre une fois de plus re repeter'};
+const KEYS={70:'au sujet de concernant a propos de sur parler de',6:'sujet qui est-ce qui',7:'theme quant a contraste',8:'cod complement objet quoi',9:'a au destination lieu temps heure',10:'lieu action provenance venir de',11:'aussi egalement non plus meme',14:'de possession appartenance',12:'et avec',15:'de a depuis jusqu a jusqu\'a debut fin',16:'vers direction moyen en par avec cause transformation choix',13:'a quelqu\'un destinataire donner',17:'seulement juste ne que que ca',18:'comme que comparaison ressembler',3:'etre ce n\'est pas',4:'il y a avoir se trouver',19:'ce cet cette ici la la-bas comme ca',2:'familier poli formel tutoyer vouvoyer niveau langage style ecrit',20:'respect politesse honorifique',38:'imperatif ordre faites',39:'s\'il vous plait demande pouvez-vous',41:'promesse je vais je m\'en occupe',40:'proposition on ca te dit',42:'et si suggestion pourquoi pas',37:'question interrogatif qui quoi ou quand pourquoi comment combien',43:'n\'est-ce pas bien sur',34:'negation ne pas pas encore ne pas pouvoir',35:'ne faites pas interdiction ne pas',36:'jamais rien pas vraiment pas du tout',44:'vouloir envie desirer',45:'pouvoir possible capacite',48:'savoir faire',46:'devoir il faut obligation',47:'permission interdit on peut il ne faut pas',21:'connecteur connecteurs et mais donc ou ou bien alors pourtant quand meme parce que cependant au fait',22:'et et puis',23:'mais',27:'virgule et mais decor contexte poser le decor',24:'donc parce que cause',31:'du coup',28:'parce que a cause de car',32:'puisque alors',25:'si condition quand',26:'ou ou bien choix choisir alternative soit',29:'en meme temps pendant que tout en',30:'et ensuite',52:'quand lorsque moment',50:'avant avant de',51:'apres apres avoir',53:'pendant pendant que',49:'nombres nombre compter chiffres',54:'frequence souvent fois',57:'pour aller pour venir pour but',58:'afin de pour but',59:'intention compter faire avoir l\'intention',61:'penser faire peut-etre hesiter',60:'decider decision',71:'deja experience jamais',74:'fini completement regret soulagement',73:'a l\'avance laisser',72:'etat etre assis',75:'failli presque',76:'apporter rapporter',62:'adjectif devant nom',64:'que qui relative passe futur',63:'plus que comparaison',65:'le fait de nominalisation aimer faire',67:'facile difficile commencer',68:'avoir l\'air sembler',66:'devenir changement',69:'finir par en venir a',77:'exclamation constat oh',78:'mourir de tres trop',79:'expressions tournures',33:'au lieu de a la place en echange en revanche',55:'depuis ca fait duree combien de temps',56:'autant que ca beaucoup surprise',111:'encore de nouveau a nouveau refaire recommencer corriger reprendre une fois de plus re repeter'};
 const rxEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const koForms=k=>{const b=String(k).replace(/[RVAN]-|N(?=[(가-힣])/g,'');return b+' '+b.replace(/\((.*?)\)/g,'$1')+' '+b.replace(/\(.*?\)/g,'')};
 function search(){
@@ -1277,7 +1307,7 @@ let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(()=>
     if(v==='f101'){gPart='all';gNav();gList();location.hash='fiche-101';return}
     if(v==='conj'){gPart='all';gNav();location.hash='regles';return}
     gPart=v;gList();
-    const first=D.cards.find(c=>gPart==='all'?false:gPart==='maj'?isMaj(c.n):c.part===gPart);
+    const first=D.cards.find(c=>gPart==='all'?false:gPart==='maj'?isMaj(c.n):gPart.startsWith('lv')?(c.lv||[]).includes(gPart.slice(2)):c.part===gPart);
     if(innerWidth>=900){if(first)location.hash='fiche-'+first.n}
     else $('#glist').scrollIntoView({behavior:'smooth',block:'start'});
     $('#glist').scrollTop=0});
@@ -1440,6 +1470,96 @@ function voyInit(){
   vyQuiz();
 }
 voyInit();
+
+/* ===== Niveaux et parcours (guide, ne bloque jamais) ===== */
+const NIV={
+ decouvre:{t:'🌱 Je découvre',d:'Je ne lis pas encore le hangeul',steps:[
+  ['#alphabet','Les lettres du hangeul','consonnes, voyelles, former une syllabe'],
+  ['#alphabet@ab-defi','Le défi hangeul','10 sons à reconnaître à l\'écoute'],
+  ['#voyage','Ton voyage en Corée','des phrases toutes prêtes à montrer'],
+  ['#fiche-1','Fiche 1 · L\'ordre de la phrase','le verbe toujours à la fin'],
+  ['#fiche-3','Fiche 3 · 이다','être (quelque chose)']]},
+ debute:{t:'📖 Je débute',d:'Je lis le hangeul, je connais quelques mots',steps:[
+  ['#fiche-1','Fiche 1 · L\'ordre de la phrase',''],
+  ['#fiche-2','Fiche 2 · Les niveaux de langage','반말 · 해요체 · 합니다체'],
+  ['#fiche-3','Fiche 3 · 이다 / 아니다',''],
+  ['#fiche-4','Fiche 4 · 있다 / 없다',''],
+  ['#fiche-5','Fiche 5 · Les particules','le tableau récap'],
+  ['#reviser','Cartes mémoire','les mots du lexique'],
+  ['#quiz','Un quiz de 10 questions','']]},
+ progresse:{t:'🚶 Je progresse',d:'Je suis des cours, niveau 1 ou 2',steps:[
+  ['#grammaire@lvN1','Les fiches de niveau 1','dans l\'ordre d\'apprentissage'],
+  ['#grammaire@lvN2','Les fiches de niveau 2',''],
+  ['#regles','Transformer un verbe','le mémo de conjugaison'],
+  ['#reviser','Cartes mémoire',''],
+  ['#quiz','Un quiz de 10 questions','']]},
+ revise:{t:'🔁 Je révise',d:'Je connais déjà les bases',steps:[
+  ['#grammaire@maj','Les mises à jour','fiches nouvelles ou complétées'],
+  ['#grammaire@lvN3','Les fiches de niveau 3',''],
+  ['#regles','Transformer un verbe','le mémo de conjugaison'],
+  ['#quiz','Un quiz de 10 questions','']]}
+};
+function parcoursRender(){
+  const z=$('#parcours');if(!z)return;const lv=store.get('niveau','');
+  if(store.get('niveauPlusTard',false)&&!lv){z.innerHTML=`<div class="prow"><button class="linkbtn" id="pchoose">🧭 Choisir mon niveau pour avoir un parcours conseillé</button></div>`;$('#pchoose').onclick=()=>{store.set('niveauPlusTard',false);parcoursRender()};return}
+  if(!lv||!NIV[lv]){
+    z.innerHTML=`<h2>Où en es-tu en coréen ?</h2><p class="lead">Choisis, et l'appli te conseille par où commencer. Tout reste accessible, et tu peux changer quand tu veux.</p>
+     <div class="niv">${Object.entries(NIV).map(([k,v])=>`<button type="button" data-niv="${k}"><b>${v.t}</b><span>${v.d}</span></button>`).join('')}</div>
+     <div class="prow"><button class="linkbtn" id="plater">Plus tard</button></div>`;
+    z.querySelectorAll('[data-niv]').forEach(b=>b.onclick=()=>{store.set('niveau',b.dataset.niv);parcoursRender()});
+    $('#plater').onclick=()=>{store.set('niveauPlusTard',true);parcoursRender()};return}
+  const N=NIV[lv],vu=store.get('parcoursVu',{});let next=-1;
+  N.steps.forEach((st,i)=>{if(next<0&&!vu[lv+i])next=i});
+  z.innerHTML=`<h2>Ton parcours · ${N.t}</h2><p class="lead">Les étapes conseillées, dans l'ordre. Touche une étape pour y aller.</p>
+   <ol class="steps">${N.steps.map((st,i)=>`<li><a href="${st[0].split('@')[0]}" data-go="${st[0]}" data-i="${i}" class="${vu[lv+i]?'done':''}${i===next?' next':''}"><span class="i">${vu[lv+i]?'✓':i+1}</span><span><b>${esc(st[1])}</b>${st[2]?`<small>${esc(st[2])}</small>`:''}</span></a></li>`).join('')}</ol>
+   <div class="prow">${store.get('defiOK',false)?'<span class="badge-ok" style="color:var(--ok);font-weight:700">🏅 Je lis le hangeul</span>':''}<button class="linkbtn" id="pchg">Changer de niveau</button></div>`;
+  z.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{const v=store.get('parcoursVu',{});v[lv+a.dataset.i]=1;store.set('parcoursVu',v);
+    const [h,x]=a.dataset.go.split('@');
+    if(x){e.preventDefault();location.hash=h.slice(1);setTimeout(()=>{
+      if(x.startsWith('ab-')){const el=document.getElementById(x);if(el)el.scrollIntoView({behavior:'smooth'})}
+      else{const sel=$('#gnav');if(sel){sel.value=x;sel.dispatchEvent(new Event('change'))}}},350)}});
+  $('#pchg').onclick=()=>{store.set('niveau','');parcoursRender()};
+}
+/* ===== Défi hangeul : validé à l'écoute, la voix sert seulement à s'entraîner ===== */
+const DEFI_MOTS=['가','나','다','라','마','바','사','아','자','하','고','노','도','모','보','소','오','조','구','누','무','부','수','우','주','거','너','머','서','어','저','기','니','미','시','이','지','우유','엄마','아빠','나무','바다','모자','하나','두부','오이','아이','여우'];
+const near=w=>{const pool=DEFI_MOTS.filter(x=>x!==w&&x.length===w.length);
+  const same=pool.filter(x=>jamo(x).filter((c,i)=>c===jamo(w)[i]).length>=jamo(w).length-1);
+  const pick=[...(same.length>=2?same:pool)].sort(()=>Math.random()-.5).slice(0,2);return [w,...pick].sort(()=>Math.random()-.5)};
+let DF=null;
+function defiRender(){
+  const z=$('#ab-defi');if(!z)return;
+  if(!DF){z.innerHTML=`<h3>🏅 Le défi hangeul</h3><p class="note">10 sons : écoute, puis touche la syllabe ou le mot que tu entends. 8 bonnes réponses ou plus = « Je lis le hangeul ». Si tu veux, tu peux aussi t'entraîner à le dire au micro : ça ne compte pas dans le score.</p>
+    ${store.get('defiOK',false)?'<p class="badge-ok">✓ Défi déjà réussi : tu lis le hangeul !</p>':''}<button class="btn" id="dgo">${store.get('defiOK',false)?'Le refaire':'Commencer le défi'}</button>`;
+    $('#dgo').onclick=()=>{try{if(!voicesReady)vInit()}catch(e){}if(!voice){$('#ab-defi').insertAdjacentHTML('beforeend','<p class="note" style="margin-top:10px">⚠ Ce défi se fait à l\'écoute, et cet appareil n\'a pas de voix coréenne. Ouvre l\'appli dans Chrome ou Edge, ou ajoute la voix coréenne dans les réglages de ton appareil. En attendant, entraîne-toi avec « Je m\'entraîne à lire » juste au-dessus : il ne demande pas de son.</p>');return}DF={list:[...DEFI_MOTS].sort(()=>Math.random()-.5).slice(0,10),i:0,ok:0};defiQ()};return}
+}
+function defiQ(){
+  const z=$('#ab-defi');const w=DF.list[DF.i];const opts=near(w);DF.answered=false;
+  z.innerHTML=`<h3>🏅 Le défi hangeul · ${DF.i+1} / 10</h3><div class="bar"><i style="width:${DF.i*10}%"></i></div>
+   <div class="prow"><button class="btn" id="dplay">${sayIcon} Écouter</button><span class="note">Tu peux réécouter autant que tu veux.</span></div>
+   <div class="opts">${opts.map(o=>`<button type="button" data-o="${o}" lang="ko">${o}</button>`).join('')}</div><div id="dfb"></div>`;
+  $('#dplay').onclick=()=>speak(w);setTimeout(()=>speak(w),250);
+  z.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(DF.answered)return;DF.answered=true;const good=b.dataset.o===w;if(good)DF.ok++;
+    b.classList.add(good?'ok':'ko');if(!good)z.querySelector(`[data-o="${w}"]`).classList.add('ok');
+    $('#dfb').innerHTML=`<p><b>${good?'✓ Bravo !':'✗ C\'était '+w+'.'}</b></p><div class="prow">${SR?'<button class="btn alt" id="dsay">🎤 M\'entraîner à le dire</button>':''}<button class="btn" id="dnext">${DF.i<9?'Suivant →':'Voir mon résultat'}</button></div><div id="dsout"></div>`;
+    if(SR)$('#dsay').onclick=()=>defiSay(w);
+    $('#dnext').onclick=()=>{DF.i++;DF.i<10?defiQ():defiEnd()}})
+}
+function defiSay(w){
+  const out=$('#dsout');try{const r=new SR();r.lang='ko-KR';r.maxAlternatives=5;out.innerHTML='<p class="note">🎙️ Je t\'écoute…</p>';
+   r.onresult=e=>{const alts=[...e.results[0]].map(a=>a.transcript.replace(/[^가-힣]/g,''));const sc=Math.max(...alts.map(a=>pScore(w,a)),0);
+     out.innerHTML=sc>=.99?'<p class="note">✓ Bien reconnu !</p>':'<p class="note">Pas reconnu cette fois. Ce n\'est pas grave : le micro et le navigateur se trompent souvent sur un mot court. Réessaie ou passe à la suite.</p>'};
+   r.onerror=()=>{out.innerHTML='<p class="note">Le micro n\'est pas disponible ici. Ce n\'est pas grave : continue le défi.</p>'};r.start()}catch(e){out.innerHTML='<p class="note">Le micro n\'est pas disponible ici. Continue le défi.</p>'}
+}
+function defiEnd(){
+  const z=$('#ab-defi'),ok=DF.ok;DF=null;
+  if(ok>=8){store.set('defiOK',true);if(!store.get('niveau','')||store.get('niveau','')==='decouvre'){}}
+  z.innerHTML=`<h3>🏅 Résultat : ${ok} / 10</h3>`+(ok>=8?`<p class="badge-ok">🎉 Bravo, tu lis le hangeul !</p><p>Étape suivante conseillée : le parcours <b>📖 Je débute</b> (l'ordre de la phrase, 이다, 있다, les particules).</p><div class="prow"><button class="btn" id="dlv">Passer au parcours « Je débute »</button><button class="btn alt" id="dagain">Refaire le défi</button></div>`
+   :`<p>Bien joué ! Continue à t'entraîner avec la section « Je m'entraîne à lire » juste au-dessus, puis refais le défi quand tu veux. <b>Rien n'est bloqué</b> : tu peux aussi aller voir la grammaire dès maintenant.</p><div class="prow"><button class="btn" id="dagain">Refaire le défi</button></div>`);
+  $('#dagain').onclick=()=>{DF={list:[...DEFI_MOTS].sort(()=>Math.random()-.5).slice(0,10),i:0,ok:0};defiQ()};
+  const l=$('#dlv');if(l)l.onclick=()=>{store.set('niveau','debute');store.set('niveauPlusTard',false);parcoursRender();location.hash='accueil';setTimeout(()=>{const p=$('#parcours');if(p)p.scrollIntoView({behavior:'smooth'})},300)};
+  parcoursRender();
+}
+try{parcoursRender();defiRender()}catch(e){console.error(e)}
 }
 </script>
 </body>
