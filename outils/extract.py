@@ -82,9 +82,9 @@ def k(s): return next(v for kk,v in chunks.items() if kk.startswith(s))
 def fichelinks(h): return re.sub(r'<td class="n">([\d ·]+)</td>',lambda m:'<td class="n">'+' · '.join('fiche '+n for n in re.findall(r'\d+',m.group(1)))+'</td>',h)
 intro=chunks['intro'].replace('class="rl"','class="rule"')
 nat_body=re.sub(r'<div class="head">.*?</div>','',nature,count=1,flags=re.S)
-newpart={'id':'M','letter':'M','name':'Mécanique des mots','sub':'reconnaître et transformer'}
+newpart={'id':'MEC','letter':'⚙','name':'Mécanique des mots','sub':'reconnaître et transformer'}
 parts.insert(len(parts)-1,newpart)  # avant la conjugaison (+)
-mk=lambda n,i,ko,fr,nat,lv,st,h:{'id':i,'n':n,'ko':ko,'fr':fr,'nat':nat,'lv':lv,'st':st,'part':'M','html':h,'text':BeautifulSoup(h,'html.parser').get_text(' ',strip=True)[:4000]}
+mk=lambda n,i,ko,fr,nat,lv,st,h:{'id':i,'n':n,'ko':ko,'fr':fr,'nat':nat,'lv':lv,'st':st,'part':'MEC','html':h,'text':BeautifulSoup(h,'html.parser').get_text(' ',strip=True)[:4000]}
 new=[
  mk(101,'gnature','Particule · terminaison · construction','comment reconnaître une syntaxe',['Règle'],['N1','N2'],3,nat_body),
  mk(102,'gxform','Transformer un verbe ou un adjectif','décrire un nom · en faire un nom · poser le contexte',['Règle'],['N1','N2'],3,

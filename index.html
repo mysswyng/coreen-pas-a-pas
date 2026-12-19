@@ -20,9 +20,9 @@
    LAYOUT: barre d'onglets + recherche en haut, une vue à la fois, listes + fiche détaillée côte à côte au-dessus de 900px. */
 :root{color-scheme:light dark;
 --bg:light-dark(#faf7ef,#121816);--paper:light-dark(#f1ebdd,#1b2421);--ink:light-dark(#1d1d1b,#ece7dc);--mut:light-dark(#5e5a50,#a7a294);
---line:light-dark(#e2dac8,#2c3a36);--blue:light-dark(#2e6b5e,#7fc7b2);--blue-s:light-dark(#e2eee8,#1c332e);--red:light-dark(#c43d2e,#ff8b78);--red-s:light-dark(#f8e3de,#3b201b);--solid:light-dark(#2e6b5e,#24574c);--solid2:light-dark(#c43d2e,#b3392b);--gold:light-dark(#b8860b,#e9b949);
---warn:light-dark(#9a6700,#f0c45a);--warn-s:light-dark(#f8ecc4,#3a2f12);--ok:light-dark(#137a4b,#6fd6a3);--ok-s:light-dark(#e3f5ec,#123226);
---n1:light-dark(#1f7a72,#7fd1c7);--n2:light-dark(#7a3fa8,#c9a2ea);--n3:light-dark(#b0306a,#f29bc0);
+--line:light-dark(#e2dac8,#2c3a36);--blue:light-dark(#2e6b5e,#7fc7b2);--blue-s:light-dark(#e2eee8,#1c332e);--red:light-dark(#b3372a,#ff8b78);--red-s:light-dark(#f8e3de,#3b201b);--solid:light-dark(#2e6b5e,#24574c);--solid2:light-dark(#c43d2e,#b3392b);--gold:light-dark(#86620a,#e9b949);
+--warn:light-dark(#7a5200,#f0c45a);--warn-s:light-dark(#f8ecc4,#3a2f12);--ok:light-dark(#137a4b,#6fd6a3);--ok-s:light-dark(#e3f5ec,#123226);--card:light-dark(#ffffff,#22302c);
+--n1:light-dark(#17605a,#7fd1c7);--n2:light-dark(#6a3394,#c9a2ea);--n3:light-dark(#962858,#f29bc0);
 --disp:"Archivo Black","Black Han Sans","IBM Plex Sans KR",system-ui,sans-serif;--body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 .pl{display:inline-block;font-size:11.5px;line-height:1.35;padding:0 6px;border-radius:999px;background:var(--warn-s);color:var(--warn);border:1px solid var(--warn);font-weight:700;white-space:nowrap;vertical-align:1px}
@@ -180,7 +180,7 @@ footer .copy{display:inline-block;margin-top:8px;font-size:12px}
 /* alphabet */
 .ab-sec{margin-top:34px}
 .ab-grp{margin-top:44px;padding:10px 14px;border-radius:12px;background:var(--ok-s);border-left:5px solid var(--ok)}.ab-grp h2.grp{margin:0 0 2px;font-size:24px}.ab-grp .lead{margin:0}
-.prof{background:var(--blue-s);border:2px solid var(--blue);border-radius:10px;padding:10px 14px;margin:12px 0}.prof .pt{color:var(--blue)}
+.prof{background:color-mix(in srgb,var(--n2) 12%,var(--bg));border:2px solid var(--n2);border-left-width:6px;border-radius:10px;padding:10px 14px;margin:12px 0}.prof .pt{color:var(--n2)}
 .sx{white-space:nowrap;display:inline-block;margin:2px 0}
 .sblk{margin-top:14px}.sblk h3{font-size:17px;margin:0 0 8px}.srow{display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;padding:5px 0;border-top:1px dashed var(--line)}.srow .sk{font-weight:700;font-size:17px;color:var(--ink)}.srow .sx{margin-right:10px}.sx .pr{color:var(--red)}
 .ab-sec>h2{margin-bottom:6px}
@@ -276,13 +276,13 @@ footer .copy{display:inline-block;margin-top:8px;font-size:12px}
 .vy-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .vp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
 .vp .k{font-family:var(--kfont);font-size:calc(22px*var(--zoom,1));font-weight:600;line-height:1.3}
-.vp .f{display:block;font-size:15px;color:var(--mute,#5a6378)}
+.vp .f{display:block;font-size:15px;color:var(--mut)}
 .vp .say{width:42px;height:42px}
 .vp .show{min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;white-space:nowrap}
 .vp .slots{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .vp .slots .chip{min-height:30px;font-size:13px;padding:0 10px}
-.vp mark.slot{background:var(--gold,#e8b53a);color:#1d1d1d;border-radius:6px;padding:0 4px}
-.vy-hear{margin-top:10px;font-size:15px}.vy-hear summary{cursor:pointer;font-weight:600;color:var(--solid)}
+.vp mark.slot{background:var(--warn-s);color:var(--ink);box-shadow:inset 0 -2px 0 var(--warn);border-radius:6px;padding:0 4px}
+.vy-hear{margin-top:10px;font-size:15px}.vy-hear summary{cursor:pointer;font-weight:600;color:var(--blue)}
 .vy-hear .vp{background:transparent;border-style:dashed}
 .vy-tip{background:var(--bg);border:1.5px solid var(--line);border-left:5px solid var(--solid);border-radius:12px;padding:12px 14px;margin-top:10px}
 .vy-tip b{display:block;margin-bottom:4px}
@@ -316,16 +316,16 @@ footer .copy{display:inline-block;margin-top:8px;font-size:12px}
 .deco h3{margin:0 0 4px}.dline{margin-top:14px}
 .dblocks{display:flex;flex-wrap:wrap;gap:6px}
 .dblk{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--rc);border-top-width:6px;border-radius:10px;background:var(--bg);padding:6px 10px;cursor:pointer;font-family:inherit;color:var(--ink)}
-.dblk .dk{font-family:var(--kfont);font-size:calc(21px*var(--zoom,1))}.dblk .dk b{color:var(--rc);filter:brightness(.9)}
-.dblk .dr{font-size:12px;font-weight:700;color:var(--rc)}
+.dblk .dk{font-family:var(--kfont);font-size:calc(21px*var(--zoom,1))}.dblk .dk b{color:light-dark(color-mix(in srgb,var(--rc) 78%,#000),color-mix(in srgb,var(--rc) 45%,#fff))}
+.dblk .dr{font-size:12px;font-weight:700;color:light-dark(color-mix(in srgb,var(--rc) 78%,#000),color-mix(in srgb,var(--rc) 45%,#fff))}
 .dfr{margin:6px 0 0;font-size:15px;color:var(--mut,#5a6378)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .dblk .dr,:root:not([data-theme=light]) .dblk .dk b{filter:brightness(1.6)}}:root[data-theme=dark] .dblk .dr,:root[data-theme=dark] .dblk .dk b{filter:brightness(1.6)}
+
 .spl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;margin-top:12px}
 .blks{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px 0}
 .blk{display:inline-flex;flex-direction:column;align-items:center;border:2px solid var(--solid);border-radius:10px;background:var(--bg);padding:4px 10px}
 .blk .bk{font-family:var(--kfont);font-size:calc(21px*var(--zoom,1));word-break:keep-all;white-space:nowrap}.blk .bk b{color:var(--red)}
 .blk .bl{font-size:11px;font-weight:600;color:var(--mut)}
-.gap{display:inline-flex;align-items:center;justify-content:center;min-width:26px;margin:0 3px;color:var(--gold);font-weight:800;font-size:18px;background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:6px}
+.gap{display:inline-flex;align-items:center;justify-content:center;min-width:26px;margin:0 3px;color:var(--warn);font-weight:800;font-size:18px;background:color-mix(in srgb,var(--warn) 16%,transparent);border-radius:6px}
 .tabwrap{position:relative}
 .tabarr{position:absolute;top:0;bottom:0;z-index:2;width:34px;border:0;color:#fff;font-size:26px;font-weight:700;cursor:pointer;padding:0}
 .tabarr.l{left:-6px;background:linear-gradient(90deg,var(--solid) 55%,transparent)}
@@ -401,12 +401,12 @@ main{zoom:var(--zoom,1)}
 .niv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .niv button{text-align:left;border:1.5px solid var(--line);background:var(--card,#fff);border-radius:12px;padding:10px 12px;cursor:pointer;font:inherit;color:inherit}
 .niv button:hover,.niv button:focus-visible{border-color:var(--red)}
-.niv b{display:block;font-size:16px}.niv span{font-size:13px;color:var(--muted)}
+.niv b{display:block;font-size:16px}.niv span{font-size:13px;color:var(--mut)}
 .steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .steps a{display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card,#fff)}
 .steps a .i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--line)}
-.steps a.done .i{background:var(--ok);color:#fff}.steps a.next{border-color:var(--red);border-width:2px}
-.steps a small{display:block;color:var(--muted);font-size:12.5px}
+.steps a.done .i{background:var(--ok);color:var(--bg)}.steps a.next{border-color:var(--red);border-width:2px}.steps a .nx{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:999px;background:var(--red);color:var(--bg);vertical-align:2px}
+.steps a small{display:block;color:var(--mut);font-size:12.5px}
 .prow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .linkbtn{background:none;border:0;padding:0;color:var(--red);text-decoration:underline;cursor:pointer;font:inherit;font-size:14px}
 .defi h3{margin:0 0 6px}.defi .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
@@ -462,7 +462,14 @@ main{zoom:var(--zoom,1)}
         <p class="hint">Touche la carte pour la retourner · <span class="fl" id="d-next">un autre mot</span> · <span class="fl" id="d-say">écouter</span></p>
       </div>
     </div>
-    <details class="maj" open><summary>🆕 Mises à jour du 16/12/2026</summary>
+    <details class="maj" open><summary>🆕 Mises à jour du 19/12/2026</summary>
+      <ul><li><b>La négation</b> (tes notes de cours) : <a href="#fiche-34">34 · 안 · 못 · 아직 안 / 못</a> (choix ou empêchement, forme longue -지 않다, toutes les façons de dire non) et <a href="#fiche-36">36 · 별로 · 전혀 · 아무것도</a> (별로예요 = pas terrible, 네 à une question négative).</li>
+      <li><b>Proposer, demander, promettre</b> (tes notes) : <a href="#fiche-39">39 · R-아/어 주다 · 주세요 · 줄까요?</a> (faire pour qqn, demander avec 좀, proposer « voulez-vous que je… ? »), <a href="#fiche-40">40 · -을까요? / -을래요?</a> (qui fait l'action ?), <a href="#fiche-41">41 · -을게요</a> (« t'inquiète, je le fais »).</li>
+      <li><a href="#fiche-35">35 · -지 마세요 · -지 말고 · N 말고</a> : « pas ça… mais » (커피 말고 물 주세요, 걱정하지 말고 힘내세요!).</li>
+      <li>Nouveaux thèmes <b>M · Supposer, souhaiter, justifier, enchaîner</b> (<a href="#fiche-82">82</a> à <a href="#fiche-85">85</a> : 것 같다, -았/었으면 좋겠다, -(으)니까, -고 나서) et <b>N · Rapporter et s'étonner</b> (<a href="#fiche-86">86 · -다고 하다</a>, <a href="#fiche-87">87 · -구나</a>). Fiches 18, 21, 24, 39, 40, 63, 76, 77 et 79 complétées.</li>
+      <li><b>Couleurs plus lisibles</b>, en fond clair comme en fond foncé : les étapes du parcours se lisent bien, et tous les textes ont un contraste suffisant (aussi pour les personnes qui distinguent mal les couleurs). L'étape à faire porte l'étiquette « ▶ à faire ».</li><li>Fiche 32 : l'encadré « 📌 Remarque du professeur » passe en violet, pour bien le distinguer.</li></ul>
+    </details>
+    <details class="maj"><summary>🆕 Mises à jour du 16/12/2026</summary>
       <ul>
         <li><b>Alphabet réorganisé</b> en trois parties : <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-g-ecrire').scrollIntoView(),300)">✍️ Écrire</a> · <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-g-lire').scrollIntoView(),300)">👀 Lire et prononcer</a> · <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-g-parler').scrollIntoView(),300)">🗣️ Parler</a>.</li>
         <li>Nouveau : <a href="#alphabet" onclick="setTimeout(()=>document.getElementById('ab-sons').scrollIntoView(),300)">9 · Le son change selon la lettre qui suit</a> (먹는 [멍는], 좋아요 [조아요], 학교 [학꾜]…), avec écoute.</li>
@@ -1105,20 +1112,20 @@ function rpInit(){
 abInit();
 /* ---------- grammaire ---------- */
 const REVU={1:'29/11/2026',6:'29/11/2026',8:'29/11/2026',9:'29/11/2026',10:'29/11/2026',11:'29/11/2026',14:'29/11/2026',15:'29/11/2026',16:'29/11/2026',17:'29/11/2026',3:'29/11/2026',20:'29/11/2026',21:'29/11/2026'};
-const NOUV={80:'11/12',81:'11/12',55:'30/11',56:'30/11',111:'02/12',70:'08/12'},MAJF={33:'16/12',32:'16/12',66:'16/12',68:'16/12',3:'10/12',4:'10/12',64:'11/12',21:'11/12',27:'12/12',24:'11/12',30:'11/12',31:'11/12',19:'08/12',5:'08/12',8:'08/12',63:'08/12',2:'30/11',32:'30/11',26:'30/11',58:'30/11',71:'30/11',79:'11/12',40:'07/12',65:'07/12',18:'08/12'};
+const NOUV={82:'18/12',83:'18/12',84:'18/12',85:'18/12',86:'18/12',87:'18/12',80:'11/12',81:'11/12',55:'30/11',56:'30/11',111:'02/12',70:'08/12'},MAJF={35:'19/12',39:'19/12',40:'19/12',41:'19/12',34:'19/12',36:'19/12',18:'18/12',63:'18/12',76:'18/12',77:'18/12',33:'16/12',32:'16/12',66:'16/12',68:'16/12',3:'10/12',4:'10/12',64:'11/12',21:'18/12',27:'12/12',24:'18/12',30:'11/12',31:'11/12',19:'08/12',5:'08/12',8:'08/12',2:'30/11',26:'30/11',58:'30/11',71:'30/11',79:'18/12',65:'07/12'};
 const revTag=n=>(NOUV[n]?`<span class="rev nouv" title="Nouvelle fiche du ${NOUV[n]}">🆕 nouvelle ${NOUV[n]}</span>`:'')+(MAJF[n]?`<span class="rev maj2" title="Complétée le ${MAJF[n]}">↻ complétée ${MAJF[n]}</span>`:'')+(REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'');
 let curCard=null,gPart='all';
 const isMaj=n=>!!(NOUV[n]||MAJF[n]||REVU[n]);
 function gNav(){
   const o=(v,l)=>`<option value="${v}"${gPart===v?' selected':''}>${l}</option>`;
   $('#gnav').innerHTML=o('all','Tous les thèmes')+o('maj','🆕 Mises à jour')+o('f101','Particule ou terminaison ?')+o('lvN1','Niveau 1 (N1)')+o('lvN2','Niveau 2 (N2)')+o('lvN3','Niveau 3 (N3)')
-    +D.parts.filter(p=>p.letter!=='+').map(p=>o(p.letter,`${esc(p.letter)} · ${esc(p.name)}`)).join('')+o('conj','+ Conjugaison');
+    +D.parts.filter(p=>p.letter!=='+').map(p=>o(p.id,`${esc(p.letter)} · ${esc(p.name)}`)).join('')+o('conj','+ Conjugaison');
 }
 function gList(){
   const q=norm($('#gq').value.trim()),min=0;
   let html='';
-  D.parts.filter(p=>p.letter!=='+'&&(gPart==='all'||gPart==='maj'||gPart.startsWith('lv')||gPart===p.letter)).forEach(p=>{
-    const cs=D.cards.filter(c=>c.part===p.letter&&c.st>=min&&(gPart!=='maj'||isMaj(c.n))&&(!gPart.startsWith('lv')||(c.lv||[]).includes(gPart.slice(2)))&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
+  D.parts.filter(p=>p.letter!=='+'&&(gPart==='all'||gPart==='maj'||gPart.startsWith('lv')||gPart===p.id)).forEach(p=>{
+    const cs=D.cards.filter(c=>c.part===p.id&&c.st>=min&&(gPart!=='maj'||isMaj(c.n))&&(!gPart.startsWith('lv')||(c.lv||[]).includes(gPart.slice(2)))&&(!q||norm(c.ko+' '+c.fr+' '+c.text).includes(q)));
     if(!cs.length)return;
     html+=`<p class="ph">${esc(p.letter)} · ${esc(p.name)}</p>`+cs.map(c=>`<button class="gi${c.n===curCard?' on':''}" data-n="${c.n}"><span class="n">${c.n}</span><span class="t"><b>${esc(c.ko)}</b><span>${esc(c.fr)}</span>${revTag(c.n)}</span><span class="st">${stars(c.st)}</span></button>`).join('');
   });
@@ -1127,10 +1134,10 @@ function gList(){
 function showCard(n,scroll){
   const c=D.cards.find(x=>x.n===n)||D.cards[0];curCard=c.n;
   const ci=D.cards.indexOf(c),prev=D.cards[ci-1],next=D.cards[ci+1];
-  const part=D.parts.find(p=>p.letter===c.part);
+  const part=D.parts.find(p=>p.id===c.part);
   $('#gcard').innerHTML=`<article class="card"><div class="chead"><span class="num">Fiche ${c.n} · ${esc(part.name)}</span><h2>${esc(c.ko)}</h2><span class="fr">${esc(c.fr)}</span>
   <div style="margin-top:8px">${prtBtn}${revTag(c.n)}${c.nat.map(x=>`<span class="nat">${esc(x)}</span>`).join('')}${lvTags(c.lv)} <span class="st">${stars(c.st)}</span></div></div>
-  ${linkFiches(c.html)}${decoHtml(c.n)}${c.part==='M'||c.part==='J'?'<p class="note">📘 Ces formes sont aussi dans l\'onglet Conjugaison : tout est réuni dans le mémo <a class="fl" href="#regles" onclick="setTimeout(()=>document.getElementById(\'tv\').scrollIntoView(),300)">Transformer un verbe</a> (onglet Conjugaison).</p>':''}
+  ${linkFiches(c.html)}${decoHtml(c.n)}${c.part==='MEC'||c.part==='J'?'<p class="note">📘 Ces formes sont aussi dans l\'onglet Conjugaison : tout est réuni dans le mémo <a class="fl" href="#regles" onclick="setTimeout(()=>document.getElementById(\'tv\').scrollIntoView(),300)">Transformer un verbe</a> (onglet Conjugaison).</p>':''}
   <div class="nav2">${prev?`<a class="btn alt" href="#fiche-${prev.n}">← ${prev.n}</a>`:'<span></span>'}${next?`<a class="btn alt" href="#fiche-${next.n}">${next.n} →</a>`:''}</div></article>`;
   addSay($('#gcard'));
   document.querySelectorAll('#glist .gi').forEach(b=>b.classList.toggle('on',+b.dataset.n===c.n));
@@ -1313,7 +1320,7 @@ function qShow(){
 
 /* ---------- recherche globale ---------- */
 /* mots-clés : ce que l'on cherche en français → la fiche qui répond */
-const KEYS={70:'au sujet de concernant a propos de sur parler de',6:'sujet qui est-ce qui',7:'theme quant a contraste',8:'cod complement objet quoi',9:'a au destination lieu temps heure',10:'lieu action provenance venir de',11:'aussi egalement non plus meme',14:'de possession appartenance',12:'et avec',15:'de a depuis jusqu a jusqu\'a debut fin',16:'vers direction moyen en par avec cause transformation choix',13:'a quelqu\'un destinataire donner',17:'seulement juste ne que que ca',18:'comme que comparaison ressembler',3:'etre ce n\'est pas',4:'il y a avoir se trouver',19:'ce cet cette ici la la-bas comme ca',2:'familier poli formel tutoyer vouvoyer niveau langage style ecrit',20:'respect politesse honorifique',38:'imperatif ordre faites',39:'s\'il vous plait demande pouvez-vous',41:'promesse je vais je m\'en occupe',40:'proposition on ca te dit',42:'et si suggestion pourquoi pas',37:'question interrogatif qui quoi ou quand pourquoi comment combien',43:'n\'est-ce pas bien sur',34:'negation ne pas pas encore ne pas pouvoir',35:'ne faites pas interdiction ne pas',36:'jamais rien pas vraiment pas du tout',44:'vouloir envie desirer',45:'pouvoir possible capacite',48:'savoir faire',46:'devoir il faut obligation',47:'permission interdit on peut il ne faut pas',21:'connecteur connecteurs et mais donc ou ou bien alors pourtant quand meme parce que cependant au fait',22:'et et puis',23:'mais',27:'virgule et mais decor contexte poser le decor',24:'donc parce que cause',31:'du coup',28:'parce que a cause de car',32:'puisque alors',25:'si condition quand',26:'ou ou bien choix choisir alternative soit',29:'en meme temps pendant que tout en',30:'et ensuite',52:'quand lorsque moment',50:'avant avant de',51:'apres apres avoir',53:'pendant pendant que',49:'nombres nombre compter chiffres',54:'frequence souvent fois',57:'pour aller pour venir pour but',58:'afin de pour but',59:'intention compter faire avoir l\'intention',61:'penser faire peut-etre hesiter',60:'decider decision',71:'deja experience jamais',74:'fini completement regret soulagement',73:'a l\'avance laisser',72:'etat etre assis',75:'failli presque',76:'apporter rapporter',62:'adjectif devant nom',64:'que qui relative passe futur sujet qui fait',63:'plus que comparaison',65:'le fait de nominalisation aimer faire',67:'facile difficile commencer',68:'avoir l\'air sembler',66:'devenir changement',69:'finir par en venir a',77:'exclamation constat oh',78:'mourir de tres trop',79:'expressions tournures',33:'au lieu de a la place en echange en revanche',55:'depuis ca fait duree combien de temps',56:'autant que ca beaucoup surprise',111:'encore de nouveau a nouveau refaire recommencer corriger reprendre une fois de plus re repeter'};
+const KEYS={70:'au sujet de concernant a propos de sur parler de',6:'sujet qui est-ce qui',7:'theme quant a contraste',8:'cod complement objet quoi',9:'a au destination lieu temps heure',10:'lieu action provenance venir de',11:'aussi egalement non plus meme',14:'de possession appartenance',12:'et avec',15:'de a depuis jusqu a jusqu\'a debut fin',16:'vers direction moyen en par avec cause transformation choix',13:'a quelqu\'un destinataire donner',17:'seulement juste ne que que ca',18:'comme que comparaison ressembler',3:'etre ce n\'est pas',4:'il y a avoir se trouver',19:'ce cet cette ici la la-bas comme ca',2:'familier poli formel tutoyer vouvoyer niveau langage style ecrit',20:'respect politesse honorifique',38:'imperatif ordre faites',39:'s\'il vous plait demande pouvez-vous',41:'promesse je vais je m\'en occupe',40:'proposition on ca te dit',42:'et si suggestion pourquoi pas',37:'question interrogatif qui quoi ou quand pourquoi comment combien',43:'n\'est-ce pas bien sur',34:'negation ne pas pas encore ne pas pouvoir',35:'ne faites pas interdiction ne pas pas ca mais plutot autre chose',36:'jamais rien pas vraiment pas du tout',44:'vouloir envie desirer',45:'pouvoir possible capacite',48:'savoir faire',46:'devoir il faut obligation',47:'permission interdit on peut il ne faut pas',21:'connecteur connecteurs et mais donc ou ou bien alors pourtant quand meme parce que cependant au fait',22:'et et puis',23:'mais',27:'virgule et mais decor contexte poser le decor',24:'donc parce que cause',31:'du coup',28:'parce que a cause de car',32:'puisque alors',25:'si condition quand',26:'ou ou bien choix choisir alternative soit',29:'en meme temps pendant que tout en',30:'et ensuite',52:'quand lorsque moment',50:'avant avant de',51:'apres apres avoir',53:'pendant pendant que',49:'nombres nombre compter chiffres',54:'frequence souvent fois',57:'pour aller pour venir pour but',58:'afin de pour but',59:'intention compter faire avoir l\'intention',61:'penser faire peut-etre hesiter',60:'decider decision',71:'deja experience jamais',74:'fini completement regret soulagement',73:'a l\'avance laisser',72:'etat etre assis',75:'failli presque',76:'apporter rapporter',62:'adjectif devant nom',64:'que qui relative passe futur sujet qui fait',63:'plus que comparaison',65:'le fait de nominalisation aimer faire',67:'facile difficile commencer',68:'avoir l\'air sembler',66:'devenir changement',69:'finir par en venir a',77:'exclamation constat oh',78:'mourir de tres trop',79:'expressions tournures',33:'au lieu de a la place en echange en revanche',55:'depuis ca fait duree combien de temps',56:'autant que ca beaucoup surprise',111:'encore de nouveau a nouveau refaire recommencer corriger reprendre une fois de plus re repeter'};
 const rxEsc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const koForms=k=>{const b=String(k).replace(/[RVAN]-|N(?=[(가-힣])/g,'');return b+' '+b.replace(/\((.*?)\)/g,'$1')+' '+b.replace(/\(.*?\)/g,'')};
 function search(){
@@ -1559,7 +1566,7 @@ function parcoursRender(){
   const N=NIV[lv],vu=store.get('parcoursVu',{});let next=-1;
   N.steps.forEach((st,i)=>{if(next<0&&!vu[lv+i])next=i});
   z.innerHTML=`<h2>Ton parcours · ${N.t}</h2><p class="lead">Les étapes conseillées, dans l'ordre. Touche une étape pour y aller.</p>
-   <ol class="steps">${N.steps.map((st,i)=>`<li><a href="${st[0].split('@')[0]}" data-go="${st[0]}" data-i="${i}" class="${vu[lv+i]?'done':''}${i===next?' next':''}"><span class="i">${vu[lv+i]?'✓':i+1}</span><span><b>${esc(st[1])}</b>${st[2]?`<small>${esc(st[2])}</small>`:''}</span></a></li>`).join('')}</ol>
+   <ol class="steps">${N.steps.map((st,i)=>`<li><a href="${st[0].split('@')[0]}" data-go="${st[0]}" data-i="${i}" class="${vu[lv+i]?'done':''}${i===next?' next':''}"><span class="i">${vu[lv+i]?'✓':i+1}</span><span><b>${esc(st[1])}</b>${i===next?'<span class="nx">▶ à faire</span>':''}${st[2]?`<small>${esc(st[2])}</small>`:''}</span></a></li>`).join('')}</ol>
    <div class="prow">${store.get('defiOK',false)?'<span class="badge-ok" style="color:var(--ok);font-weight:700">🏅 Je lis le hangeul</span>':''}<button class="linkbtn" id="pchg">Changer de niveau</button></div>`;
   z.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{const v=store.get('parcoursVu',{});v[lv+a.dataset.i]=1;store.set('parcoursVu',v);
     const [h,x]=a.dataset.go.split('@');

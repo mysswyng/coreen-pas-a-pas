@@ -3,7 +3,7 @@
 # Partie N = « Petits mots faciles à confondre » ; numéros à partir de 111.
 import json,sys,re
 
-PART={'id':'N','letter':'N','name':'Petits mots faciles à confondre','sub':'adverbes qui se ressemblent en français'}
+PART={'id':'CONF','letter':'≈','name':'Petits mots faciles à confondre','sub':'adverbes qui se ressemblent en français'}
 
 M=lambda k:f'<mark class="sx">{k}</mark>'
 H111=f'''
@@ -32,10 +32,10 @@ H111=f'''
 <p class="warn"><b>⚠ Ne pas confondre</b> 또 (mot seul, « encore ») avec 도 (collé au mot, « aussi » : 저도 = moi aussi, fiche 11) et avec 또는 (« ou », à l'écrit, fiche 21).</p>
 <p class="note">📝 Fiche ajoutée avec l'IA, hors cours. Sources consultées : réponses de locuteurs natifs sur italki (différence 또 / 다시). À faire relire par un professeur.</p>
 '''
-CARDS=[{'id':'tto-dasi','n':111,'ko':'또 · 다시','fr':'encore, de nouveau : répéter ou refaire ?','nat':['Adverbe'],'lv':['N1','N2'],'st':3,'part':'N','html':H111}]
+CARDS=[{'id':'tto-dasi','n':111,'ko':'또 · 다시','fr':'encore, de nouveau : répéter ou refaire ?','nat':['Adverbe'],'lv':['N1','N2'],'st':3,'part':'CONF','html':H111}]
 
 d=json.load(open(sys.argv[1]))
-if not any(p['letter']=='N' for p in d['parts']):
+if not any(p['id']=='CONF' for p in d['parts']):
     i=next((k for k,p in enumerate(d['parts']) if p['letter']=='+'),len(d['parts']))
     d['parts'].insert(i,PART)
 for c in CARDS:
