@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 G=open(sys.argv[1]).read(); L=open(sys.argv[2]).read()
 def clean_html(h):
     h=re.sub(r'<span class="lv lv\w+">[^<]*</span>','',h)
-    for a,b in [('Remarque de DD선생님 (07/11) · ','Remarque · '),(' · DD선생님 (07/11) · ',' · '),(' (DD선생님, 07/11)',''),(' · DD선생님 07/11',''),('DD선생님, 07/11',''),(' (Note 4 )','')]:
+    for a,b in [('Remarque de DD선생님 (07/11) · ','Remarque du professeur · '),(' · DD선생님 (07/11) · ',' · '),(' (DD선생님, 07/11)',''),(' · DD선생님 07/11',''),('DD선생님, 07/11',''),(' (Note 4 )','')]:
         h=h.replace(a,b)
     h=re.sub(r' ?\((?:Notes? \d[^)]*|Leçon[^)]*|숙제 \d|Note 5)\)','',h)
     h=re.sub(r' ?(?:\(|· )?숙제 4\)?','',h)
