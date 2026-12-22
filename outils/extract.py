@@ -16,6 +16,16 @@ def clean_html(h):
     h=re.sub(r' — 숙제 \d','',h)
     h=h.replace(' et la fiche « Memo - neunde »','').replace(' — ajout','')
     h=h.replace('tes cours','les cours').replace('ton calepin','un carnet')
+    # 22/12 : mentions personnelles (cahier, cours daté, devoir, prénom du prof)
+    h=re.sub(r' ?\(cahier(?: : « [^»]*»)?\)','',h)
+    h=re.sub(r' ?\((?:devoir|Devoir) \d+\)','',h)
+    h=h.replace('<h3>Leçon 4 et devoir 9</h3>','<h3>Autres exemples</h3>').replace('<h3>Cours du 18/12</h3>','<h3>Exemples du cours</h3>')
+    h=re.sub(r'📌 Cours du \d+/\d+ · ','📌 À retenir · ',h)
+    h=re.sub(r'Cours du \d+/\d+ · ','',h)
+    h=h.replace('de DD선생님 (fiche 32)','du professeur (fiche 32)').replace(', dans ta note 9','').replace('DD a dit','Minjun a dit')
+    h=h.replace('⚠ À vérifier avec ton professeur : ','⚠ ')
+    h=h.replace('📌 Ton cahier · ','📌 À retenir · ').replace(', et ce que retient ton cahier','')
+    h=h.replace('Exemples (devoir 9)','Exemples').replace(', Leçon 4)',')').replace(', Note 8)',')')
     return h
 gs=BeautifulSoup(G,'html.parser')
 parts=[]; cur=None; cards=[]
@@ -23,7 +33,7 @@ wrap=gs.find('div',class_='wrap')
 for el in wrap.find_all(recursive=False):
     if el.name=='div' and 'part' in el.get('class',[]):
         sp=el.find_all('span',recursive=False)
-        name=sp[1].contents[0].strip(); sub=sp[1].small.get_text() if sp[1].small else ''
+        name=sp[1].contents[0].strip(); sub=sp[1].small.get_text() if sp[1].small else ''; sub=re.sub(r' ?\((?:Leçon|Note)[^)]*\)','',sub)
         cur={'id':el['id'],'letter':sp[0].get_text(),'name':name,'sub':sub}; parts.append(cur)
     elif el.name=='section' and cur and el.get('id','').startswith('g'):
         head=el.find('div',class_='head')

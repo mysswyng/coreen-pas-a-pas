@@ -116,7 +116,7 @@ h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3vw,32px)}
 .chead .fr{font-size:18px;color:var(--mut)}
 .card p{margin:0}
 .card .rule{border-left:4px solid var(--blue);padding:4px 0 4px 12px;font-weight:600;background:var(--blue-s);border-radius:0 8px 8px 0}
-.card h3{font-size:13px;text-transform:none;color:var(--blue);margin:6px 0 0;font-weight:700}
+.card h3{font-size:13px;text-transform:none;color:var(--blue);margin:6px 0 0;font-weight:700}.card span.bad{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}.card span.ok,.card span.no{display:inline-block;padding:1px 7px;border-radius:9px;font-weight:700;font-size:12px;border:1.5px solid;white-space:nowrap}.card span.ok{color:var(--blue);border-color:var(--blue)}.card span.no{color:var(--red);border-color:var(--red)}.card h3.parth{font-size:17px;color:var(--red);border-bottom:2px solid var(--red);padding-bottom:4px;margin:22px 0 10px}
 .tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
@@ -462,7 +462,17 @@ main{zoom:var(--zoom,1)}
         <p class="hint">Touche la carte pour la retourner · <span class="fl" id="d-next">un autre mot</span> · <span class="fl" id="d-say">écouter</span></p>
       </div>
     </div>
-    <details class="maj" open><summary>🆕 Mises à jour du 19/12/2026</summary>
+    <details class="maj" open><summary>🆕 Mises à jour du 22/12/2026</summary>
+      <ul><li><b>Fiches rangées partie par partie</b> : tout ce qui concerne une même forme est au même endroit, plus besoin de remonter ou descendre. <a href="#fiche-40">40 · -을까요? / -을래요?</a> (① tout sur -을까요 · ② tout sur -을래요 · ③ côte à côte · ④ ≠ -아/어 줄까요), <a href="#fiche-17">17 · 만 / 밖에</a>, <a href="#fiche-26">26 · -거나 / (이)나</a>, <a href="#fiche-27">27 · -는데</a>, <a href="#fiche-34">34 · 안 / 못 / 아직</a>, <a href="#fiche-35">35 · -지 마세요 / 말고</a>, <a href="#fiche-39">39</a>, <a href="#fiche-64">64</a>.</li>
+      <li><a href="#fiche-82">82 · 것 같다</a> : le « je » est déjà dedans (jamais il / vous pensent que), schéma présent / passé / futur, « Je pense que Lisa… » aux 3 temps, verbes irréguliers (걷다 : 걷고 싶어요 · 걸어요 · 걷는다).</li>
+      <li><a href="#fiche-43">43 · -지요 (죠)</a> : former (가지요 → 가죠), question pour confirmer, affirmation « bien sûr ! ».</li>
+      <li><a href="#fiche-44">44 · -고 싶다</a> : à la 3<sup>e</sup> personne -고 싶어하다 (하나 씨는 제주도에 가고 싶어해요) et vouloir une chose : N을/를 원하다.</li>
+      <li><a href="#fiche-45">45 · -을/ㄹ 수 있다</a> : 수 se prononce [쑤] après -을/ㄹ · parler une langue : 한국어를 할 수 있어요? / 할 수 있으세요? (plus poli).</li>
+      <li><a href="#fiche-46">46 · -아/어야 하다</a> : former (아야 / 어야 / 해야) et le temps : pour demain, on garde le présent (내일 일찍 일어나야 해요).</li>
+      <li><a href="#fiche-52">52 · 때</a> : avec un verbe (먹을 때), une action passée (갔을 때, ≠ 갈 때) et un nom (방학 때, 크리스마스 때).</li>
+      <li><a href="#fiche-47">47 · -아/어도 되다 · -(으)면 안 되다</a> : l'interdiction « il ne faut pas » bien visible, avec ses formes et la différence avec -지 마세요.</li></ul>
+    </details>
+    <details class="maj"><summary>🆕 Mises à jour du 19/12/2026</summary>
       <ul><li><b>La négation</b> (tes notes de cours) : <a href="#fiche-34">34 · 안 · 못 · 아직 안 / 못</a> (choix ou empêchement, forme longue -지 않다, toutes les façons de dire non) et <a href="#fiche-36">36 · 별로 · 전혀 · 아무것도</a> (별로예요 = pas terrible, 네 à une question négative).</li>
       <li><b>Proposer, demander, promettre</b> (tes notes) : <a href="#fiche-39">39 · R-아/어 주다 · 주세요 · 줄까요?</a> (faire pour qqn, demander avec 좀, proposer « voulez-vous que je… ? »), <a href="#fiche-40">40 · -을까요? / -을래요?</a> (qui fait l'action ?), <a href="#fiche-41">41 · -을게요</a> (« t'inquiète, je le fais »).</li>
       <li><a href="#fiche-35">35 · -지 마세요 · -지 말고 · N 말고</a> : « pas ça… mais » (커피 말고 물 주세요, 걱정하지 말고 힘내세요!).</li>
@@ -1112,7 +1122,7 @@ function rpInit(){
 abInit();
 /* ---------- grammaire ---------- */
 const REVU={1:'29/11/2026',6:'29/11/2026',8:'29/11/2026',9:'29/11/2026',10:'29/11/2026',11:'29/11/2026',14:'29/11/2026',15:'29/11/2026',16:'29/11/2026',17:'29/11/2026',3:'29/11/2026',20:'29/11/2026',21:'29/11/2026'};
-const NOUV={82:'18/12',83:'18/12',84:'18/12',85:'18/12',86:'18/12',87:'18/12',80:'11/12',81:'11/12',55:'30/11',56:'30/11',111:'02/12',70:'08/12'},MAJF={35:'19/12',39:'19/12',40:'19/12',41:'19/12',34:'19/12',36:'19/12',18:'18/12',63:'18/12',76:'18/12',77:'18/12',33:'16/12',32:'16/12',66:'16/12',68:'16/12',3:'10/12',4:'10/12',64:'11/12',21:'18/12',27:'12/12',24:'18/12',30:'11/12',31:'11/12',19:'08/12',5:'08/12',8:'08/12',2:'30/11',26:'30/11',58:'30/11',71:'30/11',79:'18/12',65:'07/12'};
+const NOUV={82:'18/12',83:'18/12',84:'18/12',85:'18/12',86:'18/12',87:'18/12',80:'11/12',81:'11/12',55:'30/11',56:'30/11',111:'02/12',70:'08/12'},MAJF={52:'22/12',46:'22/12',45:'22/12',82:'22/12',47:'22/12',44:'22/12',43:'22/12',17:'22/12',35:'22/12',39:'22/12',40:'22/12',41:'19/12',34:'22/12',36:'19/12',18:'18/12',63:'18/12',76:'18/12',77:'18/12',33:'16/12',32:'16/12',66:'16/12',68:'16/12',3:'10/12',4:'10/12',64:'22/12',21:'18/12',27:'22/12',24:'18/12',30:'11/12',31:'11/12',19:'08/12',5:'08/12',8:'08/12',2:'30/11',26:'22/12',58:'30/11',71:'30/11',79:'18/12',65:'07/12'};
 const revTag=n=>(NOUV[n]?`<span class="rev nouv" title="Nouvelle fiche du ${NOUV[n]}">🆕 nouvelle ${NOUV[n]}</span>`:'')+(MAJF[n]?`<span class="rev maj2" title="Complétée le ${MAJF[n]}">↻ complétée ${MAJF[n]}</span>`:'')+(REVU[n]?`<span class="rev" title="Fiche revue le ${REVU[n]}">✓ revue ${REVU[n].slice(0,5)}</span>`:'');
 let curCard=null,gPart='all';
 const isMaj=n=>!!(NOUV[n]||MAJF[n]||REVU[n]);
