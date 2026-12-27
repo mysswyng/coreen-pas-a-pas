@@ -1,6 +1,12 @@
 import re, json, sys
 from bs4 import BeautifulSoup
 G=open(sys.argv[1]).read(); L=open(sys.argv[2]).read()
+# 27/12 : la grammaire marque en rouge ce qui n'est pas encore recopié : on retire ces marques pour l'appli
+G=re.sub(r'\s*<span class="nwb">[^<]*</span>','',G)
+G=re.sub(r'<span id="nwleg">.*?</span>','',G,flags=re.S)
+G=re.sub(r'<style id="nwstyle">.*?</style>','',G,flags=re.S)
+G=re.sub(r'class="([^"]*)"',lambda m:'class="'+' '.join(x for x in m.group(1).split() if x not in ('nw','nwcard'))+'"',G)
+G=G.replace(' class=""','')
 def clean_html(h):
     h=re.sub(r'<span class="lv lv\w+">[^<]*</span>','',h)
     for a,b in [('Remarque de DD선생님 (07/11) · ','Remarque du professeur · '),(' · DD선생님 (07/11) · ',' · '),(' (DD선생님, 07/11)',''),(' · DD선생님 07/11',''),('DD선생님, 07/11',''),(' (Note 4 )','')]:
@@ -26,6 +32,15 @@ def clean_html(h):
     h=h.replace('⚠ À vérifier avec ton professeur : ','⚠ ')
     h=h.replace('📌 Ton cahier · ','📌 À retenir · ').replace(', et ce que retient ton cahier','')
     h=h.replace('Exemples (devoir 9)','Exemples').replace(', Leçon 4)',')').replace(', Note 8)',')')
+    # 27/12 : nouvelles mentions personnelles (cahier, leçon, dates de cours, questions)
+    for a,b in [(' · ta fiche mémo « 걸로 (choisir, commander) »',''),(' (ta question du 26/12)',''),('Ta leçon 5 bis écrit 거로 : ','On écrit aussi 거로 : '),
+                (' (cours du 21/12)',''),("(c'est la forme que DD utilise)","(c'est la forme du cours)"),(', et celle de ton cours',''),
+                ("<b>La leçon 4 l'associe aussi à</b>","<b>On l'associe aussi à</b>"),(" (la leçon 4 le cite avec -(으)니까). Tu l'as déjà vu fiche"," (on le trouve aussi avec -(으)니까). Déjà vu fiche"),
+                ('<b>Vérifié le 25/12 sur des sites coréens</b>','<b>Vérifié sur des sites coréens</b>'),(' (ton cahier)',''),('🔗 Lien : Leçons 6 et 7 du Niveau 1 · ','🔗 Lien : '),
+                (' (cahier, corrigé : 어렸을 때)',''),('📌 Ton cahier note « (고 없어요) ». ⚠ <b>Vérifié</b> : ','⚠ '),('Le schéma du cours (18/12)','Le schéma du cours'),
+                (' · Devoir 7)',')'),(', Leçon 3)',')'),(' et mémo 는 것)',')'),
+                ('La note 9 donne la <b>structure</b> sans écrire les verbes : ceux du tableau sont ceux de cette fiche. Vérifie-les avec ton cours. Vocabulaire de la note : ','Vocabulaire : ')]:
+        h=h.replace(a,b)
     return h
 gs=BeautifulSoup(G,'html.parser')
 parts=[]; cur=None; cards=[]
@@ -90,6 +105,9 @@ for el in xs.contents:
 chunks[key]=''.join(str(x) for x in buf)
 def k(s): return next(v for kk,v in chunks.items() if kk.startswith(s))
 def fichelinks(h): return re.sub(r'<td class="n">([\d ·]+)</td>',lambda m:'<td class="n">'+' · '.join('fiche '+n for n in re.findall(r'\d+',m.group(1)))+'</td>',h)
+# 27/12 : le tableau du lexique garde d'anciens numéros → numéros des fiches actuelles (décrire un nom 72 · 74, 는 것 75, -기 77, 는데 30)
+XN={'65 · 66':'72 · 74','66':'74','68':'75','69':'77','39':'30'}
+def fixn(h): return re.sub(r'<td class="n">([\d ·]+)</td>',lambda m:'<td class="n">'+XN.get(m.group(1).strip(),m.group(1))+'</td>',h)
 intro=chunks['intro'].replace('class="rl"','class="rule"')
 nat_body=re.sub(r'<div class="head">.*?</div>','',nature,count=1,flags=re.S)
 newpart={'id':'MEC','letter':'⚙','name':'Mécanique des mots','sub':'reconnaître et transformer'}
@@ -98,9 +116,9 @@ mk=lambda n,i,ko,fr,nat,lv,st,h:{'id':i,'n':n,'ko':ko,'fr':fr,'nat':nat,'lv':lv,
 new=[
  mk(101,'gnature','Particule · terminaison · construction','comment reconnaître une syntaxe',['Règle'],['N1','N2'],3,nat_body),
  mk(102,'gxform','Transformer un verbe ou un adjectif','décrire un nom · en faire un nom · poser le contexte',['Règle'],['N1','N2'],3,
-    intro+'<h3>Le grand tableau</h3>'+fichelinks(k('Le grand tableau'))+'<h3>Le moyen de s\'en souvenir</h3>'+k('Le moyen')),
- mk(103,'gginoun','Les noms en -기','le verbe devient un nom d\'activité (lire → la lecture)',['Terminaison'],['N2'],2,k('Les noms en -기')+'<p class="note">Voir aussi la fiche 69 (-기 + adjectif, -기 시작하다), la fiche 49 (-기 전에) et la fiche 42 (-기 때문이에요).</p>'),
- mk(104,'gxexc','Transformer : les exceptions','있다 / 없다, radical en ㄹ, irréguliers ㅂ et ㅎ, 싶다',['Règle'],['N1','N2'],3,k('Les exceptions')+'<p class="note">Détail des irréguliers : onglet Conjugaison. Adjectif + 은/ㄴ : fiche 65.</p>'),
+    intro+'<h3>Le grand tableau</h3>'+fichelinks(fixn(k('Le grand tableau')))+'<h3>Le moyen de s\'en souvenir</h3>'+k('Le moyen')),
+ mk(103,'gginoun','Les noms en -기','le verbe devient un nom d\'activité (lire → la lecture)',['Terminaison'],['N2'],2,k('Les noms en -기')+'<p class="note">Voir aussi la fiche 77 (-기 + adjectif, -기 시작하다), la fiche 63 (-기 전에) et la fiche 31 (-기 때문이에요).</p>'),
+ mk(104,'gxexc','Transformer : les exceptions','있다 / 없다, radical en ㄹ, irréguliers ㅂ et ㅎ, 싶다',['Règle'],['N1','N2'],3,k('Les exceptions')+'<p class="note">Détail des irréguliers : onglet Conjugaison. Adjectif + 은/ㄴ : fiche 72.</p>'),
 ]
 cards.extend(new)
 out={'parts':parts,'cards':cards,'conj':conj_html,'words':words}

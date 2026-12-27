@@ -32,14 +32,17 @@ H111=f'''
 <p class="warn"><b>⚠ Ne pas confondre</b> 또 (mot seul, « encore ») avec 도 (collé au mot, « aussi » : 저도 = moi aussi, fiche 11) et avec 또는 (« ou », à l'écrit, fiche 21).</p>
 <p class="note">📝 Fiche ajoutée avec l'IA, hors cours. Sources consultées : réponses de locuteurs natifs sur italki (différence 또 / 다시). À faire relire par un professeur.</p>
 '''
-CARDS=[{'id':'tto-dasi','n':111,'ko':'또 · 다시','fr':'encore, de nouveau : répéter ou refaire ?','nat':['Adverbe'],'lv':['N1','N2'],'st':3,'part':'CONF','html':H111}]
+# 27/12 : la fiche 111 « 또 · 다시 » a rejoint la grammaire (fiche 37, thème C) : la partie CONF n'a plus de fiche.
+CARDS=[]
+_ANCIENNE_111=[{'id':'tto-dasi','n':111,'ko':'또 · 다시','fr':'encore, de nouveau : répéter ou refaire ?','nat':['Adverbe'],'lv':['N1','N2'],'st':3,'part':'CONF','html':H111}]
 
 d=json.load(open(sys.argv[1]))
-if not any(p['id']=='CONF' for p in d['parts']):
+if CARDS and not any(p['id']=='CONF' for p in d['parts']):
     i=next((k for k,p in enumerate(d['parts']) if p['letter']=='+'),len(d['parts']))
     d['parts'].insert(i,PART)
 for c in CARDS:
     c['text']=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',c['html'])).strip()
     d['cards']=[x for x in d['cards'] if x['n']!=c['n']]+[c]
+if not CARDS: d['parts']=[p for p in d['parts'] if p['id']!='CONF']; d['cards']=[x for x in d['cards'] if x['n']!=111]
 json.dump(d,open(sys.argv[1],'w'),ensure_ascii=False)
 print('ajouts :',[c['n'] for c in CARDS])
