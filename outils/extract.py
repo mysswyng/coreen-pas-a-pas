@@ -21,6 +21,14 @@ def clean_html(h):
     h=re.sub(r' ?· ?DD선생님 ?\(?[\d/]*\)?','',h)
     h=re.sub(r' — 숙제 \d','',h)
     h=h.replace(' et la fiche « Memo - neunde »','').replace(' — ajout','')
+    # 30/12 : nouvelles mentions personnelles (calepin, Niveau 3, dates de vérification, notes de travail)
+    h=h.replace("Dans l'ordre de ton calepin : ","Dans l'ordre : ").replace(' (les verbes de ton calepin)','').replace('Les verbes viennent de ton calepin. ','')
+    h=h.replace('Pas vu en cours : à connaître pour le reconnaître.','À connaître pour le reconnaître.')
+    h=h.replace('Sources : Leçon 5 · Note 95 (Niveau 3) · vérifié aussi sur','Vérifié sur').replace('Sources : Note 95 (Niveau 3) · ','Sources : ')
+    h=re.sub(r'Vérifié le \d+/\d+ ','Vérifié ',h)
+    h=re.sub(r'La note 9 donne la <b>structure</b>.*?Vocabulaire de la note : ','Vocabulaire : ',h,flags=re.S)
+    h=h.replace('la remarque de DD선생님 (fiche','la remarque du professeur (fiche')
+    h=re.sub(r'<p[^>]*>\s*Retirées le \d+/\d+ .*?</p>','',h,flags=re.S)
     h=h.replace('tes cours','les cours').replace('ton calepin','un carnet')
     # 22/12 : mentions personnelles (cahier, cours daté, devoir, prénom du prof)
     h=re.sub(r' ?\(cahier(?: : « [^»]*»)?\)','',h)
@@ -105,8 +113,8 @@ for el in xs.contents:
 chunks[key]=''.join(str(x) for x in buf)
 def k(s): return next(v for kk,v in chunks.items() if kk.startswith(s))
 def fichelinks(h): return re.sub(r'<td class="n">([\d ·]+)</td>',lambda m:'<td class="n">'+' · '.join('fiche '+n for n in re.findall(r'\d+',m.group(1)))+'</td>',h)
-# 27/12 : le tableau du lexique garde d'anciens numéros → numéros des fiches actuelles (décrire un nom 72 · 74, 는 것 75, -기 77, 는데 30)
-XN={'65 · 66':'72 · 74','66':'74','68':'75','69':'77','39':'30'}
+# 28/12 : le tableau du lexique garde d'anciens numéros → numéros des fiches actuelles (décrire un nom 75 · 77, 는 것 78, -기 80, 는데 30)
+XN={'65 · 66':'75 · 77','66':'77','68':'78','69':'80','39':'30'}
 def fixn(h): return re.sub(r'<td class="n">([\d ·]+)</td>',lambda m:'<td class="n">'+XN.get(m.group(1).strip(),m.group(1))+'</td>',h)
 intro=chunks['intro'].replace('class="rl"','class="rule"')
 nat_body=re.sub(r'<div class="head">.*?</div>','',nature,count=1,flags=re.S)
@@ -117,8 +125,8 @@ new=[
  mk(101,'gnature','Particule · terminaison · construction','comment reconnaître une syntaxe',['Règle'],['N1','N2'],3,nat_body),
  mk(102,'gxform','Transformer un verbe ou un adjectif','décrire un nom · en faire un nom · poser le contexte',['Règle'],['N1','N2'],3,
     intro+'<h3>Le grand tableau</h3>'+fichelinks(fixn(k('Le grand tableau')))+'<h3>Le moyen de s\'en souvenir</h3>'+k('Le moyen')),
- mk(103,'gginoun','Les noms en -기','le verbe devient un nom d\'activité (lire → la lecture)',['Terminaison'],['N2'],2,k('Les noms en -기')+'<p class="note">Voir aussi la fiche 77 (-기 + adjectif, -기 시작하다), la fiche 63 (-기 전에) et la fiche 31 (-기 때문이에요).</p>'),
- mk(104,'gxexc','Transformer : les exceptions','있다 / 없다, radical en ㄹ, irréguliers ㅂ et ㅎ, 싶다',['Règle'],['N1','N2'],3,k('Les exceptions')+'<p class="note">Détail des irréguliers : onglet Conjugaison. Adjectif + 은/ㄴ : fiche 72.</p>'),
+ mk(103,'gginoun','Les noms en -기','le verbe devient un nom d\'activité (lire → la lecture)',['Terminaison'],['N2'],2,k('Les noms en -기')+'<p class="note">Voir aussi la fiche 80 (-기 + adjectif, -기 시작하다), la fiche 66 (-기 전에) et la fiche 31 (-기 때문이에요).</p>'),
+ mk(104,'gxexc','Transformer : les exceptions','있다 / 없다, radical en ㄹ, irréguliers ㅂ et ㅎ, 싶다',['Règle'],['N1','N2'],3,k('Les exceptions')+'<p class="note">Détail des irréguliers : onglet Conjugaison. Adjectif + 은/ㄴ : fiche 75.</p>'),
 ]
 cards.extend(new)
 out={'parts':parts,'cards':cards,'conj':conj_html,'words':words}
